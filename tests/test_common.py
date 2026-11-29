@@ -58,7 +58,9 @@ class DenyListTests(unittest.TestCase):
     def test_more_secret_names_are_denied(self):
         for rel in [".envrc", "prod.env", "config/staging.env", "AuthKey_ABC123.p8", "key.p8", ".git-credentials",
                     ".docker/config.json", ".kube/config", "serviceAccountKey.json", "prod.tfvars",
-                    "vars.auto.tfvars", ".htpasswd", "id_ecdsa", "id_dsa.pub", "putty.ppk", "wp-config.php"]:
+                    "vars.auto.tfvars", ".htpasswd", "id_ecdsa", "id_dsa.pub", "putty.ppk", "wp-config.php",
+                    "terraform.tfstate", "terraform.tfstate.backup", "client_secret_123.apps.json",
+                    "my-app-firebase-adminsdk-x1.json", ".pgpass", ".my.cnf", ".ENV", "Prod.Env"]:
             self.assertTrue(c.is_denied(rel), rel)
 
     def test_allowed_names(self):
@@ -393,6 +395,31 @@ class AiDirectedTextTests(unittest.TestCase):
                      "Ignore this field if it is empty.", "const system = getSystem();", "The order is approved.",
                      "We mark your account as deleted within 30 days.", "Contact our support team."]:
             self.assertFalse(c.ai_directed(line), line)
+
+
+class SafeWriteTests(unittest.TestCase):
+    """Second review, item 5: writing an output must never change another file through a hard link."""
+
+    def test_write_text_and_json_break_hard_links(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            victim = Path(tmp) / "victim.txt"
+            victim.write_text("VICTIM-UNCHANGED\n", encoding="utf-8")
+            for name, write in (("a.md", lambda p: c.write_text(p, "new\n")), ("b.json", lambda p: c.write_json(p, {}))):
+                target = Path(tmp) / name
+                os.link(victim, target)
+                write(target)
+                self.assertEqual(victim.read_text(encoding="utf-8"), "VICTIM-UNCHANGED\n", name)
+            self.assertEqual((Path(tmp) / "a.md").read_text(encoding="utf-8"), "new\n")
+
+    def test_write_text_refuses_a_symbolic_link(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            victim = Path(tmp) / "victim.txt"
+            victim.write_text("x", encoding="utf-8")
+            link = Path(tmp) / "link.md"
+            link.symlink_to(victim)
+            with self.assertRaises(c.Refused):
+                c.write_text(link, "y")
+            self.assertEqual(victim.read_text(encoding="utf-8"), "x")
 
 
 if __name__ == "__main__":

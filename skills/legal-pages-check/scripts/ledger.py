@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import hashlib
+import html
 import json
 import re
 import sys
@@ -81,9 +82,27 @@ def load(out: Path) -> list[dict]:
 
 def check_item(item) -> str:
     """Items are finding IDs (or DRAFT- plus one); anything else could become a path."""
-    if not isinstance(item, str) or not ITEM_RE.match(item):
+    if not isinstance(item, str) or not ITEM_RE.fullmatch(item):
         raise c.InvalidData(f"not a finding ID: {item!r}")
     return item
+
+
+def _check_fields(e: dict) -> None:
+    for key in ("who", "role", "note"):
+        if e.get(key) is not None and not isinstance(e.get(key), str):
+            raise c.Refused(f"{key} must be text")
+    if not isinstance(e.get("override"), bool):
+        raise c.Refused("override must be true or false")
+    try:
+        datetime.date.fromisoformat(e.get("date") if isinstance(e.get("date"), str) else "")
+    except ValueError as err:
+        raise c.Refused("date must be a date like 2026-12-01") from err
+
+
+def _md(value) -> str:
+    """Ledger text as inert Markdown: one line, HTML escaped, no table or link marks."""
+    text = html.escape(" ".join(str(value or "").split()), quote=False)
+    return text.replace("|", "/").replace("](", "]\\(").replace("]:", "]\\:")
 
 
 def _replay(e: dict, states: dict, n: int) -> None:
@@ -94,7 +113,8 @@ def _replay(e: dict, states: dict, n: int) -> None:
             raise c.Refused("unknown state or actor")
         _refuse_transition(states.get(e["item"]), e["state"], e["actor"], bool(e.get("override")),
                            str(e.get("note") or ""))
-        if e["actor"] == "user" and not all(str(e.get(k) or "").strip() for k in ("who", "role", "note")):
+        _check_fields(e)
+        if e["actor"] == "user" and not all((e.get(k) or "").strip() for k in ("who", "role", "note")):
             raise c.Refused("a decision needs a name, a role and a note")
     except (c.Refused, c.InvalidData) as err:
         raise c.InvalidData(f"approvals ledger is broken at entry {n}: {err}") from err
@@ -200,6 +220,8 @@ def record(out: Path, item: str, state: str, who, role, note, override: bool, to
             raise c.Refused(f"record needs a non-empty {label}")
     if state == "proposed":
         raise c.Refused("only the assistant proposes; record a decision instead")
+    check_item(item)
+    _approved_targets(out, [item])
     entry = append(out, item, state, "user", who.strip(), role.strip(), note.strip(), override, today)
     sync_approved(out)
     return entry
@@ -211,8 +233,8 @@ def record(out: Path, item: str, state: str, who, role, note, override: bool, to
 def _approved_text(item: str, history: list[dict], finding: dict | None) -> str:
     last = history[-1]
     checks = [e for e in history if e["state"] == "lawyer_checked"]
-    lines = [f"Approval recorded: {last['who']} ({last['role']}), {last['date']}.",
-             f"Lawyer check recorded: stated by the user ({checks[-1]['who'] or checks[-1]['role']})."
+    lines = [f"Approval recorded: {_md(last['who'])} ({_md(last['role'])}), {_md(last['date'])}.",
+             f"Lawyer check recorded: stated by the user ({_md(checks[-1]['who'] or checks[-1]['role'])})."
              if checks else "No lawyer check recorded."]
     if last["override"]:
         lines.append("Approved without the lawyer check the tool flagged.")
@@ -222,23 +244,31 @@ def _approved_text(item: str, history: list[dict], finding: dict | None) -> str:
     return "\n".join(lines + ["", f"Item: {item}", "", body, "", c.DRAFT_LINE, ""])
 
 
+def _approved_targets(out: Path, items) -> dict:
+    """Paths of the approved copies; refused before anything is written when a link is planted there."""
+    folder = Path(out) / "approved"
+    if folder.is_symlink():
+        raise c.Refused(f"{folder} is a symbolic link; not writing there")
+    targets = {item: folder / f"{item}.md" for item in items}
+    for target in targets.values():
+        if target.is_symlink():
+            raise c.Refused(f"{target} is a symbolic link; not writing there")
+    return targets
+
+
 def sync_approved(out: Path) -> None:
     """approved/ holds one file per item whose current state is approved, and nothing else."""
     entries = load(out)
     states = current_states(entries)
-    folder = Path(out) / "approved"
-    if folder.is_symlink():
-        raise c.Refused(f"{folder} is a symbolic link; not writing there")
-    folder.mkdir(exist_ok=True)
+    targets = _approved_targets(out, states)
+    (Path(out) / "approved").mkdir(exist_ok=True)
     findings = findings_by_id(out) if (Path(out) / "findings.json").is_file() else {}
     for item, state in states.items():
-        target = folder / f"{item}.md"
-        if target.is_symlink():
-            raise c.Refused(f"{target} is a symbolic link; not writing there")
+        target = targets[item]
         if state == "approved":
             history = [e for e in entries if e["item"] == item]
-            target.write_text(_approved_text(item, history, finding_for(item, findings)), encoding="utf-8")
-        elif target.is_file() and not target.is_symlink():
+            c.write_text(target, _approved_text(item, history, finding_for(item, findings)))
+        elif target.is_file():
             target.unlink()
 
 
@@ -260,9 +290,9 @@ def export(out: Path, target: Path) -> Path:
     for e in entries:
         cells = [str(e["seq"]), e["date"], e["item"], e["state"], e["actor"], e["who"] or "", e["role"] or "",
                  "yes" if e["override"] else "no", e["note"]]
-        rows.append("| " + " | ".join(str(x).replace("|", "/").replace("\n", " ") for x in cells) + " |")
+        rows.append("| " + " | ".join(_md(x) for x in cells) + " |")
     text = "\n".join(["# Approvals record", "", EXPORT_FIRST, "", c.LEDGER_NOTICE, "", *rows, ""])
-    target.write_text(text, encoding="utf-8")
+    c.write_text(target, text)
     return target
 
 

@@ -20,6 +20,7 @@ import hashlib
 import json
 import os
 import re
+import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 
@@ -64,6 +65,7 @@ DENY_GLOBS = (
     "id_ed25519*", "*.kdbx", ".npmrc", ".pypirc", ".netrc", "credentials*", "secrets*",
     "service-account*.json", "*.mobileprovision", ".envrc", "*.env", "*.p8", ".git-credentials",
     "serviceaccountkey*.json", "*.tfvars", ".htpasswd", "id_ecdsa*", "id_dsa*", "*.ppk", "wp-config.php",
+    "terraform.tfstate*", "client_secret*.json", "*firebase-adminsdk*.json", ".pgpass", ".my.cnf",
 )
 DENY_DIRS = {".ssh", ".aws", ".gnupg", ".docker", ".kube"}
 NAME_ONLY = {"googleservice-info.plist", "google-services.json"}
@@ -290,10 +292,25 @@ def walk(root: Path, max_files: int = DEFAULT_MAX_FILES) -> WalkResult:
 # ---------------------------------------------------------------- JSON and output folder
 
 
+def write_text(path: Path, text: str) -> None:
+    """Write UTF-8 text by replacing the file, so a planted hard link is broken, never written through."""
+    path = Path(path)
+    if path.is_symlink():
+        raise Refused(f"{path} is a symbolic link; not writing there")
+    fd, tmp = tempfile.mkstemp(prefix=".lpc-", dir=path.parent)
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(text.encode("utf-8"))
+        os.replace(tmp, path)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+
+
 def write_json(path: Path, data) -> None:
     """Write UTF-8 JSON with sorted keys, two-space indent and a final newline."""
-    text = json.dumps(data, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
-    Path(path).write_bytes(text.encode("utf-8"))
+    write_text(path, json.dumps(data, sort_keys=True, indent=2, ensure_ascii=False) + "\n")
 
 
 def read_json(path: Path):

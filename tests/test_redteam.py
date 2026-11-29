@@ -231,6 +231,28 @@ class LedgerLinkTests(unittest.TestCase):
         self.assertEqual(result.returncode, 3, result.stdout + result.stderr)
         self.assert_victim_unchanged()
 
+    def test_approved_copy_does_not_write_through_a_hard_link(self):
+        self.assertEqual(run("ledger", "init", self.project).returncode, 0)
+        self.assertEqual(run("ledger", "propose", self.project, self.mid).returncode, 0)
+        (self.out / "approved").mkdir(exist_ok=True)
+        os.link(self.victim, self.out / "approved" / f"{self.mid}.md")
+        result = run("ledger", "record", self.project, self.mid, "--state", "approved", "--who", "Pat Example",
+                     "--role", "owner", "--note", "I approve this one")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assert_victim_unchanged()
+
+    def test_links_are_checked_before_the_entry_is_appended(self):
+        self.assertEqual(run("ledger", "init", self.project).returncode, 0)
+        self.assertEqual(run("ledger", "propose", self.project, self.mid).returncode, 0)
+        elsewhere = self.base / "elsewhere"
+        elsewhere.mkdir()
+        (self.out / "approved").symlink_to(elsewhere)
+        before = (self.out / "approvals.json").read_bytes()
+        result = run("ledger", "record", self.project, self.mid, "--state", "approved", "--who", "Pat Example",
+                     "--role", "owner", "--note", "I approve this one")
+        self.assertEqual(result.returncode, 3, result.stdout + result.stderr)
+        self.assertEqual((self.out / "approvals.json").read_bytes(), before)
+
     def test_export_refuses_a_linked_file(self):
         self.assertEqual(run("ledger", "init", self.project).returncode, 0)
         (self.out / "APPROVALS.md").symlink_to(self.victim)

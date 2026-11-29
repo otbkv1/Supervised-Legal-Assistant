@@ -196,6 +196,9 @@ class FindingTests(unittest.TestCase):
         self.assertIn("legal citations in this report's draft text", cite)
         self.assertIn("The separate cite step also checks the rule packs", cite)
 
+    def test_plain_blocks_link_reference_definitions(self):
+        self.assertNotIn("]:", report.plain("[a]: https://example.test/x"))
+
     def test_an_existing_ledger_is_pointed_out(self):
         data = inputs()
         text, _ = report.build_report(data, "demo-app", TODAY, [])

@@ -218,12 +218,14 @@ class CliTests(Base):
             self.assertEqual(len(data["entries"]), 3)
 
 
-def forged(rows):
+def forged(rows, **extra):
     """A self-made chain with correct hashes, as a cloned project could ship it."""
     entries, prev = [], "0" * 64
     for n, (item, state, actor, who, role) in enumerate(rows, 1):
         body = {"actor": actor, "date": "2026-11-01", "item": item, "note": "x" * 12, "override": False,
                 "prev": prev, "role": role, "seq": n, "state": state, "who": who}
+        if n == len(rows):
+            body.update(extra)
         entry = {**body, "hash": ledger.entry_hash(body)}
         entries.append(entry)
         prev = entry["hash"]
@@ -236,8 +238,32 @@ class ShippedLedgerTests(unittest.TestCase):
     def check(self, rows):
         ledger.check_chain(forged(rows))
 
+    def test_fields_must_have_the_right_kinds(self):
+        rows = [("M-79f698f6", "proposed", "assistant", None, None), ("M-79f698f6", "approved", "user", "Pat", "owner")]
+        ledger.check_chain(forged(rows))
+        for extra in ({"who": ["x"]}, {"role": {"a": 1}}, {"note": 5}, {"date": "<img src=x>"}, {"date": "2026-13-01"},
+                      {"override": "yes"}):
+            with self.assertRaises(c.InvalidData, msg=extra):
+                ledger.check_chain(forged(rows, **extra))
+
+    def test_exported_text_is_escaped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "legal-review"
+            out.mkdir()
+            c.write_json(out / "findings.json", [PLAIN])
+            ledger.init(out)
+            ledger.propose(out, [PLAIN["id"]], DAY)
+            ledger.record(out, PLAIN["id"], "approved", "Pat <b>Example</b>", "owner", "Fine [a]: <script>", False, DAY)
+            text = ledger.export(out, out / "APPROVALS.md").read_text(encoding="utf-8")
+            copy = (out / "approved" / f"{PLAIN['id']}.md").read_text(encoding="utf-8")
+            for t in (text, copy):
+                self.assertNotIn("<b>", t)
+                self.assertIn("&lt;b&gt;", t)
+            self.assertNotIn("<script>", text)
+
     def test_item_ids_must_be_finding_ids(self):
-        for bad in ("../../outside/VICTIM", "/etc/x", "M-79f698f6/../../x", "notes", "M-79F698F6", ""):
+        for bad in ("../../outside/VICTIM", "/etc/x", "M-79f698f6/../../x", "notes", "M-79F698F6", "", "M-79f698f6\n",
+                    "DRAFT-DRAFT-M-79f698f6"):
             with self.assertRaises(c.InvalidData, msg=bad):
                 self.check([(bad, "proposed", "assistant", None, None)])
         self.check([("M-79f698f6", "proposed", "assistant", None, None)])

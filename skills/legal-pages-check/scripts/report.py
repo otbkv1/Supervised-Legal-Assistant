@@ -43,7 +43,7 @@ def plain(text, limit: int = c.SNIPPET_MAX) -> str:
     """Project or page text as inert Markdown: one line, HTML escaped, no code or table marks."""
     text = re.sub(r"\s+", " ", str(text)).strip()[:limit]
     text = html.escape(text, quote=False).replace("`", "'").replace("|", "\\|")
-    return text.replace("](", "]\\(")
+    return text.replace("](", "]\\(").replace("]:", "]\\:")
 
 
 def code(text, limit: int = 120) -> str:
@@ -269,7 +269,7 @@ def main(argv=None) -> int:
         md_path = c.prepare_out_file(out, "LEGAL-REVIEW.md", args.force)
         json_path = c.prepare_out_file(out, "findings.json", args.force)
         text, rows = build_report(data, root.resolve().name, c.today(), sources)
-        md_path.write_text(text, encoding="utf-8")
+        c.write_text(md_path, text)
         c.write_json(json_path, rows)
         print(f"Report: {len(rows)} findings.\nWritten: {md_path}\nWritten: {json_path}")
         return c.EXIT_OK
