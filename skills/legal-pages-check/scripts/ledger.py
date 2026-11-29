@@ -60,6 +60,10 @@ def entry_hash(body: dict) -> str:
 
 
 def _path(out: Path) -> Path:
+    """The ledger file. Refuses when the folder or the file is a symbolic link (a project could plant one)."""
+    for link in (Path(out), Path(out) / LEDGER):
+        if link.is_symlink():
+            raise c.Refused(f"{link} is a symbolic link; the ledger is not read or written through links")
     return Path(out) / LEDGER
 
 
@@ -203,6 +207,8 @@ def sync_approved(out: Path) -> None:
     findings = findings_by_id(out) if (Path(out) / "findings.json").is_file() else {}
     for item, state in states.items():
         target = folder / f"{item}.md"
+        if target.is_symlink():
+            raise c.Refused(f"{target} is a symbolic link; not writing there")
         if state == "approved":
             history = [e for e in entries if e["item"] == item]
             target.write_text(_approved_text(item, history, finding_for(item, findings)), encoding="utf-8")
