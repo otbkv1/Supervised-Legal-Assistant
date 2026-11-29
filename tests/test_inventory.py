@@ -258,7 +258,7 @@ class TableTests(unittest.TestCase):
         seen = {}
         for vendor in table["vendors"]:
             self.assertIn(vendor["category"], c.INVENTORY_CATEGORIES, vendor["name"])
-            detectors = set(vendor) - {"category", "name"}
+            detectors = set(vendor) - {"category", "name", "mentions"}
             self.assertTrue(detectors, vendor["name"])
             self.assertLessEqual(detectors, set(inventory.DETECTOR_KEYS), vendor["name"])
             for key in detectors:

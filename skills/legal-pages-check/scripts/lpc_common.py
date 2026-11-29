@@ -53,7 +53,7 @@ INVENTORY_CATEGORIES = {
     "support_widget", "cookies", "storage", "form_field", "permission", "age_signal", "legal_link", "manifest",
 }
 CLAIM_TYPES = {
-    "no_sale", "no_cookies", "no_tracking", "no_sharing", "min_age", "retention_days", "deletion_right",
+    "no_sale", "no_cookies", "no_tracking", "no_sharing", "no_collection", "min_age", "retention_days", "deletion_right",
     "contact", "effective_date", "named_third_party", "governing_law", "arbitration", "auto_renewal",
     "ai_disclosure", "data_location",
 }
@@ -393,7 +393,8 @@ class Claim:
              value=None, qualified: bool = False) -> "Claim":
         _check_choice(type_, CLAIM_TYPES, "claim type")
         _check_choice(polarity, CLAIM_POLARITIES, "claim polarity")
-        return cls(stable_id("clm", type_, file, sentence), type_, polarity,
+        parts = (type_, file, sentence) if value is None else (type_, file, sentence, json.dumps(value, sort_keys=True))
+        return cls(stable_id("clm", *parts), type_, polarity,
                    {"file": file, "line": line, "sentence": sentence}, value, qualified)
 
     def to_dict(self) -> dict:

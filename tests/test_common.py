@@ -221,6 +221,15 @@ class StructureTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.Claim.make("no_sale", "maybe", "privacy.md", 2, "x")
 
+    def test_claim_ids_differ_by_value_and_no_collection_exists(self):
+        sentence = "We use Stripe and Mixpanel."
+        a = c.Claim.make("named_third_party", "statement", "privacy.md", 3, sentence, value="Stripe")
+        b = c.Claim.make("named_third_party", "statement", "privacy.md", 3, sentence, value="Mixpanel")
+        self.assertNotEqual(a.id, b.id)
+        same = c.Claim.make("named_third_party", "statement", "privacy.md", 9, sentence, value="Stripe")
+        self.assertEqual(a.id, same.id)
+        self.assertIn("no_collection", c.CLAIM_TYPES)
+
     def test_finding_shape(self):
         finding = c.Finding.make(tier="consider", check="r.r1", title="t", why="w", key="k", page_file="p.md")
         d = finding.to_dict()
