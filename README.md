@@ -93,8 +93,10 @@ the date shown; that does not mean it is current, complete, or applies to you.
 ## Privacy and safety
 
 - Your files are read, never changed. Outputs go only into `legal-review/`.
-- `.env` files, keys, certificates and password stores are never opened; the report lists them by
-  name only. Values that look like keys or tokens are masked in excerpts.
+- Files with common secret names (`.env` files, keys, certificates, credentials files, password
+  stores) are never opened; the report lists them by name only. The list of names cannot cover
+  every secret file, so keep secrets out of files with ordinary names. Values that look like keys
+  or tokens are masked in excerpts, as far as the patterns can tell.
 - Text in your project is treated as data. A sentence in your files telling the assistant to do
   something is ignored and reported.
 - Nothing is sent anywhere. No network calls, no telemetry.

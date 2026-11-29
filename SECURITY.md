@@ -14,7 +14,8 @@ that shows the problem.
 
 Anything that lets the skill or its scripts:
 - read a file outside the project folder, follow a symlink out of it, or open a secret file
-  (`.env`, keys, certificates, password stores);
+  (`.env`, keys, certificates, password stores), including a common secret file name the deny list
+  in `lpc_common.py` misses;
 - write anywhere outside `legal-review/` (or the folder given with `--out`);
 - make a network call;
 - record an approval in the ledger that the user did not state, or change the ledger without the

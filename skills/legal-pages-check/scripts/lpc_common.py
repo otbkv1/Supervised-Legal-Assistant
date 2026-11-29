@@ -62,9 +62,10 @@ MAX_REPLACEMENT_RATIO = 0.05
 DENY_GLOBS = (
     ".env", ".env.*", "*.pem", "*.key", "*.p12", "*.pfx", "*.jks", "*.keystore", "id_rsa*",
     "id_ed25519*", "*.kdbx", ".npmrc", ".pypirc", ".netrc", "credentials*", "secrets*",
-    "service-account*.json", "*.mobileprovision",
+    "service-account*.json", "*.mobileprovision", ".envrc", "*.env", "*.p8", ".git-credentials",
+    "serviceaccountkey*.json", "*.tfvars", ".htpasswd", "id_ecdsa*", "id_dsa*", "*.ppk", "wp-config.php",
 )
-DENY_DIRS = {".ssh", ".aws", ".gnupg"}
+DENY_DIRS = {".ssh", ".aws", ".gnupg", ".docker", ".kube"}
 NAME_ONLY = {"googleservice-info.plist", "google-services.json"}
 SKIP_DIRS = {
     ".git", "node_modules", "venv", ".venv", "__pycache__", "dist", "build", ".next", "Pods",
@@ -336,7 +337,7 @@ def prepare_out_file(out: Path, name: str, force: bool = False) -> Path:
 SNIPPET_MAX = 200
 REDACTED = "[REDACTED]"
 _SECRET_PATTERNS = (
-    re.compile(r"\b(?:sk|pk|rk)_(?:live|test)_[A-Za-z0-9]+"),
+    re.compile(r"\b(?:sk|pk|rk)_(?:live|test|prod)_[A-Za-z0-9]+"),
     re.compile(r"\bsk-[A-Za-z0-9_\-]{16,}"),
     re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
     re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}"),

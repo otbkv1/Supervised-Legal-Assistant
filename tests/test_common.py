@@ -55,6 +55,12 @@ class DenyListTests(unittest.TestCase):
                     ".ssh/known_hosts", "home/.aws/config", ".gnupg/pubring.kbx"]:
             self.assertTrue(c.is_denied(rel), rel)
 
+    def test_more_secret_names_are_denied(self):
+        for rel in [".envrc", "prod.env", "config/staging.env", "AuthKey_ABC123.p8", "key.p8", ".git-credentials",
+                    ".docker/config.json", ".kube/config", "serviceAccountKey.json", "prod.tfvars",
+                    "vars.auto.tfvars", ".htpasswd", "id_ecdsa", "id_dsa.pub", "putty.ppk", "wp-config.php"]:
+            self.assertTrue(c.is_denied(rel), rel)
+
     def test_allowed_names(self):
         for rel in ["src/app.js", "privacy.md", "env.md", "docs/secret-sauce-recipe.md.txt.bak",
                     "keys.md", "README.md", "environment.ts"]:
@@ -314,6 +320,11 @@ class HelperTests(unittest.TestCase):
         self.assertNotIn("made-up-pass", out)
         self.assertIn("password", out)
         self.assertEqual(c.redact("import Stripe from 'stripe'"), "import Stripe from 'stripe'")
+        for line in ["rk_" + "prod_" + "a1b2c3d4", "{'api_key': 'made-up-3'}", 'secret: "made up four"',
+                     'API_TOKEN="made-up-5"']:
+            out = c.redact(line)
+            self.assertIn("[REDACTED]", out, line)
+            self.assertNotIn("made", out.replace("[REDACTED]", ""), line)
         long_name = "render_the_notification_settings_panel_now"
         self.assertEqual(c.redact(long_name), long_name)
 
