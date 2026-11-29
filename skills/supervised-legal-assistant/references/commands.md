@@ -50,8 +50,9 @@ LPC ledger verify PROJECT                    # recompute every hash; names the f
 LPC ledger export PROJECT                    # writes legal-review/APPROVALS.md, a readable copy
 ```
 
-Items whose current state is `approved` get a copy of their draft in `legal-review/approved/`,
-headed with who approved it, the date, and whether a lawyer check was recorded.
+`record` also updates `legal-review/approved/`: each item whose current state is `approved` has a
+copy of its draft there, headed with who approved it, the date, and whether a lawyer check was
+recorded. The copy is removed when an approval is taken back.
 
 ## packet
 

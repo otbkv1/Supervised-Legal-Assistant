@@ -94,7 +94,8 @@ the date shown; that does not mean it is current, complete, or applies to you.
 
 ## Privacy and safety
 
-- Your files are read, never changed. Outputs go only into `legal-review/`.
+- The scripts never change your files; they write only into `legal-review/`. Claude edits a page
+  only when you ask it to apply a specific draft, and shows the change first.
 - Files with common secret names (`.env` files, keys, certificates, credentials files, password
   stores) are never opened; the report lists them by name only. The list of names cannot cover
   every secret file, so keep secrets out of files with ordinary names. Values that look like keys

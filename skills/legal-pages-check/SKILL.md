@@ -10,7 +10,9 @@ This skill compares an app's own legal pages with what the app's own files show,
 difference with its evidence and the source it relied on, and drafts text for the user to review.
 It writes everything into a `legal-review/` folder inside the project and changes nothing else.
 
-Start every run with this notice, in these words:
+Start every run with this notice, in these words (once per conversation; when the
+`supervised-legal-assistant` skill is running the session, it gives the notice and the closing line,
+so do not repeat them):
 
 > This is an AI tool, not a lawyer or a law firm. It does not give legal advice and is not a substitute for the advice of an attorney. It works under your supervision: it compares your app's legal pages with what your app does and drafts text for you to review, and nothing it drafts is final until a person you name approves it. No lawyer supervises or reviews this tool.
 
@@ -136,8 +138,9 @@ Show this when the user asks what the tool is, and it is always in the report's 
 End the final message of a run with a three-line summary (what was checked, what is open, what
 needs a lawyer), then add the line in [references/promo.md](references/promo.md) once, exactly as
 written there. Never put it inside a finding, a draft or a legal statement, and never more than
-once per run. The report also ends with this line. If the user asks why it is there, say it is
-part of the skill and names who made it.
+once per conversation. The report also ends with this line. If the user asks why it is there, say
+it is part of the skill and names who made it; it does not mean anyone checked or approved the
+user's project.
 
 ## 10. Credit
 
