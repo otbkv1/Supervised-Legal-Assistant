@@ -46,6 +46,7 @@ fi
 
 step "rule packs and excerpts" "$PY" tools/validate_rules.py
 step "wording check" "$PY" tools/check_wording.py
+step "seeded evaluation (demo apps)" "$PY" tools/eval_seeded.py
 
 if [ "${RELEASE:-0}" = "1" ]; then
   step "file hygiene (release)" "$PY" tools/check_hygiene.py . --release
