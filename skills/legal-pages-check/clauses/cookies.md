@@ -1,6 +1,6 @@
 Clause: cookies
 Title: Cookies and similar technologies
-Answers: cmp-no-cookies-vs-analytics, consistency.cookies-not-mentioned
+Answers: cmp-no-cookies-vs-analytics, consistency.cookies-not-mentioned, uk-pecr.reg6.no-cookies-claim
 Kind: standard
 Applies: the project sets cookies or uses browser storage
 Lawyer check: by the rules in fixdraft.py

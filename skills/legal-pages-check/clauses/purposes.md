@@ -1,6 +1,6 @@
 Clause: purposes
 Title: How we use information
-Answers: 
+Answers: eu-gdpr.art13.1c.purposes-legal-basis, uk-gdpr.art13.1c.purposes-lawful-basis
 Kind: standard
 Applies: the pages do not say why information is collected
 Lawyer check: by the rules in fixdraft.py

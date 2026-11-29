@@ -1,6 +1,6 @@
 Clause: account-deletion
 Title: Deleting your account
-Answers: cmp-deletion-promise
+Answers: cmp-deletion-promise, google.account-deletion.in-app-and-web, google.account-deletion.retention-disclosed, apple.5-1-1-v.account-deletion
 Kind: standard
 Applies: users can create accounts
 Lawyer check: by the rules in fixdraft.py

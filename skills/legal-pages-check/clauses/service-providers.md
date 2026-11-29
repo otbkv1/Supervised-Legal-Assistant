@@ -1,6 +1,6 @@
 Clause: service-providers
 Title: Service providers
-Answers: cmp-no-sharing-vs-sdks, consistency.support-widget-not-mentioned, consistency.email-service-not-mentioned, consistency.payments-not-mentioned, consistency.errors-not-mentioned
+Answers: cmp-no-sharing-vs-sdks, consistency.support-widget-not-mentioned, consistency.email-service-not-mentioned, consistency.payments-not-mentioned, consistency.errors-not-mentioned, google.user-data.policy-data-and-parties, us-ca-calopa.other_parties_tracking
 Kind: standard
 Applies: the project uses outside services
 Lawyer check: by the rules in fixdraft.py

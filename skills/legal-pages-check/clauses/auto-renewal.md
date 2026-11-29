@@ -1,6 +1,6 @@
 Clause: auto-renewal
 Title: Subscriptions and automatic renewal
-Answers: us-ca.arl.renewal-terms, us-ca.arl.how-to-cancel, us.rosca.negative-option
+Answers: us-ca.arl.renewal-terms, us-ca.arl.how-to-cancel, us.rosca.negative-option, google.subscriptions.renewal-cancel-disclosure, apple.3-1-2-c.subscription-info
 Kind: auto_renewal
 Applies: the app sells subscriptions that renew
 Lawyer check: always

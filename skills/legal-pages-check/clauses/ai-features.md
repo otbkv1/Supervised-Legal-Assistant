@@ -1,6 +1,6 @@
 Clause: ai-features
 Title: AI features
-Answers: anthropic.aup.ai-disclosure, anthropic.aup.highrisk-ai-used-notice
+Answers: anthropic.aup.ai-disclosure, anthropic.aup.highrisk-ai-used-notice, us-ca.bot-disclosure, eu.ai-act.art50-interaction-notice, google.user-data.third-party-ai, apple.5-1-2-i.third-party-ai, us-ut.genai-disclose-when-asked, gen.ai-provider-recipient-category
 Kind: standard
 Applies: the app uses an AI provider
 Lawyer check: by the rules in fixdraft.py

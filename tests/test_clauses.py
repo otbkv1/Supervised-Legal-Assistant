@@ -47,6 +47,16 @@ class ClauseLibraryTests(unittest.TestCase):
                 reasons = fixdraft.lawyer_reasons(f, {}, cl, [])
                 self.assertTrue(reasons, cl["id"])
 
+    def test_every_answers_id_is_a_bundled_rule_or_a_compare_check(self):
+        import json
+        rule_ids = {r["id"] for p in (SKILL / "rules").glob("*.json")
+                    for r in json.loads(p.read_text(encoding="utf-8"))["rules"]}
+        compare_src = (SKILL / "scripts" / "compare.py").read_text(encoding="utf-8")
+        for cl in self.clauses:
+            for answer in cl["answers"]:
+                known = answer in rule_ids or (answer.startswith("cmp-") and f'"{answer}"' in compare_src)
+                self.assertTrue(known, f"{cl['id']}: {answer}")
+
     def test_liability_and_arbitration_are_not_drafted(self):
         for cl in self.clauses:
             if cl["kind"] in ("arbitration", "liability"):

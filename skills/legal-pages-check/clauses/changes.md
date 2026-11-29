@@ -1,6 +1,6 @@
 Clause: changes
 Title: Changes to this page
-Answers: 
+Answers: us-ca-calopa.change_notice, us-ca-calopa.effective_date, us-ftc.retroactive_change, cmp-no-date
 Kind: standard
 Applies: always
 Lawyer check: by the rules in fixdraft.py
