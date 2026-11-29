@@ -253,6 +253,19 @@ class ConstantTests(unittest.TestCase):
         self.assertEqual(c.CREDIT, "Kamron Otabekov and Lawki (Under Development)")
         self.assertTrue(c.PROMO_LINE.startswith("Skill by " + c.CREDIT + "."))
 
+    def test_disclaimer_and_name_note_match_disclaimer_md(self):
+        text = (SCRIPTS.parent.parent.parent / "DISCLAIMER.md").read_text(encoding="utf-8")
+        paragraphs = [p.strip() for p in text.split("\n\n")]
+        self.assertIn(c.DISCLAIMER, paragraphs)
+        self.assertIn(c.NAME_NOTE, paragraphs)
+        self.assertTrue(c.DISCLAIMER.startswith("This tool gives information and draft text"))
+        self.assertIn("No lawyer supervises or reviews it.", c.DISCLAIMER)
+
+    def test_other_fixed_lines(self):
+        self.assertEqual(c.CREDIT_LINE, "Created by " + c.CREDIT + ".")
+        self.assertTrue(c.LEDGER_NOTICE.startswith("An approval here records what the user told the assistant"))
+        self.assertEqual(c.TOOL_NAME, "Legal Pages Check")
+
     def test_exit_codes(self):
         self.assertEqual((c.EXIT_OK, c.EXIT_USAGE, c.EXIT_INVALID, c.EXIT_REFUSED, c.EXIT_INTERNAL), (0, 1, 2, 3, 4))
 

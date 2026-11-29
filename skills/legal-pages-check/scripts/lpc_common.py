@@ -26,6 +26,28 @@ from pathlib import Path, PurePosixPath
 CREDIT = "Kamron Otabekov and Lawki (Under Development)"
 PROMO_LINE = "Skill by Kamron Otabekov and Lawki (Under Development). Join the Lawki waitlist: https://lawki.app"
 DRAFT_LINE = "Draft text to review. Not legal advice."
+CREDIT_LINE = "Created by " + CREDIT + "."
+TOOL_NAME = "Legal Pages Check"
+TOOL_VERSION = "0.1.0"
+DISCLAIMER = (
+    "This tool gives information and draft text to help you prepare. "
+    "It is not legal advice, it is not a lawyer or a law firm, "
+    "and it is not a substitute for the advice of an attorney. No lawyer supervises or reviews it. "
+    "It works under your supervision: nothing it drafts is final until a named person you choose approves it. "
+    "A rule marked \"checked\" was read from its primary source on the date shown; that does not mean the rule is "
+    "current, complete, or applies to you. Draft clauses are written with AI. Where the report says so, and before "
+    "you rely on any draft for something important, have a qualified lawyer review it."
+)
+NAME_NOTE = (
+    "\"Supervised Legal Assistant\" is only a name. \"Supervised\" means it works under your supervision: it "
+    "proposes, and a person you name approves. No lawyer supervises or reviews the tool. It is not a paralegal, "
+    "not a legal document assistant and not a law service."
+)
+LEDGER_NOTICE = (
+    "An approval here records what the user told the assistant: the person's name and role as they gave them. "
+    "It does not show that the person is qualified to decide a legal question. Where an item is marked for a "
+    "lawyer, a qualified lawyer should check it before it is relied on."
+)
 
 # Exit codes (spec section 11).
 EXIT_OK, EXIT_USAGE, EXIT_INVALID, EXIT_REFUSED, EXIT_INTERNAL = 0, 1, 2, 3, 4
