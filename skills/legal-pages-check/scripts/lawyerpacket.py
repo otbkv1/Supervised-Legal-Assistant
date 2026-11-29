@@ -113,7 +113,7 @@ def main(argv=None) -> int:
         if not root.is_dir():
             raise c.UsageError(f"not a folder: {root}")
         out = Path(args.out) if args.out else root / "legal-review"
-        text = build_packet(out, args.facts, datetime.date.today())
+        text = build_packet(out, args.facts, c.today())
         target = c.prepare_out_file(out, "LAWYER-PACKET.md", args.force)
         target.write_text(text, encoding="utf-8")
         print(f"Written: {target}\nNothing was sent anywhere; hand the file over yourself.")

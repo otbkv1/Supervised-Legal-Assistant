@@ -139,7 +139,7 @@ def rule_problems(rule, kind: str, today: datetime.date) -> list[str]:
 
 def validate_pack(pack, today: datetime.date | None = None) -> list[str]:
     """Plain-words problems with one pack (empty when it is valid)."""
-    today = today or datetime.date.today()
+    today = today or c.today()
     if not isinstance(pack, dict) or not all(k in pack for k in ("pack", "version", "kind", "rules")):
         return ["a pack needs the keys pack, version, kind and rules"]
     out = [] if pack["kind"] in PACK_KINDS else [f"kind must be one of {sorted(PACK_KINDS)}"]
@@ -306,7 +306,7 @@ def requirement_finding(rule, req, inp, today, project_ev) -> dict | None:
 
 def check_rules(packs, facts, inventory, claims, texts, today: datetime.date | None = None) -> dict:
     """Return the rules.json structure from already validated packs: a list of (pack, file name)."""
-    today = today or datetime.date.today()
+    today = today or c.today()
     inp = Inputs(facts, inventory, claims, texts)
     findings, used, not_evaluated, pack_rows = {}, [], [], []
     for pack, name in packs:
@@ -383,7 +383,7 @@ def main(argv=None) -> int:
         if args.rules and not rules_dir.is_dir():
             raise c.UsageError(f"rules folder not found: {rules_dir}")
         out = Path(args.out) if args.out else root / "legal-review"
-        today = datetime.date.today()
+        today = c.today()
         packs = load_packs(rules_dir, today) if rules_dir.is_dir() else []
         inv, claims, facts, texts = load_inputs(root.resolve(), out, args.facts)
         target = c.prepare_out_file(out, "rules.json", args.force)

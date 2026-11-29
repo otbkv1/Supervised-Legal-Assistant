@@ -339,5 +339,21 @@ class HelperTests(unittest.TestCase):
                 c.prepare_out_file(link, "x.json")
 
 
+class TodayTests(unittest.TestCase):
+    def test_today_uses_the_fixed_date_when_set(self):
+        import datetime
+        from unittest import mock
+        with mock.patch.dict(os.environ, {"LPC_TODAY": "2026-12-01"}):
+            self.assertEqual(c.today(), datetime.date(2026, 12, 1))
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(c.today(), datetime.date.today())
+
+    def test_a_bad_fixed_date_is_a_usage_error(self):
+        from unittest import mock
+        with mock.patch.dict(os.environ, {"LPC_TODAY": "tomorrow"}):
+            with self.assertRaises(c.UsageError):
+                c.today()
+
+
 if __name__ == "__main__":
     unittest.main()

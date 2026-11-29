@@ -167,6 +167,16 @@ class FindingTests(unittest.TestCase):
         self.assertIn("| test.rule | checked | https://example.test/rule | 2026-11-29 | no |", table)
         self.assertIn("| test.old | unchecked |", table)
 
+    def test_a_rule_with_no_source_says_so(self):
+        f = finding("consider", "consistency.x.r1", "X", "kx",
+                    rule={"id": "consistency.x", "status": "unchecked", "source_url": "", "last_checked": "",
+                          "stale": False})
+        self.assertIn("none (a consistency check; no law is claimed)", report._rule_line(f)[0])
+        data = inputs()
+        data["rules"]["rules_used"][1]["source_url"] = ""
+        text, _ = report.build_report(data, "demo-app", TODAY, [])
+        self.assertIn("| test.old | unchecked | none (a consistency check; no law is claimed) |", text)
+
     def test_no_banned_words_in_the_report(self):
         text, _ = build()
         self.assertEqual(check_wording.check_text(text), [])

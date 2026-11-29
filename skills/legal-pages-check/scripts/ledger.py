@@ -287,7 +287,7 @@ def main(argv=None) -> int:
         root = Path(args.project_dir)
         if not root.is_dir():
             raise c.UsageError(f"not a folder: {root}")
-        print(run(args, Path(args.out) if args.out else root / "legal-review", datetime.date.today()))
+        print(run(args, Path(args.out) if args.out else root / "legal-review", c.today()))
         return c.EXIT_OK
     except SystemExit as done:
         return done.code if isinstance(done.code, int) else c.EXIT_USAGE

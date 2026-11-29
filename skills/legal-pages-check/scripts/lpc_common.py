@@ -14,6 +14,7 @@ Safety rules kept here, once:
 
 from __future__ import annotations
 
+import datetime
 import fnmatch
 import hashlib
 import json
@@ -98,6 +99,17 @@ class UsageError(LpcError):
 
 class InvalidData(LpcError):
     exit_code = EXIT_INVALID
+
+
+def today() -> datetime.date:
+    """Today's date, or the fixed date in LPC_TODAY (YYYY-MM-DD) so tests and the sample report stay stable."""
+    value = os.environ.get("LPC_TODAY")
+    if not value:
+        return datetime.date.today()
+    try:
+        return datetime.date.fromisoformat(value)
+    except ValueError as err:
+        raise UsageError(f"LPC_TODAY must be a date like 2026-12-01, not {value!r}") from err
 
 
 class Refused(LpcError):

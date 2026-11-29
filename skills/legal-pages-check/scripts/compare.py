@@ -315,7 +315,7 @@ CHECK_FUNCS = (check_denials, check_collection, check_sharing, check_age, check_
 
 def compare(inventory: dict, claims: dict, facts: dict | None = None, today: datetime.date | None = None) -> dict:
     """Return the compare.json structure."""
-    ctx = Ctx(inventory, claims, facts or {}, today or datetime.date.today())
+    ctx = Ctx(inventory, claims, facts or {}, today or c.today())
     if not ctx.pages:
         why = "No legal pages were found or named. Name them with --pages if they exist under other file names."
         findings = [_finding("consider", "cmp-no-pages", "No legal pages found", why, "no-pages")]

@@ -138,12 +138,16 @@ def _fix(f: dict) -> list[str]:
     return out + [f"Lawyer check: {flag}", "", fix.get("line") or c.DRAFT_LINE, ""]
 
 
+def _source(rule: dict) -> str:
+    return plain(rule.get("source_url") or "", 300) or "none (a consistency check; no law is claimed)"
+
+
 def _rule_line(f: dict) -> list[str]:
     r = f["rule"]
     if r.get("status") in (None, "none"):
         return ["Rule: none (a consistency check; no law is claimed)."]
     stale = " (stale: over 90 days since it was read)" if r.get("stale") else ""
-    return [f"Rule: {plain(r['id'])}, {r['status']}, source {plain(r.get('source_url', ''), 300)}, "
+    return [f"Rule: {plain(r['id'])}, {r['status']}, source {_source(r)}, "
             f"read {r.get('last_checked') or 'not recorded'}{stale}."]
 
 
@@ -166,7 +170,7 @@ def rules_section(rules: dict) -> list[str]:
     if not used:
         return ["## Rules used", "", "No rule packs were used.", ""]
     out = ["## Rules used", "", "| Rule | Status | Source | Last checked | Stale |", "|---|---|---|---|---|"]
-    out += [f"| {plain(u['id'])} | {u['status']} | {plain(u.get('source_url', ''), 300)} | "
+    out += [f"| {plain(u['id'])} | {u['status']} | {_source(u)} | "
             f"{u.get('last_checked') or 'n/a'} | {'yes' if u.get('stale') else 'no'} |" for u in used]
     return out + [""]
 
@@ -258,7 +262,7 @@ def main(argv=None) -> int:
         sources = citecheck.load_sources(Path(args.sources) if args.sources else citecheck.SOURCES_DIR)
         md_path = c.prepare_out_file(out, "LEGAL-REVIEW.md", args.force)
         json_path = c.prepare_out_file(out, "findings.json", args.force)
-        text, rows = build_report(data, root.resolve().name, datetime.date.today(), sources)
+        text, rows = build_report(data, root.resolve().name, c.today(), sources)
         md_path.write_text(text, encoding="utf-8")
         c.write_json(json_path, rows)
         print(f"Report: {len(rows)} findings.\nWritten: {md_path}\nWritten: {json_path}")
