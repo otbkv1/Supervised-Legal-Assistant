@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Kamron Otabekov
+"""The approvals ledger (spec section 13): an append-only, hash-chained record of decisions.
+
+Usage:
+    python3 ledger.py init    PROJECT_DIR [--out DIR]
+    python3 ledger.py propose PROJECT_DIR (ITEM ... | --all) [--out DIR]
+    python3 ledger.py record  PROJECT_DIR ITEM --state STATE --who NAME --role ROLE --note TEXT
+                              [--override-lawyer-check] [--out DIR]
+    python3 ledger.py status  PROJECT_DIR [--out DIR]
+    python3 ledger.py verify  PROJECT_DIR [--out DIR]
+    python3 ledger.py export  PROJECT_DIR [--file NAME] [--out DIR]
+
+The assistant writes only "proposed" and "needs_lawyer". "record" always writes as the user,
+and the orchestrator calls it only after the user has stated the decision in the chat, with a
+name and a role. The script cannot know that a person really said something; this file shows
+what the user told the assistant, not proof of who decided. approved/<item>.md holds a copy of
+each item whose current state is "approved", and nothing else.
+Standard library only; no network. Exit codes: 0 ok, 1 usage, 2 invalid (broken chain),
+3 refused (a transition the table does not allow), 4 internal error.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import lpc_common as c
+
+LEDGER = "approvals.json"
+ZERO = "0" * 64
+STATES = {"proposed", "needs_lawyer", "approved", "rejected", "lawyer_checked"}
+ASSISTANT_STATES = {"proposed", "needs_lawyer"}
+ALLOWED = {
+    (None, "proposed"): "assistant",
+    ("proposed", "needs_lawyer"): "assistant",
+    ("proposed", "approved"): "user", ("proposed", "rejected"): "user",
+    ("needs_lawyer", "lawyer_checked"): "user", ("needs_lawyer", "rejected"): "user",
+    ("needs_lawyer", "approved"): "user",
+    ("lawyer_checked", "approved"): "user", ("lawyer_checked", "rejected"): "user",
+    ("approved", "rejected"): "user",
+}
+MIN_OVERRIDE_NOTE = 10
+EXPORT_FIRST = ("This record shows what the user told the assistant. It does not prove who approved, "
+                "and it is not a legal record.")
+AI_DRAFT_LINE = "This text is a draft prepared by an AI tool. It is not legal advice."
+
+
+# ---------------------------------------------------------------- file and chain
+
+
+def entry_hash(body: dict) -> str:
+    canonical = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def _path(out: Path) -> Path:
+    return Path(out) / LEDGER
+
+
+def load(out: Path) -> list[dict]:
+    path = _path(out)
+    if not path.is_file():
+        raise c.UsageError(f"{path} not found; run 'ledger init' first")
+    data = c.read_json(path)
+    if not isinstance(data, dict) or data.get("schema") != 1 or not isinstance(data.get("entries"), list):
+        raise c.InvalidData(f"{path}: not an approvals ledger (schema 1)")
+    return data["entries"]
+
+
+def check_chain(entries: list[dict]) -> None:
+    prev = ZERO
+    for n, e in enumerate(entries, 1):
+        if not isinstance(e, dict):
+            raise c.InvalidData(f"approvals ledger is broken at entry {n}: not an entry")
+        body = {k: v for k, v in e.items() if k != "hash"}
+        if e.get("seq") != n or e.get("prev") != prev or entry_hash(body) != e.get("hash"):
+            raise c.InvalidData(f"approvals ledger is broken at entry {n}: its contents or links do not match")
+        prev = e["hash"]
+
+
+def verify(out: Path) -> int:
+    entries = load(out)
+    check_chain(entries)
+    return len(entries)
+
+
+def current_states(entries: list[dict]) -> dict:
+    return {e["item"]: e["state"] for e in entries}
+
+
+def init(out: Path) -> Path:
+    path = _path(out)
+    if path.exists():
+        raise c.Refused(f"{path} already exists; the ledger is never replaced")
+    Path(out).mkdir(parents=True, exist_ok=True)
+    c.write_json(path, {"entries": [], "schema": 1})
+    return path
+
+
+# ---------------------------------------------------------------- appending
+
+
+def _refuse_transition(before, state: str, actor: str, override: bool, note: str) -> None:
+    who_may = ALLOWED.get((before, state))
+    if who_may is None:
+        raise c.Refused(f"not allowed: {before or 'nothing'} -> {state}")
+    if actor != who_may or (actor == "assistant" and state not in ASSISTANT_STATES):
+        raise c.Refused(f"only the {who_may} may record {before or 'nothing'} -> {state}")
+    needs_override = (before, state) == ("needs_lawyer", "approved")
+    if needs_override and not override:
+        raise c.Refused("this item is marked for a lawyer; approving it without the lawyer check needs "
+                        "--override-lawyer-check and a note")
+    if override and not needs_override:
+        raise c.Refused("--override-lawyer-check applies only to approving an item marked for a lawyer")
+    if override and len(note.strip()) < MIN_OVERRIDE_NOTE:
+        raise c.Refused(f"an override needs a note of at least {MIN_OVERRIDE_NOTE} characters")
+
+
+def append(out: Path, item: str, state: str, actor: str, who, role, note: str, override: bool,
+           today: datetime.date) -> dict:
+    """Append one entry after checking the chain and the transition table."""
+    entries = load(out)
+    check_chain(entries)
+    if state not in STATES or actor not in ("assistant", "user"):
+        raise c.Refused(f"unknown state or actor: {state}, {actor}")
+    _refuse_transition(current_states(entries).get(item), state, actor, override, note)
+    body = {"actor": actor, "date": today.isoformat(), "item": item, "note": note, "override": bool(override),
+            "prev": entries[-1]["hash"] if entries else ZERO, "role": role, "seq": len(entries) + 1,
+            "state": state, "who": who}
+    entry = {**body, "hash": entry_hash(body)}
+    c.write_json(_path(out), {"entries": entries + [entry], "schema": 1})
+    return entry
+
+
+def _findings(out: Path) -> dict:
+    path = Path(out) / "findings.json"
+    if not path.is_file():
+        raise c.UsageError(f"{path} not found; run the report step first")
+    rows = c.read_json(path)
+    return {f["id"]: f for f in rows} if isinstance(rows, list) else {}
+
+
+def _finding_for(item: str, findings: dict) -> dict | None:
+    return findings.get(item[len("DRAFT-"):] if item.startswith("DRAFT-") else item)
+
+
+def propose(out: Path, items: list[str], today: datetime.date) -> list[dict]:
+    findings, written = _findings(out), []
+    for item in items:
+        f = _finding_for(item, findings)
+        if f is None:
+            raise c.InvalidData(f"{item} is not in findings.json")
+        written.append(append(out, item, "proposed", "assistant", None, None, "", False, today))
+        if f.get("fix", {}).get("lawyer_check"):
+            reason = f["fix"].get("lawyer_check_reason", "")
+            written.append(append(out, item, "needs_lawyer", "assistant", None, None, reason, False, today))
+    return written
+
+
+def record(out: Path, item: str, state: str, who, role, note, override: bool, today: datetime.date) -> dict:
+    """Write a decision the user stated. Refuses an empty name, role or note, and the state "proposed"."""
+    for label, value in (("--who", who), ("--role", role), ("--note", note)):
+        if not isinstance(value, str) or not value.strip():
+            raise c.Refused(f"record needs a non-empty {label}")
+    if state == "proposed":
+        raise c.Refused("only the assistant proposes; record a decision instead")
+    entry = append(out, item, state, "user", who.strip(), role.strip(), note.strip(), override, today)
+    sync_approved(out)
+    return entry
+
+
+# ---------------------------------------------------------------- copies, status and export
+
+
+def _approved_text(item: str, history: list[dict], finding: dict | None) -> str:
+    last = history[-1]
+    checks = [e for e in history if e["state"] == "lawyer_checked"]
+    lines = [f"Approval recorded: {last['who']} ({last['role']}), {last['date']}.",
+             f"Lawyer check recorded: stated by the user ({checks[-1]['who'] or checks[-1]['role']})."
+             if checks else "No lawyer check recorded."]
+    if last["override"]:
+        lines.append("Approved without the lawyer check the tool flagged.")
+    lines.append(AI_DRAFT_LINE)
+    fix = (finding or {}).get("fix", {})
+    body = fix.get("page_draft") or fix.get("app_instruction") or (finding or {}).get("title", item)
+    return "\n".join(lines + ["", f"Item: {item}", "", body, "", c.DRAFT_LINE, ""])
+
+
+def sync_approved(out: Path) -> None:
+    """approved/ holds one file per item whose current state is approved, and nothing else."""
+    entries = load(out)
+    states = current_states(entries)
+    folder = Path(out) / "approved"
+    if folder.is_symlink():
+        raise c.Refused(f"{folder} is a symbolic link; not writing there")
+    folder.mkdir(exist_ok=True)
+    findings = _findings(out) if (Path(out) / "findings.json").is_file() else {}
+    for item, state in states.items():
+        target = folder / f"{item}.md"
+        if state == "approved":
+            history = [e for e in entries if e["item"] == item]
+            target.write_text(_approved_text(item, history, _finding_for(item, findings)), encoding="utf-8")
+        elif target.is_file() and not target.is_symlink():
+            target.unlink()
+
+
+def status(out: Path) -> list[dict]:
+    entries = load(out)
+    last = {}
+    for e in entries:
+        last[e["item"]] = e
+    return [{"date": e["date"], "item": i, "state": e["state"], "who": e["who"] or ""} for i, e in sorted(last.items())]
+
+
+def export(out: Path, target: Path) -> Path:
+    out, target = Path(out).resolve(), Path(target).resolve()
+    if out not in target.parents:
+        raise c.Refused(f"export writes only inside {out}")
+    entries = load(out)
+    check_chain(entries)
+    rows = ["| Seq | Date | Item | State | Actor | Who | Role | Override | Note |", "|---|---|---|---|---|---|---|---|---|"]
+    for e in entries:
+        cells = [str(e["seq"]), e["date"], e["item"], e["state"], e["actor"], e["who"] or "", e["role"] or "",
+                 "yes" if e["override"] else "no", e["note"]]
+        rows.append("| " + " | ".join(str(x).replace("|", "/").replace("\n", " ") for x in cells) + " |")
+    text = "\n".join(["# Approvals record", "", EXPORT_FIRST, "", c.LEDGER_NOTICE, "", *rows, ""])
+    target.write_text(text, encoding="utf-8")
+    return target
+
+
+# ---------------------------------------------------------------- command line
+
+
+class _Parser(argparse.ArgumentParser):
+    def error(self, message):
+        raise c.UsageError(message)
+
+
+def parse_args(argv):
+    parser = _Parser(prog="ledger.py", description="The approvals ledger.")
+    parser.add_argument("command", choices=["init", "propose", "record", "status", "verify", "export"])
+    parser.add_argument("project_dir")
+    parser.add_argument("items", nargs="*")
+    parser.add_argument("--out", help="output folder (default PROJECT_DIR/legal-review)")
+    parser.add_argument("--all", action="store_true", help="propose every finding not yet in the ledger")
+    parser.add_argument("--state")
+    parser.add_argument("--who")
+    parser.add_argument("--role")
+    parser.add_argument("--note")
+    parser.add_argument("--override-lawyer-check", action="store_true")
+    parser.add_argument("--file", default="APPROVALS.md", help="export file name inside the output folder")
+    return parser.parse_args(argv)
+
+
+def run(args, out: Path, today: datetime.date) -> str:
+    if args.command == "init":
+        return f"Created: {init(out)}"
+    if args.command == "propose":
+        items = args.items
+        if args.all:
+            known = current_states(load(out))
+            items = [i for i in _findings(out) if i not in known]
+        return f"Proposed: {len(propose(out, items, today))} entries written."
+    if args.command == "record":
+        if len(args.items) != 1:
+            raise c.UsageError("record takes exactly one item")
+        e = record(out, args.items[0], args.state or "", args.who, args.role, args.note, args.override_lawyer_check,
+                   today)
+        return f"Recorded: {e['item']} -> {e['state']} for {e['who']} ({e['role']}), as stated by the user."
+    if args.command == "status":
+        rows = status(out)
+        return "\n".join(f"{r['item']}  {r['state']}  {r['date']}  {r['who']}" for r in rows) or "No entries."
+    if args.command == "verify":
+        return f"Ledger chain intact: {verify(out)} entries."
+    return f"Written: {export(out, out / Path(args.file).name)}"
+
+
+def main(argv=None) -> int:
+    try:
+        args = parse_args(sys.argv[1:] if argv is None else argv)
+        root = Path(args.project_dir)
+        if not root.is_dir():
+            raise c.UsageError(f"not a folder: {root}")
+        print(run(args, Path(args.out) if args.out else root / "legal-review", datetime.date.today()))
+        return c.EXIT_OK
+    except SystemExit as done:
+        return done.code if isinstance(done.code, int) else c.EXIT_USAGE
+    except c.LpcError as err:
+        print(f"Error: {err}", file=sys.stderr)
+        return err.exit_code
+    except Exception as err:  # noqa: BLE001  last-resort guard: report, never crash silently
+        print(f"Internal error: {err}", file=sys.stderr)
+        return c.EXIT_INTERNAL
+
+
+if __name__ == "__main__":
+    sys.exit(main())
