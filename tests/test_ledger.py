@@ -218,5 +218,56 @@ class CliTests(Base):
             self.assertEqual(len(data["entries"]), 3)
 
 
+def forged(rows):
+    """A self-made chain with correct hashes, as a cloned project could ship it."""
+    entries, prev = [], "0" * 64
+    for n, (item, state, actor, who, role) in enumerate(rows, 1):
+        body = {"actor": actor, "date": "2026-11-01", "item": item, "note": "x" * 12, "override": False,
+                "prev": prev, "role": role, "seq": n, "state": state, "who": who}
+        entry = {**body, "hash": ledger.entry_hash(body)}
+        entries.append(entry)
+        prev = entry["hash"]
+    return entries
+
+
+class ShippedLedgerTests(unittest.TestCase):
+    """A cloned project may ship legal-review/approvals.json. Its entries must obey the same rules."""
+
+    def check(self, rows):
+        ledger.check_chain(forged(rows))
+
+    def test_item_ids_must_be_finding_ids(self):
+        for bad in ("../../outside/VICTIM", "/etc/x", "M-79f698f6/../../x", "notes", "M-79F698F6", ""):
+            with self.assertRaises(c.InvalidData, msg=bad):
+                self.check([(bad, "proposed", "assistant", None, None)])
+        self.check([("M-79f698f6", "proposed", "assistant", None, None)])
+        self.check([("DRAFT-X-0a1b2c3d", "proposed", "assistant", None, None)])
+
+    def test_transitions_are_replayed_on_load(self):
+        cases = [
+            [("M-79f698f6", "approved", "user", "Jane Example", "counsel")],                     # skips proposed
+            [("M-79f698f6", "proposed", "assistant", None, None),
+             ("M-79f698f6", "approved", "assistant", None, None)],                               # assistant decides
+            [("M-79f698f6", "proposed", "assistant", None, None),
+             ("M-79f698f6", "approved", "user", "", "owner")],                                   # no name
+            [("M-79f698f6", "proposed", "assistant", None, None),
+             ("M-79f698f6", "needs_lawyer", "assistant", None, None),
+             ("M-79f698f6", "approved", "user", "Jane Example", "owner")],                       # no override
+        ]
+        for rows in cases:
+            with self.assertRaises(c.InvalidData, msg=str(rows)):
+                self.check(rows)
+
+    def test_record_refuses_a_bad_item_id(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "legal-review"
+            out.mkdir()
+            c.write_json(out / "findings.json", [PLAIN])
+            ledger.init(out)
+            with self.assertRaises((c.InvalidData, c.UsageError)):
+                ledger.record(out, "../../evil", "approved", "Ana Example", "owner", "note text", False, DAY)
+            self.assertFalse((Path(tmp) / "evil.md").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -27,6 +27,7 @@ import argparse
 import datetime
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -46,6 +47,7 @@ ALLOWED = {
     ("approved", "rejected"): "user",
 }
 MIN_OVERRIDE_NOTE = 10
+ITEM_RE = re.compile(r"^(DRAFT-)?[MXLC]-[0-9a-f]{8}$")
 EXPORT_FIRST = ("This record shows what the user told the assistant. It does not prove who approved, "
                 "and it is not a legal record.")
 AI_DRAFT_LINE = "This text is a draft prepared by an AI tool. It is not legal advice."
@@ -77,14 +79,37 @@ def load(out: Path) -> list[dict]:
     return data["entries"]
 
 
+def check_item(item) -> str:
+    """Items are finding IDs (or DRAFT- plus one); anything else could become a path."""
+    if not isinstance(item, str) or not ITEM_RE.match(item):
+        raise c.InvalidData(f"not a finding ID: {item!r}")
+    return item
+
+
+def _replay(e: dict, states: dict, n: int) -> None:
+    """Every entry must follow the same transition rules as a new one (a shipped ledger could be made by hand)."""
+    try:
+        check_item(e.get("item"))
+        if e.get("state") not in STATES or e.get("actor") not in ("assistant", "user"):
+            raise c.Refused("unknown state or actor")
+        _refuse_transition(states.get(e["item"]), e["state"], e["actor"], bool(e.get("override")),
+                           str(e.get("note") or ""))
+        if e["actor"] == "user" and not all(str(e.get(k) or "").strip() for k in ("who", "role", "note")):
+            raise c.Refused("a decision needs a name, a role and a note")
+    except (c.Refused, c.InvalidData) as err:
+        raise c.InvalidData(f"approvals ledger is broken at entry {n}: {err}") from err
+    states[e["item"]] = e["state"]
+
+
 def check_chain(entries: list[dict]) -> None:
-    prev = ZERO
+    prev, states = ZERO, {}
     for n, e in enumerate(entries, 1):
         if not isinstance(e, dict):
             raise c.InvalidData(f"approvals ledger is broken at entry {n}: not an entry")
         body = {k: v for k, v in e.items() if k != "hash"}
         if e.get("seq") != n or e.get("prev") != prev or entry_hash(body) != e.get("hash"):
             raise c.InvalidData(f"approvals ledger is broken at entry {n}: its contents or links do not match")
+        _replay(e, states, n)
         prev = e["hash"]
 
 
@@ -129,6 +154,7 @@ def _refuse_transition(before, state: str, actor: str, override: bool, note: str
 def append(out: Path, item: str, state: str, actor: str, who, role, note: str, override: bool,
            today: datetime.date) -> dict:
     """Append one entry after checking the chain and the transition table."""
+    check_item(item)
     entries = load(out)
     check_chain(entries)
     if state not in STATES or actor not in ("assistant", "user"):
