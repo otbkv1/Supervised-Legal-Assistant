@@ -1,0 +1,1048 @@
+{
+  "pack": "app-stores",
+  "version": "2026-11-29",
+  "kind": "platform",
+  "rules": [
+    {
+      "id": "google.user-data.privacy-policy-link",
+      "title": "Privacy policy linked in the app",
+      "jurisdiction": "platform-google",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "google"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Google Play's User Data policy says every app needs a privacy policy linked inside the app (and in the Play Console privacy policy field), even an app that uses no personal data. The skill looks for a link to the privacy policy in the project; it cannot see the Play Console field, so confirm that one yourself.",
+          "check": {
+            "type": "link_present",
+            "contains": "privacy"
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "not bundled (platform policy: paraphrase only)"
+        }
+      ],
+      "source": {
+        "url": "https://support.google.com/googleplay/android-developer/answer/10144311?hl=en",
+        "title": "User Data",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only"
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-4 note, session 2, second look"
+    },
+    {
+      "id": "google.user-data.policy-contact",
+      "title": "Developer info and privacy contact",
+      "jurisdiction": "platform-google",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "google"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Google Play's User Data policy says the privacy policy must identify the developer and give a privacy point of contact or a way to send privacy questions.",
+          "check": {
+            "type": "claim_present",
+            "claim": "contact"
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "not bundled (platform policy: paraphrase only)"
+        }
+      ],
+      "source": {
+        "url": "https://support.google.com/googleplay/android-developer/answer/10144311?hl=en",
+        "title": "User Data",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only"
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-4 note, session 2, second look"
+    },
+    {
+      "id": "google.user-data.policy-data-and-parties",
+      "title": "Data types and recipients disclosed",
+      "jurisdiction": "platform-google",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "google"
+          }
+        ],
+        "any": [
+          {
+            "inventory": "analytics"
+          },
+          {
+            "inventory": "advertising"
+          },
+          {
+            "inventory": "payments"
+          },
+          {
+            "inventory": "auth"
+          },
+          {
+            "inventory": "social_login"
+          },
+          {
+            "inventory": "permission"
+          },
+          {
+            "inventory": "form_field"
+          },
+          {
+            "inventory": "ai"
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Google Play's User Data policy says the privacy policy must list the types of personal and sensitive user data the app accesses, collects, uses and shares. The skill checks only that the page talks about the data collected; a person should match each item in the project to the page.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "we collect",
+              "information we collect",
+              "data we collect",
+              "we may collect",
+              "types of data",
+              "categories of personal",
+              "personal data",
+              "personal information"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "not bundled (platform policy: paraphrase only)"
+        },
+        {
+          "id": "r2",
+          "text": "Google Play's User Data policy says the privacy policy must name the parties, or kinds of parties, that personal and sensitive user data is shared with.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "third party",
+              "third parties",
+              "service provider",
+              "service providers",
+              "we share",
+              "shared with",
+              "share your",
+              "share personal"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "not bundled (platform policy: paraphrase only)"
+        }
+      ],
+      "source": {
+        "url": "https://support.google.com/googleplay/android-developer/answer/10144311?hl=en",
+        "title": "User Data",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only"
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-4 note, session 2, second look"
+    },
+    {
+      "id": "google.user-data.policy-retention-deletion",
+      "title": "Retention and deletion policy",
+      "jurisdiction": "platform-google",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "google"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Google Play's User Data policy says the privacy policy must state the developer's data retention and deletion policy.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "retain",
+              "retained",
+              "retention",
+              "keep your",
+              "delete",
+              "deleted",
+              "deletion"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "not bundled (platform policy: paraphrase only)"
+        }
+      ],
+      "source": {
+        "url": "https://support.google.com/googleplay/android-developer/answer/10144311?hl=en",
+        "title": "User Data",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only"
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-4 note, session 2, second look"
+    },
+    {
+      "id": "google.user-data.policy-secure-handling",
+      "title": "Secure handling described",
+      "jurisdiction": "platform-google",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "google"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Google Play's User Data policy says the privacy policy must describe how personal and sensitive user data is handled securely.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "encrypt",
+              "encrypted",
+              "encryption",
+              "secure",
+              "securely",
+              "security",
+              "safeguards"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "not bundled (platform policy: paraphrase only)"
+        }
+      ],
+      "source": {
+        "url": "https://support.google.com/googleplay/android-developer/answer/10144311?hl=en",
+        "title": "User Data",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only"
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-4 note, session 2, second look"
+    },
+    {
+      "id": "google.user-data.policy-labeled-public-url",
+      "title": "Labelled as a privacy policy, public, not a PDF",
+      "jurisdiction": "platform-google",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "google"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Google Play's User Data policy says the page must be clearly labelled as a privacy policy (for example in its title) and must sit at a live, public web address that is not region-locked, not a PDF and not editable. The skill checks only for the words privacy policy; confirm the web address yourself.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "privacy policy",
+              "privacy notice"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "not bundled (platform policy: paraphrase only)"
+        }
+      ],
+      "source": {
+        "url": "https://support.google.com/googleplay/android-developer/answer/10144311?hl=en",
+        "title": "User Data",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only"
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-4 note, session 2, second look"
+    },
+    {
+      "id": "google.account-deletion.in-app-and-web",
+      "title": "Account deletion in the app and on the web",
+      "jurisdiction": "platform-google",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "google"
+          },
+          {
+            "fact": "accounts",
+            "equals": true
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Google Play's account deletion policy says that if users can create an account, they must be able to ask for the account and its data to be deleted from inside the app. Deactivating or freezing an account does not count. The skill looks for a delete-account route, control or link in the project.",
+          "check": {
+            "type": "inventory_has",
+            "category": "account_deletion"
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "not bundled (platform policy: paraphrase only)"
+        },
+        {
+          "id": "r2",
+          "text": "Google Play's account deletion policy also says users must be able to ask for deletion outside the app, for example on a web page that names the app or developer as on the store listing and shows the deletion steps prominently. The skill checks that the pages say how to delete an account.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "delete your account",
+              "delete my account",
+              "deleting your account",
+              "account deletion",
+              "delete an account",
+              "request deletion of your account",
+              "close your account"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "not bundled (platform policy: paraphrase only)"
+        }
+      ],
+      "source": {
+        "url": "https://support.google.com/googleplay/android-developer/answer/13327111?hl=en",
+        "title": "Understanding Google Play's app account deletion requirements",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only"
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-4 note, session 2, second look"
+    },
+    {
+      "id": "google.account-deletion.retention-disclosed",
+      "title": "Data kept after deletion is explained",
+      "jurisdiction": "platform-google",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "google"
+          },
+          {
+            "fact": "accounts",
+            "equals": true
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Google Play's User Data policy says that if some data is kept after an account is deleted (for example for security, fraud prevention or legal duties), users must be told, for example in the privacy policy.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "after you delete",
+              "after deletion",
+              "after your account is deleted",
+              "after we delete",
+              "retain",
+              "retained",
+              "we may keep"
+            ]
+          },
+          "tier_if_unmet": "consider",
+          "excerpt": "not bundled (platform policy: paraphrase only)"
+        }
+      ],
+      "source": {
+        "url": "https://support.google.com/googleplay/android-developer/answer/10144311?hl=en",
+        "title": "User Data",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only"
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-4 note, session 2, second look"
+    },
+    {
+      "id": "google.user-data.third-party-ai",
+      "title": "Data sent to an AI provider disclosed",
+      "jurisdiction": "platform-google",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "google"
+          },
+          {
+            "fact": "uses_ai_features",
+            "equals": true
+          },
+          {
+            "inventory": "ai"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Google Play's User Data policy says its duties (limited use, disclosure and consent) also apply to data sent to third-party AI services. The pages should say that user data is sent to an AI service. Whether the provider must be named is a question for a lawyer.",
+          "check": {
+            "type": "claim_present",
+            "claim": "ai_disclosure"
+          },
+          "tier_if_unmet": "lawyer",
+          "excerpt": "not bundled (platform policy: paraphrase only)"
+        }
+      ],
+      "source": {
+        "url": "https://support.google.com/googleplay/android-developer/answer/10144311?hl=en",
+        "title": "User Data",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only"
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-4 note, session 2, second look"
+    },
+    {
+      "id": "google.families.children-data-and-ads",
+      "title": "Children's data and ads",
+      "jurisdiction": "platform-google",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "google"
+          },
+          {
+            "fact": "children_audience",
+            "in": [
+              "mixed",
+              "directed"
+            ]
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Google Play's Families policy says an app whose audience includes children must disclose any personal and sensitive data it collects from children, including through SDKs, and must follow children's privacy laws such as COPPA and the GDPR.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "children",
+              "child",
+              "kids",
+              "minors",
+              "under 13",
+              "under the age of"
+            ]
+          },
+          "tier_if_unmet": "lawyer",
+          "excerpt": "not bundled (platform policy: paraphrase only)"
+        },
+        {
+          "id": "r2",
+          "text": "Google Play's Families policy says ads shown to children or users of unknown age may come only from ads SDKs on Google's list for family apps and may not be interest-based or remarketing. The project has an advertising SDK; a person should check it against that list.",
+          "check": {
+            "type": "inventory_lacks",
+            "category": "advertising"
+          },
+          "tier_if_unmet": "lawyer",
+          "excerpt": "not bundled (platform policy: paraphrase only)"
+        },
+        {
+          "id": "r3",
+          "text": "Google Play's Families policy says apps for children must not send certain device identifiers (including the advertising ID) from children or users of unknown age, and limits SDKs not approved for child-directed services. The project has an analytics SDK; a person should check what it sends.",
+          "check": {
+            "type": "inventory_lacks",
+            "category": "analytics"
+          },
+          "tier_if_unmet": "lawyer",
+          "excerpt": "not bundled (platform policy: paraphrase only)"
+        }
+      ],
+      "source": {
+        "url": "https://support.google.com/googleplay/android-developer/answer/9893335?hl=en",
+        "title": "Google Play Families Policies",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only"
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-4 note, session 2, second look"
+    },
+    {
+      "id": "google.ugc.terms-prohibit-objectionable",
+      "title": "Terms for user posts define banned content",
+      "jurisdiction": "platform-google",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "google"
+          },
+          {
+            "fact": "user_content",
+            "equals": true
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Google Play's User Generated Content policy says users must accept terms of use or a user policy before posting, and those terms must define and prohibit objectionable content and behaviour.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "prohibited",
+              "objectionable",
+              "you may not post",
+              "you agree not to",
+              "not allowed to post",
+              "you must not post"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "not bundled (platform policy: paraphrase only)"
+        }
+      ],
+      "source": {
+        "url": "https://support.google.com/googleplay/android-developer/answer/9876937?hl=en",
+        "title": "User Generated Content",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only"
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-4 note, session 2, second look"
+    },
+    {
+      "id": "google.subscriptions.renewal-cancel-disclosure",
+      "title": "Renewal and cancellation disclosed",
+      "jurisdiction": "platform-google",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "google"
+          },
+          {
+            "fact": "sells",
+            "in": [
+              "subscriptions",
+              "both"
+            ]
+          },
+          {
+            "fact": "auto_renewal",
+            "equals": true
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Google Play's Subscriptions policy says the app must clearly state the price, billing frequency and automatic renewal terms, and for a free trial how long it lasts and when it turns into a paid plan. These are mainly duties for the purchase screen; the pages only help.",
+          "check": {
+            "type": "claim_present",
+            "claim": "auto_renewal"
+          },
+          "tier_if_unmet": "consider",
+          "excerpt": "not bundled (platform policy: paraphrase only)"
+        },
+        {
+          "id": "r2",
+          "text": "Google Play's Subscriptions policy says the app must explain how to manage or cancel a subscription and give an easy way to cancel from inside the app.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "cancel",
+              "cancellation",
+              "unsubscribe",
+              "manage your subscription"
+            ]
+          },
+          "tier_if_unmet": "consider",
+          "excerpt": "not bundled (platform policy: paraphrase only)"
+        }
+      ],
+      "source": {
+        "url": "https://support.google.com/googleplay/android-developer/answer/9900533?hl=en",
+        "title": "Subscriptions",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only"
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-4 note, session 2, second look"
+    },
+    {
+      "id": "google.ai-content.in-app-reporting",
+      "title": "Report AI output in the app",
+      "jurisdiction": "platform-google",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "google"
+          },
+          {
+            "fact": "uses_ai_features",
+            "equals": true
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Google Play's AI-Generated Content policy says apps that generate content with AI must let users report or flag offensive output without leaving the app. The skill cannot see that control; it checks only whether the pages tell users how to report content, so a person should confirm the in-app control.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "report content",
+              "report offensive",
+              "report inappropriate",
+              "report a response",
+              "report abuse",
+              "flag content",
+              "flag a response",
+              "report harmful"
+            ]
+          },
+          "tier_if_unmet": "consider",
+          "excerpt": "not bundled (platform policy: paraphrase only)"
+        }
+      ],
+      "source": {
+        "url": "https://support.google.com/googleplay/android-developer/answer/13985936?hl=en",
+        "title": "AI-Generated Content",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only"
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-4 note, session 2, second look"
+    },
+    {
+      "id": "apple.5-1-1-i.privacy-policy-link",
+      "title": "Privacy policy linked in the app (Apple)",
+      "jurisdiction": "platform-apple",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "apple"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Apple's App Review Guidelines (unchecked lead) say a privacy policy should be linked in App Store Connect and inside the app where it is easy to find. The skill looks for a link to the privacy policy in the project.",
+          "check": {
+            "type": "link_present",
+            "contains": "privacy"
+          },
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "url": "https://developer.apple.com/app-store/review/guidelines/",
+        "title": "App Review Guidelines",
+        "retrieved": null,
+        "reuse_basis": "paraphrase only; Apple pages not yet read from the primary source in a session; paraphrased leads only"
+      },
+      "status": "unchecked",
+      "last_checked": null,
+      "checked_by": null
+    },
+    {
+      "id": "apple.5-1-1-i.policy-content",
+      "title": "Policy content Apple lists",
+      "jurisdiction": "platform-apple",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "apple"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Apple's App Review Guidelines (unchecked lead) say the privacy policy should explain how a user can withdraw consent.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "revoke",
+              "withdraw consent",
+              "withdraw your consent",
+              "opt out"
+            ]
+          },
+          "tier_if_unmet": "consider"
+        },
+        {
+          "id": "r2",
+          "text": "Apple's App Review Guidelines (unchecked lead) say the privacy policy should explain data retention and deletion and how a user can ask for deletion.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "retain",
+              "retention",
+              "request deletion",
+              "delete your data",
+              "deletion"
+            ]
+          },
+          "tier_if_unmet": "consider"
+        },
+        {
+          "id": "r3",
+          "text": "Apple's App Review Guidelines (unchecked lead) say the privacy policy should confirm that third parties with access to user data give the same or equal protection.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "same protection",
+              "equal protection",
+              "equivalent protection",
+              "same level of protection",
+              "comparable protection"
+            ]
+          },
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "url": "https://developer.apple.com/app-store/review/guidelines/",
+        "title": "App Review Guidelines",
+        "retrieved": null,
+        "reuse_basis": "paraphrase only; Apple pages not yet read from the primary source in a session; paraphrased leads only"
+      },
+      "status": "unchecked",
+      "last_checked": null,
+      "checked_by": null
+    },
+    {
+      "id": "apple.5-1-1-v.account-deletion",
+      "title": "Account deletion inside the app (Apple)",
+      "jurisdiction": "platform-apple",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "apple"
+          },
+          {
+            "fact": "accounts",
+            "equals": true
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Apple's account deletion guidance (unchecked lead) says an app that supports account creation should let people start deleting their account inside the app; deactivating alone is not enough. The skill looks for a delete-account route, control or link in the project.",
+          "check": {
+            "type": "inventory_has",
+            "category": "account_deletion"
+          },
+          "tier_if_unmet": "consider"
+        },
+        {
+          "id": "r2",
+          "text": "Apple's account deletion guidance (unchecked lead) also says a web page may finish the deletion if the app links straight to it. The skill checks that the pages say how to delete an account.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "delete your account",
+              "delete my account",
+              "deleting your account",
+              "account deletion",
+              "delete an account",
+              "request deletion of your account",
+              "close your account"
+            ]
+          },
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "url": "https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion",
+        "title": "5.1.1(v): Offering account deletion in your app",
+        "retrieved": null,
+        "reuse_basis": "paraphrase only; Apple pages not yet read from the primary source in a session; paraphrased leads only"
+      },
+      "status": "unchecked",
+      "last_checked": null,
+      "checked_by": null
+    },
+    {
+      "id": "apple.5-1-2-i.third-party-ai",
+      "title": "Sharing with third-party AI disclosed (Apple)",
+      "jurisdiction": "platform-apple",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "apple"
+          },
+          {
+            "fact": "uses_ai_features",
+            "equals": true
+          },
+          {
+            "inventory": "ai"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Apple's App Review Guidelines (unchecked lead) say an app should clearly disclose where personal data is shared with third parties, including third-party AI, and get explicit permission first. The pages should say that data goes to an AI service; the permission step happens in the app and a page cannot show it.",
+          "check": {
+            "type": "claim_present",
+            "claim": "ai_disclosure"
+          },
+          "tier_if_unmet": "lawyer"
+        }
+      ],
+      "source": {
+        "url": "https://developer.apple.com/app-store/review/guidelines/",
+        "title": "App Review Guidelines",
+        "retrieved": null,
+        "reuse_basis": "paraphrase only; Apple pages not yet read from the primary source in a session; paraphrased leads only"
+      },
+      "status": "unchecked",
+      "last_checked": null,
+      "checked_by": null
+    },
+    {
+      "id": "apple.5-1-1-ii.purpose-strings",
+      "title": "Purpose strings match the policy (Apple)",
+      "jurisdiction": "platform-apple",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "apple"
+          },
+          {
+            "inventory": "permission"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Apple's purpose string guidance (unchecked lead) says each protected resource the app asks for needs a clear, specific purpose string. The project asks for device permissions; the privacy policy should mention the same kinds of data. A person should also read each purpose string.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "camera",
+              "microphone",
+              "location",
+              "contacts",
+              "photos",
+              "photo library",
+              "calendar",
+              "health",
+              "bluetooth",
+              "motion"
+            ]
+          },
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "url": "https://developer.apple.com/help/app-review/guideline-reference/5-1-1-purpose-strings",
+        "title": "5.1.1(ii): Write clear purpose strings",
+        "retrieved": null,
+        "reuse_basis": "paraphrase only; Apple pages not yet read from the primary source in a session; paraphrased leads only"
+      },
+      "status": "unchecked",
+      "last_checked": null,
+      "checked_by": null
+    },
+    {
+      "id": "apple.4-8.login-services",
+      "title": "Equivalent private login option (Apple)",
+      "jurisdiction": "platform-apple",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "apple"
+          },
+          {
+            "inventory": "social_login"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Apple's App Review Guidelines (unchecked lead) say an app that uses a third-party or social login for the main account should also offer an equivalent login option with stated privacy features, unless an exception applies. The skill looks only for Sign in with Apple in the project; whether that or another option meets the rule, or an exception applies, a person must decide.",
+          "check": {
+            "type": "inventory_has",
+            "category": "social_login",
+            "name": "Sign in with Apple"
+          },
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "url": "https://developer.apple.com/app-store/review/guidelines/",
+        "title": "App Review Guidelines",
+        "retrieved": null,
+        "reuse_basis": "paraphrase only; Apple pages not yet read from the primary source in a session; paraphrased leads only"
+      },
+      "status": "unchecked",
+      "last_checked": null,
+      "checked_by": null
+    },
+    {
+      "id": "apple.5-1-4.kids-privacy",
+      "title": "Kids apps: policy and no third-party ads (Apple)",
+      "jurisdiction": "platform-apple",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "apple"
+          },
+          {
+            "fact": "children_audience",
+            "in": [
+              "mixed",
+              "directed"
+            ]
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Apple's App Review Guidelines (unchecked lead) say apps for kids, or that collect personal information from a minor, should include a privacy policy and follow children's privacy laws.",
+          "check": {
+            "type": "link_present",
+            "contains": "privacy"
+          },
+          "tier_if_unmet": "consider"
+        },
+        {
+          "id": "r2",
+          "text": "Apple's App Review Guidelines (unchecked lead) say Kids Category apps should generally not include third-party advertising. The project has an advertising SDK; a person should check it.",
+          "check": {
+            "type": "inventory_lacks",
+            "category": "advertising"
+          },
+          "tier_if_unmet": "lawyer"
+        },
+        {
+          "id": "r3",
+          "text": "Apple's App Review Guidelines (unchecked lead) say Kids Category apps should generally not include third-party analytics or send identifying or device information to third parties. The project has an analytics SDK; a person should check it.",
+          "check": {
+            "type": "inventory_lacks",
+            "category": "analytics"
+          },
+          "tier_if_unmet": "lawyer"
+        }
+      ],
+      "source": {
+        "url": "https://developer.apple.com/app-store/review/guidelines/",
+        "title": "App Review Guidelines",
+        "retrieved": null,
+        "reuse_basis": "paraphrase only; Apple pages not yet read from the primary source in a session; paraphrased leads only"
+      },
+      "status": "unchecked",
+      "last_checked": null,
+      "checked_by": null
+    },
+    {
+      "id": "apple.3-1-2-c.subscription-info",
+      "title": "What the subscriber gets (Apple)",
+      "jurisdiction": "platform-apple",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "app_stores",
+            "contains": "apple"
+          },
+          {
+            "fact": "sells",
+            "in": [
+              "subscriptions",
+              "both"
+            ]
+          },
+          {
+            "fact": "auto_renewal",
+            "equals": true
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "Apple's App Review Guidelines (unchecked lead) say that before asking a user to subscribe, the app should clearly describe what the user gets for the price. This is mainly a purchase screen duty; the pages should at least describe the renewal terms.",
+          "check": {
+            "type": "claim_present",
+            "claim": "auto_renewal"
+          },
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "url": "https://developer.apple.com/app-store/review/guidelines/",
+        "title": "App Review Guidelines",
+        "retrieved": null,
+        "reuse_basis": "paraphrase only; Apple pages not yet read from the primary source in a session; paraphrased leads only"
+      },
+      "status": "unchecked",
+      "last_checked": null,
+      "checked_by": null
+    }
+  ]
+}
