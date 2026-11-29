@@ -1,0 +1,432 @@
+{
+  "kind": "consistency",
+  "pack": "consistency",
+  "rules": [
+    {
+      "applies_when": {
+        "all": [
+          {
+            "inventory": "analytics"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": null,
+      "id": "consistency.analytics-not-mentioned",
+      "jurisdiction": "none",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "analytics",
+              "usage statistics",
+              "usage data",
+              "measure how",
+              "how people use"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (consistency check; no source)",
+          "id": "r1",
+          "text": "The project has analytics code, but the legal pages never mention it. Pages that describe what the app does help readers trust them. This is a consistency check, not a rule from any law.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": null,
+      "status": "unchecked",
+      "title": "Analytics in use, not mentioned on the pages"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "inventory": "advertising"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": null,
+      "id": "consistency.advertising-not-mentioned",
+      "jurisdiction": "none",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "advertising",
+              "advertisements",
+              "ads",
+              "advertisers",
+              "ad networks",
+              "ad partners"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (consistency check; no source)",
+          "id": "r1",
+          "text": "The project has advertising code, but the legal pages never mention it. Pages that describe what the app does help readers trust them. This is a consistency check, not a rule from any law.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": null,
+      "status": "unchecked",
+      "title": "Advertising code in use, not mentioned on the pages"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "inventory": "payments"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": null,
+      "id": "consistency.payments-not-mentioned",
+      "jurisdiction": "none",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "payment",
+              "payments",
+              "billing",
+              "card details",
+              "purchase",
+              "purchases"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (consistency check; no source)",
+          "id": "r1",
+          "text": "The project has a payment service, but the legal pages never mention it. Pages that describe what the app does help readers trust them. This is a consistency check, not a rule from any law.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": null,
+      "status": "unchecked",
+      "title": "Payments in use, not mentioned on the pages"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "inventory": "errors"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": null,
+      "id": "consistency.errors-not-mentioned",
+      "jurisdiction": "none",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "crash",
+              "crashes",
+              "error reports",
+              "error reporting",
+              "diagnostic",
+              "diagnostics"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (consistency check; no source)",
+          "id": "r1",
+          "text": "The project has error or crash reporting, but the legal pages never mention it. Pages that describe what the app does help readers trust them. This is a consistency check, not a rule from any law.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": null,
+      "status": "unchecked",
+      "title": "Error or crash reporting in use, not mentioned on the pages"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "inventory": "support_widget"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": null,
+      "id": "consistency.support-widget-not-mentioned",
+      "jurisdiction": "none",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "customer support",
+              "support chat",
+              "live chat",
+              "help desk",
+              "chat widget",
+              "support tool"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (consistency check; no source)",
+          "id": "r1",
+          "text": "The project has a support or chat widget, but the legal pages never mention it. Pages that describe what the app does help readers trust them. This is a consistency check, not a rule from any law.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": null,
+      "status": "unchecked",
+      "title": "A support or chat widget in use, not mentioned on the pages"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "inventory": "email"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": null,
+      "id": "consistency.email-service-not-mentioned",
+      "jurisdiction": "none",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "email",
+              "e-mail",
+              "newsletter",
+              "text message",
+              "text messages",
+              "SMS"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (consistency check; no source)",
+          "id": "r1",
+          "text": "The project has an email or messaging service, but the legal pages never mention it. Pages that describe what the app does help readers trust them. This is a consistency check, not a rule from any law.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": null,
+      "status": "unchecked",
+      "title": "An email or messaging service in use, not mentioned on the pages"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "inventory": "maps"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": null,
+      "id": "consistency.maps-not-mentioned",
+      "jurisdiction": "none",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "location",
+              "maps",
+              "map"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (consistency check; no source)",
+          "id": "r1",
+          "text": "The project has maps or location code, but the legal pages never mention it. Pages that describe what the app does help readers trust them. This is a consistency check, not a rule from any law.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": null,
+      "status": "unchecked",
+      "title": "Maps or location services in use, not mentioned on the pages"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "inventory": "social_login"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": null,
+      "id": "consistency.social-login-not-mentioned",
+      "jurisdiction": "none",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "sign in with",
+              "log in with",
+              "login with",
+              "social login",
+              "third-party sign-in",
+              "third-party login"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (consistency check; no source)",
+          "id": "r1",
+          "text": "The project has sign-in with another service, but the legal pages never mention it. Pages that describe what the app does help readers trust them. This is a consistency check, not a rule from any law.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": null,
+      "status": "unchecked",
+      "title": "Sign-in with another service in use, not mentioned on the pages"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "inventory": "form_field",
+            "name": "email field"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": null,
+      "id": "consistency.email-field-not-mentioned",
+      "jurisdiction": "none",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "email",
+              "e-mail",
+              "email address",
+              "email addresses",
+              "contact details"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (consistency check; no source)",
+          "id": "r1",
+          "text": "The project has a form field for email addresses, but the legal pages never mention it. Pages that describe what the app does help readers trust them. This is a consistency check, not a rule from any law.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": null,
+      "status": "unchecked",
+      "title": "Email addresses collected, not mentioned on the pages"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "inventory": "form_field",
+            "name": "date of birth field"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": null,
+      "id": "consistency.birth-date-not-mentioned",
+      "jurisdiction": "none",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "date of birth",
+              "birth date",
+              "birthday",
+              "your age",
+              "age"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (consistency check; no source)",
+          "id": "r1",
+          "text": "The project has a form field for a date of birth, but the legal pages never mention it. Pages that describe what the app does help readers trust them. This is a consistency check, not a rule from any law.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": null,
+      "status": "unchecked",
+      "title": "Dates of birth or ages collected, not mentioned on the pages"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "inventory": "form_field",
+            "name": "phone field"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": null,
+      "id": "consistency.phone-field-not-mentioned",
+      "jurisdiction": "none",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "phone",
+              "phone number",
+              "telephone",
+              "mobile number"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (consistency check; no source)",
+          "id": "r1",
+          "text": "The project has a form field for phone numbers, but the legal pages never mention it. Pages that describe what the app does help readers trust them. This is a consistency check, not a rule from any law.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": null,
+      "status": "unchecked",
+      "title": "Phone numbers collected, not mentioned on the pages"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "inventory": "cookies"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": null,
+      "id": "consistency.cookies-not-mentioned",
+      "jurisdiction": "none",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "cookie",
+              "cookies",
+              "similar technologies",
+              "local storage"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (consistency check; no source)",
+          "id": "r1",
+          "text": "The project has code that sets cookies, but the legal pages never mention it. Pages that describe what the app does help readers trust them. This is a consistency check, not a rule from any law.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": null,
+      "status": "unchecked",
+      "title": "Cookies or browser storage in use, not mentioned on the pages"
+    }
+  ],
+  "version": "2026-11-29"
+}
