@@ -1,0 +1,7 @@
+Source: https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312
+Title: Children's Online Privacy Protection Rule (COPPA Rule), Title 16 Part 312 of the Code of Federal Regulations, section 312.10 (eCFR)
+Read: 2026-11-29
+Reuse: US federal government work
+Cites: 16 CFR 312.10
+---
+Personal information collected online from a child may not be retained indefinitely. At a minimum, the operator must establish, implement, and maintain a written data retention policy that sets forth the purposes for which children's personal information is collected, the business need for retaining such information, and a timeframe for deletion of such information. The operator must provide its written data retention policy addressing personal information collected from children in the notice on the website or online service provided in accordance with § 312.4(d).

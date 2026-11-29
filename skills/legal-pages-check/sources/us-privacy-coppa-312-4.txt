@@ -1,0 +1,7 @@
+Source: https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312
+Title: Children's Online Privacy Protection Rule (COPPA Rule), Title 16 Part 312 of the Code of Federal Regulations, section 312.4(d)(2) (eCFR)
+Read: 2026-11-29
+Reuse: US federal government work
+Cites: 16 CFR 312.4
+---
+(2) A description of what information the operator collects from children, including whether the website or online service enables a child to make personal information publicly available; how the operator uses such information; the operator's disclosure practices for such information, including the identities and specific categories of any third parties to which the operator discloses personal information and the purposes for such disclosures; and the operator's data retention policy as required under § 312.10;

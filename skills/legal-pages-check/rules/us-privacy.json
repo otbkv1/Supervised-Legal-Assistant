@@ -1,0 +1,776 @@
+{
+  "kind": "law",
+  "pack": "us-privacy",
+  "rules": [
+    {
+      "applies_when": {
+        "all": [
+          {
+            "contains": "US-CA",
+            "fact": "user_regions"
+          }
+        ],
+        "any": [
+          {
+            "inventory": "form_field"
+          },
+          {
+            "inventory": "auth"
+          },
+          {
+            "inventory": "email"
+          },
+          {
+            "inventory": "payments"
+          },
+          {
+            "inventory": "analytics"
+          },
+          {
+            "inventory": "advertising"
+          }
+        ]
+      },
+      "checked_by": "RP-OS-2 note, session 2, second look",
+      "id": "us-ca-calopa.effective_date",
+      "jurisdiction": "US-CA",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "claim": "effective_date",
+            "type": "claim_present"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r1",
+          "text": "California's CalOPPA says the privacy policy of a commercial website or online service that collects personally identifiable information from California residents must identify its effective date.",
+          "tier_if_unmet": "missing"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "California statute text; reuse terms of leginfo.legislature.ca.gov not read, so no excerpt is bundled (paraphrase only)",
+        "title": "California Code, BPC 22575. (Internet Privacy Requirements, CalOPPA)",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=22575."
+      },
+      "status": "checked",
+      "title": "Privacy policy states its effective date"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "contains": "US-CA",
+            "fact": "user_regions"
+          }
+        ],
+        "any": [
+          {
+            "inventory": "form_field"
+          },
+          {
+            "inventory": "auth"
+          },
+          {
+            "inventory": "email"
+          },
+          {
+            "inventory": "payments"
+          },
+          {
+            "inventory": "analytics"
+          },
+          {
+            "inventory": "advertising"
+          }
+        ]
+      },
+      "checked_by": "RP-OS-2 note, session 2, second look",
+      "id": "us-ca-calopa.change_notice",
+      "jurisdiction": "US-CA",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "changes to this policy",
+              "changes to this privacy policy",
+              "material changes",
+              "we will notify",
+              "we may update this",
+              "notify you of changes"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r1",
+          "text": "California's CalOPPA says the privacy policy must describe how the operator tells users of the site or service about material changes to the policy.",
+          "tier_if_unmet": "missing"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "California statute text; reuse terms of leginfo.legislature.ca.gov not read, so no excerpt is bundled (paraphrase only)",
+        "title": "California Code, BPC 22575. (Internet Privacy Requirements, CalOPPA)",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=22575."
+      },
+      "status": "checked",
+      "title": "Policy says how users learn of material changes"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "contains": "US-CA",
+            "fact": "user_regions"
+          }
+        ],
+        "any": [
+          {
+            "inventory": "analytics"
+          },
+          {
+            "inventory": "advertising"
+          }
+        ]
+      },
+      "checked_by": "RP-OS-2 note, session 2, second look",
+      "id": "us-ca-calopa.dnt",
+      "jurisdiction": "US-CA",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "do not track",
+              "do-not-track",
+              "DNT",
+              "Global Privacy Control",
+              "GPC",
+              "opt-out preference signal"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r1",
+          "text": "California's CalOPPA says that if the operator collects information about a user's activity over time and across third-party sites or services, the privacy policy must say how it responds to browser \"do not track\" signals or similar choice mechanisms (or link to a description of the protocol it follows). The project has analytics or advertising code, which often does this kind of collection; a person should confirm whether it does here.",
+          "tier_if_unmet": "missing"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "California statute text; reuse terms of leginfo.legislature.ca.gov not read, so no excerpt is bundled (paraphrase only)",
+        "title": "California Code, BPC 22575. (Internet Privacy Requirements, CalOPPA)",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=22575."
+      },
+      "status": "checked",
+      "title": "Policy says how it responds to Do Not Track signals"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "contains": "US-CA",
+            "fact": "user_regions"
+          }
+        ],
+        "any": [
+          {
+            "inventory": "advertising"
+          },
+          {
+            "inventory": "analytics"
+          },
+          {
+            "inventory": "social_login"
+          }
+        ]
+      },
+      "checked_by": "RP-OS-2 note, session 2, second look",
+      "id": "us-ca-calopa.other_parties_tracking",
+      "jurisdiction": "US-CA",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "third parties may collect",
+              "other parties may collect",
+              "third-party cookies",
+              "across different websites",
+              "across other websites",
+              "over time and across"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r1",
+          "text": "California's CalOPPA says the privacy policy must disclose whether other parties may collect personally identifiable information about a user's activity over time and across different websites when the user uses the site or service.",
+          "tier_if_unmet": "missing"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "California statute text; reuse terms of leginfo.legislature.ca.gov not read, so no excerpt is bundled (paraphrase only)",
+        "title": "California Code, BPC 22575. (Internet Privacy Requirements, CalOPPA)",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=22575."
+      },
+      "status": "checked",
+      "title": "Policy says whether other parties track users across sites"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "contains": "US-CA",
+            "fact": "user_regions"
+          },
+          {
+            "fact": "ccpa_covered",
+            "in": [
+              "yes",
+              "unsure"
+            ]
+          }
+        ],
+        "any": []
+      },
+      "checked_by": "RP-OS-2 note, session 2, second look",
+      "id": "us-ca-ccpa.sale_share_statement",
+      "jurisdiction": "US-CA",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "sold or shared",
+              "sell or share",
+              "we do not sell",
+              "we don't sell",
+              "we have not sold",
+              "we never sell"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r1",
+          "text": "California's CCPA says a covered business's privacy policy must list the categories of personal information it sold or shared in the last 12 months, or, if it sold or shared none, say so prominently. Whether the app's owner is a business this law covers depends on revenue and data-volume thresholds the tool cannot see, so a person must decide.",
+          "tier_if_unmet": "lawyer"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "California statute text; reuse terms of leginfo.legislature.ca.gov not read, so no excerpt is bundled (paraphrase only)",
+        "title": "California Code, CIV 1798.130.",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.130."
+      },
+      "status": "checked",
+      "title": "Policy lists what is sold or shared, or says none is"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "contains": "US-CA",
+            "fact": "user_regions"
+          },
+          {
+            "fact": "ccpa_covered",
+            "in": [
+              "yes",
+              "unsure"
+            ]
+          },
+          {
+            "inventory": "advertising"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": "RP-OS-2 note, session 2, second look",
+      "id": "us-ca-ccpa.opt_out_link",
+      "jurisdiction": "US-CA",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "Do Not Sell or Share My Personal Information",
+              "Your Privacy Choices",
+              "Your California Privacy Choices",
+              "opt-out preference signal",
+              "opt-out preference signals"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r1",
+          "text": "California's CCPA says a covered business that sells or shares personal information must put a clear and conspicuous link titled \"Do Not Sell or Share My Personal Information\" (or an allowed alternative such as \"Your Privacy Choices\") on its homepage, unless it honors opt-out preference signals and says so in its privacy policy. The project has advertising code; whether that is \"sharing\" for cross-context behavioral advertising is for a person to decide. This check only reads the legal pages; it cannot see whether the homepage link exists. Whether the app's owner is a business this law covers depends on revenue and data-volume thresholds the tool cannot see, so a person must decide.",
+          "tier_if_unmet": "lawyer"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "California statute text; reuse terms of leginfo.legislature.ca.gov not read, so no excerpt is bundled (paraphrase only)",
+        "title": "California Code, CIV 1798.135.",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.135."
+      },
+      "status": "checked",
+      "title": "\"Do Not Sell or Share\" link when the app shares for ads"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "contains": "US-CA",
+            "fact": "user_regions"
+          },
+          {
+            "fact": "ccpa_covered",
+            "in": [
+              "yes",
+              "unsure"
+            ]
+          }
+        ],
+        "any": []
+      },
+      "checked_by": "RP-OS-2 note, session 2, second look",
+      "id": "us-ca-ccpa.rights_and_methods",
+      "jurisdiction": "US-CA",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "claim": "deletion_right",
+            "type": "claim_present"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r1",
+          "text": "California's CCPA says a covered business's privacy policy must describe users' rights, including the right to delete. Whether the app's owner is a business this law covers depends on revenue and data-volume thresholds the tool cannot see, so a person must decide.",
+          "tier_if_unmet": "lawyer"
+        },
+        {
+          "check": {
+            "any": [
+              "right to know",
+              "right to correct",
+              "correct inaccurate"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r2",
+          "text": "California's CCPA says a covered business's privacy policy must describe users' rights, including the rights to know and to correct personal information, and not to be retaliated against for using them. Whether the app's owner is a business this law covers depends on revenue and data-volume thresholds the tool cannot see, so a person must decide.",
+          "tier_if_unmet": "lawyer"
+        },
+        {
+          "check": {
+            "claim": "contact",
+            "type": "claim_present"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r3",
+          "text": "California's CCPA says a covered business must give two or more ways to send a request (a business that operates only online and has a direct relationship with the user may give an email address alone). The pages show no contact method. Whether the app's owner is a business this law covers depends on revenue and data-volume thresholds the tool cannot see, so a person must decide.",
+          "tier_if_unmet": "lawyer"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "California statute text; reuse terms of leginfo.legislature.ca.gov not read, so no excerpt is bundled (paraphrase only)",
+        "title": "California Code, CIV 1798.130.",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.130."
+      },
+      "status": "checked",
+      "title": "Policy explains rights and how to send a request"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "contains": "US-CA",
+            "fact": "user_regions"
+          },
+          {
+            "fact": "ccpa_covered",
+            "in": [
+              "yes",
+              "unsure"
+            ]
+          }
+        ],
+        "any": []
+      },
+      "checked_by": "RP-OS-2 note, session 2, second look",
+      "id": "us-ca-ccpa.retention",
+      "jurisdiction": "US-CA",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "retain",
+              "retained",
+              "retention",
+              "how long we keep",
+              "keep your",
+              "delete after"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r1",
+          "text": "California's CCPA says a covered business must tell users, at or before collection, how long it intends to keep each category of personal information, or the criteria used to decide that. Whether the app's owner is a business this law covers depends on revenue and data-volume thresholds the tool cannot see, so a person must decide.",
+          "tier_if_unmet": "lawyer"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "California statute text; reuse terms of leginfo.legislature.ca.gov not read, so no excerpt is bundled (paraphrase only)",
+        "title": "California Code, CIV 1798.100.",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.100."
+      },
+      "status": "checked",
+      "title": "Notice states how long each category is kept"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "contains": "US-CA",
+            "fact": "user_regions"
+          },
+          {
+            "fact": "ccpa_covered",
+            "in": [
+              "yes",
+              "unsure"
+            ]
+          },
+          {
+            "fact": "app_stores",
+            "not_empty": true
+          }
+        ],
+        "any": []
+      },
+      "checked_by": "RP-OS-2 note, session 2, second look",
+      "id": "us-ca-ccpa.app_settings_link",
+      "jurisdiction": "US-CA",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "contains": "privacy",
+            "type": "link_present"
+          },
+          "excerpt": "not bundled (reuse of the CCPA regulations text not yet decided)",
+          "id": "r1",
+          "text": "California's CCPA regulations say a covered business's mobile app must also include a link to the privacy policy in the app's settings menu. This check only looks for a privacy link anywhere in the project; a person must confirm it is reachable from the settings menu. Whether the app's owner is a business this law covers depends on revenue and data-volume thresholds the tool cannot see, so a person must decide.",
+          "tier_if_unmet": "lawyer"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "California Privacy Protection Agency copy of the CCPA regulations; reuse of the text not yet decided, so paraphrase only",
+        "title": "California Consumer Privacy Act Regulations (Title 11, Division 6, Chapter 1), Effective 1/1/2026, section 7011(d)",
+        "url": "https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf"
+      },
+      "status": "checked",
+      "title": "Mobile app links the privacy policy in its settings"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "fact": "children_audience",
+            "in": [
+              "mixed",
+              "directed"
+            ]
+          }
+        ],
+        "any": []
+      },
+      "checked_by": "RP-OS-2 note, session 2, second look",
+      "id": "us-coppa.child_notice",
+      "jurisdiction": "US",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "parent",
+              "parents",
+              "parental"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "sources/us-privacy-coppa-312-4.txt",
+          "id": "r1",
+          "text": "The FTC's COPPA Rule (16 CFR 312.4(d)) says a service directed to children, or with a mixed audience, must post an online notice of its practices regarding children, including, where it applies, that a parent can review or have deleted the child's information and refuse further collection, and how. The pages never mention parents.",
+          "tier_if_unmet": "missing"
+        },
+        {
+          "check": {
+            "any": [
+              "children",
+              "child",
+              "under 13",
+              "under the age of 13"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "sources/us-privacy-coppa-312-4.txt",
+          "id": "r2",
+          "text": "The FTC's COPPA Rule (16 CFR 312.4(d)) says the online notice must describe what information is collected from children, whether a child can make personal information public, and how it is used. The pages never mention children.",
+          "tier_if_unmet": "missing"
+        },
+        {
+          "check": {
+            "claim": "contact",
+            "type": "claim_present"
+          },
+          "excerpt": "sources/us-privacy-coppa-312-4.txt",
+          "id": "r3",
+          "text": "The FTC's COPPA Rule (16 CFR 312.4(d)) says the online notice must give the name, address, telephone number and email address of every operator collecting or keeping children's personal information. The pages show no contact method at all.",
+          "tier_if_unmet": "missing"
+        },
+        {
+          "check": {
+            "any": [
+              "third party",
+              "third parties"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "sources/us-privacy-coppa-312-4.txt",
+          "id": "r4",
+          "text": "The FTC's COPPA Rule (16 CFR 312.4(d)) says the online notice must describe disclosure practices, including the identities and specific categories of any third parties that receive children's personal information and why. The pages never mention third parties, not even to say none receive it.",
+          "tier_if_unmet": "missing"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "US federal government work",
+        "title": "Children's Online Privacy Protection Rule (COPPA Rule), Title 16 Part 312 of the Code of Federal Regulations (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312"
+      },
+      "status": "checked",
+      "title": "Children's notice has the required contents"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "fact": "children_audience",
+            "in": [
+              "mixed",
+              "directed"
+            ]
+          }
+        ],
+        "any": []
+      },
+      "checked_by": "RP-OS-2 note, session 2, second look",
+      "id": "us-coppa.retention_policy",
+      "jurisdiction": "US",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "claim": "retention_days",
+            "type": "claim_present"
+          },
+          "excerpt": "sources/us-privacy-coppa-312-10.txt",
+          "id": "r1",
+          "text": "The FTC's COPPA Rule (16 CFR 312.10) says children's personal information may be kept only as long as reasonably necessary, never indefinitely, and the notice must include the written retention policy: the purposes, the business need, and a timeframe for deletion. The pages state no retention period.",
+          "tier_if_unmet": "missing"
+        },
+        {
+          "check": {
+            "any": [
+              "indefinitely"
+            ],
+            "type": "text_lacks"
+          },
+          "excerpt": "sources/us-privacy-coppa-312-10.txt",
+          "id": "r2",
+          "text": "The FTC's COPPA Rule (16 CFR 312.10) says children's personal information may not be kept indefinitely. A page uses the word \"indefinitely\"; a person should read that sentence and confirm it does not say children's information is kept without limit.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "US federal government work",
+        "title": "Children's Online Privacy Protection Rule (COPPA Rule), Title 16 Part 312 of the Code of Federal Regulations (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312"
+      },
+      "status": "checked",
+      "title": "Children's notice includes the written retention policy"
+    },
+    {
+      "applies_when": {
+        "all": [],
+        "any": [
+          {
+            "claim": "no_sharing",
+            "polarity": "denial"
+          },
+          {
+            "claim": "no_sale",
+            "polarity": "denial"
+          },
+          {
+            "claim": "no_tracking",
+            "polarity": "denial"
+          }
+        ]
+      },
+      "checked_by": "RP-OS-2 note, session 2, second look",
+      "id": "us-ftc.claim_contradicted",
+      "jurisdiction": "US",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "category": "advertising",
+            "type": "inventory_lacks"
+          },
+          "excerpt": "sources/us-privacy-ftc-act-45.txt",
+          "id": "r1",
+          "text": "The FTC Act (15 U.S.C. 45) makes unfair or deceptive acts or practices in commerce unlawful, and the FTC has acted against apps whose privacy promises did not match what they did (for example Flo Health, order finalized in 2021). California's CalOPPA also treats not following one's own posted privacy policy as a violation when done knowingly and willfully, or negligently and materially. The pages say data is not sold, shared or tracked, and the project contains advertising code. The page says one thing and the project contains another; whether that is deceptive is a question for a lawyer.",
+          "tier_if_unmet": "lawyer"
+        },
+        {
+          "check": {
+            "category": "analytics",
+            "type": "inventory_lacks"
+          },
+          "excerpt": "sources/us-privacy-ftc-act-45.txt",
+          "id": "r2",
+          "text": "The FTC Act (15 U.S.C. 45) makes unfair or deceptive acts or practices in commerce unlawful, and the FTC has acted against apps whose privacy promises did not match what they did. The pages say data is not sold, shared or tracked, and the project contains analytics code that may send data to a third party. The page says one thing and the project contains another; whether that is deceptive is a question for a lawyer.",
+          "tier_if_unmet": "lawyer"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "US federal government work",
+        "title": "15 U.S.C. 45, Unfair methods of competition unlawful; prevention by Commission (United States Code, 2024 Edition, GPO)",
+        "url": "https://www.govinfo.gov/link/uscode/15/45?link-type=html"
+      },
+      "status": "checked",
+      "title": "A privacy claim the app's components contradict"
+    },
+    {
+      "applies_when": {
+        "all": [],
+        "any": []
+      },
+      "checked_by": null,
+      "id": "us-ftc.retroactive_change",
+      "jurisdiction": "US",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "changes to this policy",
+              "changes to this privacy policy",
+              "material changes",
+              "we will notify",
+              "notify you of changes"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (unchecked rule; no second look of this page)",
+          "id": "r1",
+          "text": "FTC staff wrote in a 2024 blog post (staff guidance, not a rule) that starting more permissive data practices, such as sharing data with third parties or using it for AI training, and telling users only through a quiet, retroactive change to the terms or privacy policy may be unfair or deceptive. Consider saying in the policy how users will be told about material changes.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "US federal government work",
+        "title": "AI (and other) Companies: Quietly Changing Your Terms of Service Could Be Unfair or Deceptive (FTC Technology Blog, staff, Feb. 13, 2024)",
+        "url": "https://www.ftc.gov/policy/advocacy-research/tech-at-ftc/2024/02/ai-other-companies-quietly-changing-your-terms-service-could-be-unfair-or-deceptive"
+      },
+      "status": "unchecked",
+      "title": "Policy says how users are told about changes to data practices"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "contains": "US-VA",
+            "fact": "user_regions"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": null,
+      "id": "us-va-vcdpa.appeal",
+      "jurisdiction": "US-VA",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "appeal",
+              "appeals"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (reuse terms of law.lis.virginia.gov: site claims copyright; paraphrase only)",
+          "id": "r1",
+          "text": "Virginia's Consumer Data Protection Act says a covered controller's privacy notice must explain how users exercise their rights, including how to appeal a decision on a request. Whether the app's owner is covered depends on data-volume thresholds the tool cannot see, so a person must decide.",
+          "tier_if_unmet": "lawyer"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only (the site footer claims copyright for the Commonwealth of Virginia)",
+        "title": "Code of Virginia 59.1-578, Data controller responsibilities; transparency",
+        "url": "https://law.lis.virginia.gov/vacode/title59.1/chapter53/section59.1-578/"
+      },
+      "status": "unchecked",
+      "title": "Privacy notice says how to appeal a refused request"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "equals": "directed",
+            "fact": "children_audience"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": null,
+      "id": "us-coppa.audience_conflict",
+      "jurisdiction": "US",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "claim": "min_age",
+            "type": "claim_absent"
+          },
+          "excerpt": "not bundled (unchecked rule, inference only)",
+          "id": "r1",
+          "text": "You said the app is directed to children, and the pages state a minimum age. The FTC's COPPA Rule judges whether a service is directed to children from factors such as its subject matter, visual content, animated characters, child-oriented activities and evidence of its intended audience. A minimum age on a page may not match the real audience (this is an inference from the Rule's definition). A person should check that the pages and the audience match.",
+          "tier_if_unmet": "lawyer"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "US federal government work",
+        "title": "Children's Online Privacy Protection Rule (COPPA Rule), Title 16 Part 312 of the Code of Federal Regulations (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312"
+      },
+      "status": "unchecked",
+      "title": "Pages state a minimum age while the app is directed to children"
+    }
+  ],
+  "version": "2026-11-29"
+}
