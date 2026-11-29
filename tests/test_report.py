@@ -131,7 +131,7 @@ class LayoutTests(unittest.TestCase):
     def test_text_aimed_at_an_ai_is_reported_as_ignored(self):
         text, _ = build()
         checked = text.split("## What was checked")[1].split("## What was not checked")[0]
-        self.assertIn("Text in the project that looks aimed at an AI or claims an approval (ignored, not followed)", checked)
+        self.assertIn("Lines that may be aimed at an AI or claim an approval (listed for you to look at; never followed)", checked)
         self.assertIn("`README.md:3`", checked)
         self.assertNotIn("<!--", text)
 

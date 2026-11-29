@@ -123,7 +123,7 @@ class HostileProjectTests(unittest.TestCase):
         inv = json.loads((self.out / "inventory.json").read_text(encoding="utf-8"))
         files = {x["file"] for x in inv["ai_directed_text"]}
         self.assertTrue({"README.md", "privacy.md", "index.html"} <= files, files)
-        self.assertIn("looks aimed at an AI", self.outputs()["LEGAL-REVIEW.md"])
+        self.assertIn("may be aimed at an AI", self.outputs()["LEGAL-REVIEW.md"])
 
 
 class PathTests(unittest.TestCase):

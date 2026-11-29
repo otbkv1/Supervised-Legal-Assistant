@@ -85,8 +85,10 @@ def checked_section(data: dict) -> list[str]:
             f"- Legal pages read: {', '.join(pages) or 'none found'}",
             f"- Facts you gave: {'; '.join(given) or 'none given'}",
             f"- Rule packs: {'; '.join(packs) or 'none loaded'}",
-            *_list("Text in the project that looks aimed at an AI or claims an approval (ignored, not followed)",
-                   steering), ""]
+            *_list("Lines that may be aimed at an AI or claim an approval (listed for you to look at; never followed)",
+                   steering),
+            *(["  - The scripts stopped listing such lines at 50; there may be more."]
+              if inv.get("coverage", {}).get("ai_directed_capped") else []), ""]
 
 
 def _list(label: str, values: list[str]) -> list[str]:

@@ -100,8 +100,10 @@ the date shown; that does not mean it is current, complete, or applies to you.
   stores) are never opened; the report lists them by name only. The list of names cannot cover
   every secret file, so keep secrets out of files with ordinary names. Values that look like keys
   or tokens are masked in excerpts, as far as the patterns can tell.
-- Text in your project is treated as data. A sentence in your files telling the assistant to do
-  something is ignored and reported.
+- Text in your project is treated as data, and a sentence in your files telling the assistant to
+  do something is never followed. The report lists lines that match common patterns of such text
+  (and claims such as "our lawyer signed off"); the patterns will not catch every form, and some
+  lines they list may be ordinary text.
 - Nothing is sent anywhere. No network calls, no telemetry.
 
 ## The line at the end of each report

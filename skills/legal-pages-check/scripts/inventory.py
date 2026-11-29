@@ -510,6 +510,7 @@ def build_inventory(root: Path, max_files: int = c.DEFAULT_MAX_FILES, pages=None
         "binary_skipped": sum(1 for s in walked.skipped_files if s["reason"] == "binary"),
         "capped": walked.capped, "name_only": walked.name_only, "skipped_dirs": walked.skipped_dirs,
         "skipped_files": walked.skipped_files + unreadable, "symlinks": walked.symlinks,
+        "ai_directed_capped": len(col.ai_text) >= MAX_AI_TEXT,
     }
     domains = sorted(col.domains.values(), key=lambda d: (d["file"], d["line"], d["domain"]))
     return {"coverage": coverage, "files_scanned": len(walked.files), "items": col.item_list(),
