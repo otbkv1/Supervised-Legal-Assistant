@@ -1,11 +1,20 @@
 {
   "name": "supervised-legal-assistant",
   "displayName": "Supervised Legal Assistant",
-  "version": "0.1.0-dev",
-  "description": "Skills that work under your supervision: check an app's legal pages against what the app does, draft fixes for you to review, and record who approved what. Not legal advice.",
-  "author": { "name": "Kamron Otabekov and Lawki (Under Development)" },
+  "version": "0.1.0",
+  "description": "Checks your app's legal pages against what the app does, drafts fixes for you to review, and records who approved what. An AI tool that works under your supervision: not a lawyer, not legal advice.",
+  "author": {
+    "name": "Kamron Otabekov and Lawki (Under Development)"
+  },
   "homepage": "https://github.com/otbkv1/Supervised-Legal-Assistant",
   "repository": "https://github.com/otbkv1/Supervised-Legal-Assistant",
   "license": "Apache-2.0",
-  "keywords": ["legal-pages", "privacy-policy", "terms-of-service", "cookie-notice", "app-store"]
+  "keywords": [
+    "legal-pages",
+    "privacy-policy",
+    "terms-of-service",
+    "cookie-notice",
+    "app-store",
+    "ai-disclosure"
+  ]
 }
