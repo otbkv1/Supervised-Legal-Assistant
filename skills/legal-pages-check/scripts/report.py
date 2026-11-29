@@ -187,9 +187,10 @@ def cite_section(rows: list[dict]) -> list[str]:
     cites = [x for f in rows for x in f.get("citations", [])]
     counts = {k: sum(1 for x in cites if x["result"] == k) for k in citecheck.RESULT_WORDS}
     out = ["## Citation self-check", "",
-           f"{counts['found']} found, {counts['not found']} not found, {counts['source not bundled']} source not "
-           "bundled. This is a text match against the excerpts bundled with the skill, not a check that a law is "
-           "current or applies.", ""]
+           f"Of the legal citations in this report's draft text: {counts['found']} found, {counts['not found']} not "
+           f"found, {counts['source not bundled']} source not bundled. The separate cite step also checks the rule "
+           "packs, so its numbers can differ. This is a text match against the excerpts bundled with the skill, not a "
+           "check that a law is current or applies.", ""]
     out += [f"- {f['id']}: {plain(x['text'])}: {citecheck.RESULT_WORDS[x['result']]}"
             for f in rows for x in f.get("citations", []) if x["result"] != "found"]
     return out + ([""] if out[-1] != "" else [])

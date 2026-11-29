@@ -56,7 +56,7 @@ Then it reports four kinds of findings:
 | Tier | Meaning |
 |---|---|
 | Mismatch | Two things in your project contradict each other, or a page has template leftovers. No law is needed to see it |
-| Missing | A rule marked `checked` asks for something your pages lack. The report gives the source and the date it was read |
+| Missing | A rule marked `checked` asks for something your pages lack (the report gives the source and the date it was read), or the pages have no way to contact you (a consistency check; no law is claimed) |
 | For a lawyer | The answer depends on facts or on how a rule is read |
 | Consider | A suggestion from an `unchecked` rule or good practice |
 

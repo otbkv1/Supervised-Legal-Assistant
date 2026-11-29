@@ -131,7 +131,7 @@ Draft text to review. Not legal advice.
 
 ## Citation self-check
 
-0 found, 1 not found, 0 source not bundled. This is a text match against the excerpts bundled with the skill, not a check that a law is current or applies.
+Of the legal citations in this report's draft text: 0 found, 1 not found, 0 source not bundled. The separate cite step also checks the rule packs, so its numbers can differ. This is a text match against the excerpts bundled with the skill, not a check that a law is current or applies.
 
 - X-c938e90f: 16 CFR 312.99: not found in the bundled source
 

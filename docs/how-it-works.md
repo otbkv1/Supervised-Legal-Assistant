@@ -30,7 +30,8 @@ of them.
 - **Mismatch** only for literal contradictions (for example "we do not use cookies" next to an
   analytics script) and template leftovers. A qualified sentence ("we do not use cookies except
   ...") gives For a lawyer instead.
-- **Missing** only from a rule marked `checked`.
+- **Missing** only from a rule marked `checked`, plus one consistency check with no rule: the pages have
+  no contact method (shown as "Rule: none"; no law is claimed).
 - **For a lawyer** when facts or interpretation decide.
 - **Consider** for unchecked rules and good practice.
 

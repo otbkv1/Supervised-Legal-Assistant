@@ -83,7 +83,7 @@ The report has four tiers. Use these names and meanings:
 | Tier | Meaning | How to say it |
 |---|---|---|
 | Mismatch | Two things in the project contradict each other, or a page has template leftovers. No law is needed to see it | "Your page says X (file:line); your code does Y (file:line)." |
-| Missing | A rule marked `checked` asks for something the pages lack | "A checked rule from [source], read on [date], asks for X; the pages do not seem to have it." |
+| Missing | A rule marked `checked` asks for something the pages lack, or (with "Rule: none") the pages have no contact method | With a rule: "A checked rule from [source], read on [date], asks for X; the pages do not seem to have it." With "Rule: none": "The pages do not seem to have X. This is a consistency check; no law is claimed." |
 | For a lawyer | The answer depends on facts or on how a rule is read | "This needs a person's judgment because ...; a lawyer can decide it." |
 | Consider | A suggestion: from an `unchecked` rule or good practice | "Worth considering; not shown as required." |
 

@@ -190,6 +190,12 @@ class FindingTests(unittest.TestCase):
         text, _ = build()
         self.assertEqual(check_wording.check_text(text), [])
 
+    def test_citation_section_says_what_it_counts(self):
+        text, _ = build()
+        cite = text.split("## Citation self-check")[1].split("## Limits")[0]
+        self.assertIn("legal citations in this report's draft text", cite)
+        self.assertIn("The separate cite step also checks the rule packs", cite)
+
     def test_an_existing_ledger_is_pointed_out(self):
         data = inputs()
         text, _ = report.build_report(data, "demo-app", TODAY, [])
