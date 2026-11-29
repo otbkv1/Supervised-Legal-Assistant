@@ -81,8 +81,7 @@ def build_packet(out: Path, facts_path: str | None, today: datetime.date) -> str
     ledger.check_chain(entries)
     states = ledger.current_states(entries)
     findings = ledger.findings_by_id(out)
-    path = Path(facts_path) if facts_path else Path(out) / "facts.json"
-    facts = c.read_json(path) if (facts_path or path.is_file()) else {}
+    facts = c.load_facts(out, facts_path)
     given = [f"- {k}: {plain(', '.join(map(str, v)) if isinstance(v, list) else v, 120)}"
              for k, v in sorted(facts.items()) if v not in (None, "", [])]
     lines = ["# Lawyer packet", "", f"Prepared: {today.isoformat()}.", "", OPENING, "", c.LEDGER_NOTICE, "",

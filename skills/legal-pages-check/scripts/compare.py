@@ -353,11 +353,7 @@ def load_inputs(out: Path, facts_path: str | None) -> tuple[dict, dict, dict]:
     inv, claims = c.read_json(out / "inventory.json"), c.read_json(out / "claims.json")
     if not isinstance(inv, dict) or not isinstance(claims, dict):
         raise c.InvalidData("inventory.json and claims.json must each hold a JSON object")
-    path = Path(facts_path) if facts_path else out / "facts.json"
-    facts = c.read_json(path) if (facts_path or path.is_file()) else {}
-    problems = c.validate_facts(facts)
-    if problems:
-        raise c.InvalidData(f"{path}: " + "; ".join(problems))
+    facts = c.load_facts(out, facts_path)
     return inv, claims, facts
 
 

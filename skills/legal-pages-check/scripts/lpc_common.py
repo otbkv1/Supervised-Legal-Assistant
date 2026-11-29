@@ -296,6 +296,8 @@ def write_json(path: Path, data) -> None:
 
 
 def read_json(path: Path):
+    if Path(path).is_symlink():
+        raise Refused(f"{path} is a symbolic link; files are not read through links")
     try:
         return json.loads(Path(path).read_text(encoding="utf-8"))
     except FileNotFoundError as err:
@@ -523,6 +525,16 @@ def _fact_value_ok(kind, value) -> bool:
     if kind == _BOOL:
         return isinstance(value, bool)
     return isinstance(value, str)
+
+
+def load_facts(out: Path, facts_path: str | None) -> dict:
+    """Read facts.json (the given path, or OUT/facts.json if present) and refuse unknown keys or wrong kinds."""
+    path = Path(facts_path) if facts_path else Path(out) / "facts.json"
+    facts = read_json(path) if (facts_path or path.is_file() or path.is_symlink()) else {}
+    problems = validate_facts(facts)
+    if problems:
+        raise InvalidData(f"{path}: " + "; ".join(problems))
+    return facts
 
 
 def validate_facts(facts: dict) -> list[str]:

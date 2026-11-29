@@ -63,6 +63,23 @@ class Base(unittest.TestCase):
         return lawyerpacket.build_packet(self.out, None, DAY)
 
 
+class FactsFileTests(Base):
+    """B3: a facts.json planted as a link, or holding keys the intake never asks, must not reach the packet."""
+
+    def test_linked_facts_file_is_refused(self):
+        secret = self.root / "secret.json"
+        secret.write_text('{"operator_name": "LINKED-SENTINEL-3318"}', encoding="utf-8")
+        (self.out / "facts.json").unlink()
+        (self.out / "facts.json").symlink_to(secret)
+        with self.assertRaises(c.Refused):
+            self.build()
+
+    def test_unknown_facts_are_refused(self):
+        c.write_json(self.out / "facts.json", {"operator_name": "Example Notes", "pasted": "UNKNOWN-SENTINEL"})
+        with self.assertRaises(c.InvalidData):
+            self.build()
+
+
 class ContentTests(Base):
     def test_only_needs_lawyer_items(self):
         text = self.build()

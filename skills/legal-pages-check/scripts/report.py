@@ -242,11 +242,7 @@ def load_inputs(out: Path, facts_path: str | None) -> dict:
         findings = c.read_json(out / "fixes.json").get("findings", [])
     else:
         findings = _optional(out / "compare.json", {}).get("findings", []) + rules.get("findings", [])
-    path = Path(facts_path) if facts_path else out / "facts.json"
-    facts = c.read_json(path) if (facts_path or path.is_file()) else {}
-    problems = c.validate_facts(facts)
-    if problems:
-        raise c.InvalidData(f"{path}: " + "; ".join(problems))
+    facts = c.load_facts(out, facts_path)
     return {"claims": c.read_json(out / "claims.json"), "facts": facts, "findings": findings,
             "inventory": c.read_json(out / "inventory.json"), "rules": rules}
 

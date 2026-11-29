@@ -351,11 +351,7 @@ def load_inputs(root: Path, out: Path, facts_path: str | None):
         if not (out / name).is_file():
             raise c.UsageError(f"{out / name} not found; run the {step} step first")
     inv, claims = c.read_json(out / "inventory.json"), c.read_json(out / "claims.json")
-    path = Path(facts_path) if facts_path else out / "facts.json"
-    facts = c.read_json(path) if (facts_path or path.is_file()) else {}
-    problems = c.validate_facts(facts)
-    if problems:
-        raise c.InvalidData(f"{path}: " + "; ".join(problems))
+    facts = c.load_facts(out, facts_path)
     texts = page_texts(root, [p["file"] for p in claims.get("pages", [])])
     return inv, claims, facts, texts
 

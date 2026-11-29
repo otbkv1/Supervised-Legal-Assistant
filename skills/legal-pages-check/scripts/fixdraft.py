@@ -203,11 +203,7 @@ def load_inputs(out: Path, facts_path: str | None) -> tuple[list, dict, dict]:
     if (out / "rules.json").is_file():
         findings += c.read_json(out / "rules.json").get("findings", [])
     inventory = c.read_json(out / "inventory.json") if (out / "inventory.json").is_file() else {"items": []}
-    path = Path(facts_path) if facts_path else out / "facts.json"
-    facts = c.read_json(path) if (facts_path or path.is_file()) else {}
-    problems = c.validate_facts(facts)
-    if problems:
-        raise c.InvalidData(f"{path}: " + "; ".join(problems))
+    facts = c.load_facts(out, facts_path)
     return findings, inventory, facts
 
 

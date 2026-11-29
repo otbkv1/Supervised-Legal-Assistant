@@ -355,5 +355,17 @@ class TodayTests(unittest.TestCase):
                 c.today()
 
 
+class ReadJsonLinkTests(unittest.TestCase):
+    def test_read_json_refuses_a_symbolic_link(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            real = Path(tmp) / "real.json"
+            real.write_text("{}", encoding="utf-8")
+            link = Path(tmp) / "link.json"
+            link.symlink_to(real)
+            self.assertEqual(c.read_json(real), {})
+            with self.assertRaises(c.Refused):
+                c.read_json(link)
+
+
 if __name__ == "__main__":
     unittest.main()
