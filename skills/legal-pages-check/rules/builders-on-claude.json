@@ -1,0 +1,433 @@
+{
+  "kind": "platform",
+  "pack": "builders-on-claude",
+  "rules": [
+    {
+      "applies_when": {
+        "all": [
+          {
+            "equals": true,
+            "fact": "uses_ai_features"
+          },
+          {
+            "equals": true,
+            "fact": "chat_with_end_users"
+          }
+        ],
+        "any": [
+          {
+            "contains": "anthropic",
+            "fact": "ai_providers"
+          },
+          {
+            "contains": "Anthropic",
+            "fact": "ai_providers"
+          },
+          {
+            "inventory": "ai",
+            "name": "Anthropic"
+          }
+        ]
+      },
+      "checked_by": "RP-OS-6 note, session 2, second look",
+      "id": "anthropic.aup.ai-disclosure",
+      "jurisdiction": "platform-anthropic",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "claim": "ai_disclosure",
+            "polarity": "statement",
+            "type": "claim_present"
+          },
+          "excerpt": "not bundled (platform policy: paraphrase only)",
+          "id": "r1",
+          "text": "Anthropic's policy says a consumer-facing chatbot or AI agent built on Claude must tell users they are talking with an AI, not a human, at least at the start of each chat session or in the product's interface. The notice does not have to name Anthropic or Claude. This is mainly a duty for the product itself: the pages check can only see whether your legal pages say it, so check the chat screen too.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only (platform policy)",
+        "title": "Anthropic Usage Policy (Effective Nov 12, 2026)",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      "status": "checked",
+      "title": "Tell users they are talking to an AI"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "equals": true,
+            "fact": "uses_ai_features"
+          },
+          {
+            "fact": "high_risk_area",
+            "in": [
+              "legal",
+              "medical",
+              "financial",
+              "insurance",
+              "housing",
+              "employment",
+              "education"
+            ]
+          }
+        ],
+        "any": [
+          {
+            "contains": "anthropic",
+            "fact": "ai_providers"
+          },
+          {
+            "contains": "Anthropic",
+            "fact": "ai_providers"
+          },
+          {
+            "inventory": "ai",
+            "name": "Anthropic"
+          }
+        ]
+      },
+      "checked_by": "RP-OS-6 note, session 2, second look",
+      "id": "anthropic.aup.highrisk-human-review",
+      "jurisdiction": "platform-anthropic",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "equals": true,
+            "fact": "human_review_step",
+            "type": "fact_is"
+          },
+          "excerpt": "not bundled (platform policy: paraphrase only)",
+          "id": "r1",
+          "text": "Anthropic's policy says that when Claude is used to give an individual a recommendation in a high-risk area (such as legal, medical or financial matters), a qualified person (with training or experience in that field, and licensed where the law requires it) must meaningfully review it, with power to change it, before it is delivered or used to make a decision. It does not apply to general information that explains a rule without applying it to the person, or to internal drafting and research. Whether your app gives such recommendations is a judgment on your facts; you told us there is no human review step, or did not say.",
+          "tier_if_unmet": "lawyer"
+        },
+        {
+          "check": {
+            "any": [
+              "human review",
+              "reviewed by",
+              "reviews each",
+              "qualified professional",
+              "qualified person",
+              "licensed professional"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (platform policy: paraphrase only)",
+          "id": "r2",
+          "text": "Anthropic's policy says high-risk AI recommendations to individuals need meaningful review by a qualified person before they are delivered. Your pages do not seem to describe a review step, so a reader cannot tell whether one exists.",
+          "tier_if_unmet": "lawyer"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only (platform policy)",
+        "title": "Anthropic Usage Policy (Effective Nov 12, 2026)",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      "status": "checked",
+      "title": "A qualified person reviews high-risk AI advice"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "equals": true,
+            "fact": "uses_ai_features"
+          },
+          {
+            "fact": "high_risk_area",
+            "in": [
+              "legal",
+              "medical",
+              "financial",
+              "insurance",
+              "housing",
+              "employment",
+              "education"
+            ]
+          }
+        ],
+        "any": [
+          {
+            "contains": "anthropic",
+            "fact": "ai_providers"
+          },
+          {
+            "contains": "Anthropic",
+            "fact": "ai_providers"
+          },
+          {
+            "inventory": "ai",
+            "name": "Anthropic"
+          }
+        ]
+      },
+      "checked_by": "RP-OS-6 note, session 2, second look",
+      "id": "anthropic.aup.highrisk-ai-used-notice",
+      "jurisdiction": "platform-anthropic",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "claim": "ai_disclosure",
+            "polarity": "statement",
+            "type": "claim_present"
+          },
+          "excerpt": "not bundled (platform policy: paraphrase only)",
+          "id": "r1",
+          "text": "Anthropic's policy says a person who receives a high-risk recommendation made with AI (such as legal, medical or financial advice), or who is the subject of a decision made with it, must be clearly told that AI was used to produce it. The notice does not have to name Anthropic or Claude.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only (platform policy)",
+        "title": "Anthropic Usage Policy (Effective Nov 12, 2026)",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      "status": "checked",
+      "title": "Tell the person AI was used in high-risk advice"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "equals": true,
+            "fact": "uses_ai_features"
+          },
+          {
+            "fact": "anthropic_access",
+            "in": [
+              "api",
+              "agent_sdk"
+            ]
+          }
+        ],
+        "any": []
+      },
+      "checked_by": "RP-OS-6 note, session 2, second look",
+      "id": "anthropic.commercial.verify-outputs-notice",
+      "jurisdiction": "platform-anthropic",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "may be inaccurate",
+              "may not be accurate",
+              "may contain errors",
+              "may contain mistakes",
+              "can make mistakes",
+              "may make mistakes",
+              "may be wrong",
+              "can be wrong",
+              "check the accuracy",
+              "check its accuracy",
+              "verify the accuracy",
+              "verify its accuracy",
+              "independently verify",
+              "independently check",
+              "check independently",
+              "verify independently",
+              "do not rely",
+              "should not rely",
+              "not be relied on",
+              "not be relied upon"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (platform policy: paraphrase only)",
+          "id": "r1",
+          "text": "Anthropic's Commercial Terms say a business that uses Anthropic's API must tell its users that factual statements in AI output should not be relied on without checking their accuracy independently. Your terms or AI notice should say this in plain words.",
+          "tier_if_unmet": "missing"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only (platform policy)",
+        "title": "Anthropic Commercial Terms of Service (Effective Jun 17, 2025)",
+        "url": "https://www.anthropic.com/legal/commercial-terms"
+      },
+      "status": "checked",
+      "title": "Tell users not to rely on AI facts without checking"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "fact": "children_audience",
+            "in": [
+              "mixed",
+              "directed"
+            ]
+          }
+        ],
+        "any": [
+          {
+            "contains": "anthropic",
+            "fact": "ai_providers"
+          },
+          {
+            "contains": "Anthropic",
+            "fact": "ai_providers"
+          },
+          {
+            "inventory": "ai",
+            "name": "Anthropic"
+          }
+        ]
+      },
+      "checked_by": "RP-OS-6 note, session 2, second look",
+      "id": "anthropic.minors.public-compliance-statement",
+      "jurisdiction": "platform-anthropic",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "claim": "ai_disclosure",
+            "polarity": "statement",
+            "type": "claim_present"
+          },
+          "excerpt": "not bundled (platform policy: paraphrase only)",
+          "id": "r1",
+          "text": "Anthropic's policy says organizations that let minors use products built on its models must tell their users that they are interacting with an AI system, not a human.",
+          "tier_if_unmet": "consider"
+        },
+        {
+          "check": {
+            "any": [
+              "COPPA",
+              "Children's Online Privacy Protection",
+              "Children’s Online Privacy Protection",
+              "children's privacy",
+              "children’s privacy",
+              "child safety"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (platform policy: paraphrase only)",
+          "id": "r2",
+          "text": "Anthropic's policy says organizations serving minors are responsible for following child safety and data privacy rules (it names COPPA as an example) and should state that on their website or other public documentation. Whether COPPA applies to you is a separate question.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only (platform policy)",
+        "title": "Responsible Use of Anthropic's Models: Guidelines for Organizations Serving Minors (March 16, 2026)",
+        "url": "https://support.anthropic.com/en/articles/9307344-responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors"
+      },
+      "status": "checked",
+      "title": "Products for minors: tell users it is AI and state child-privacy compliance"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "fact": "anthropic_access",
+            "in": [
+              "api",
+              "agent_sdk"
+            ]
+          }
+        ],
+        "any": []
+      },
+      "checked_by": null,
+      "id": "anthropic.data.no-overpromise",
+      "jurisdiction": "platform-anthropic",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "deleted immediately",
+              "immediately deleted",
+              "deletes immediately",
+              "never stored",
+              "never stores",
+              "stores nothing",
+              "keeps nothing",
+              "no human will ever",
+              "never seen by a human",
+              "never seen by humans",
+              "zero data retention"
+            ],
+            "type": "text_lacks"
+          },
+          "excerpt": "not bundled (platform policy: paraphrase only)",
+          "id": "r1",
+          "text": "Anthropic's published data practice says API inputs and outputs are deleted within 30 days, with exceptions (content flagged under its Usage Policy can be kept up to 2 years). So your pages should not promise that the AI provider keeps nothing, deletes at once, or never lets a person see content, unless you have a zero data retention arrangement with Anthropic that covers every model and feature you use. This check looks for such promises anywhere in your pages, so some hits may be about your own systems.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only (platform policy)",
+        "title": "How long do you store my organization's data? (July 1, 2026)",
+        "url": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data"
+      },
+      "status": "unchecked",
+      "title": "Do not promise more than Anthropic's data practice"
+    },
+    {
+      "applies_when": {
+        "all": [],
+        "any": [
+          {
+            "contains": "anthropic",
+            "fact": "ai_providers"
+          },
+          {
+            "contains": "Anthropic",
+            "fact": "ai_providers"
+          },
+          {
+            "inventory": "ai",
+            "name": "Anthropic"
+          }
+        ]
+      },
+      "checked_by": "RP-OS-6 note, session 2, second look",
+      "id": "anthropic.brand.no-anthropic-name",
+      "jurisdiction": "platform-anthropic",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "Anthropic partner",
+              "partner of Anthropic",
+              "partnered with Anthropic",
+              "in partnership with Anthropic",
+              "built by Anthropic",
+              "made by Anthropic",
+              "sponsored by Anthropic",
+              "backed by Anthropic"
+            ],
+            "type": "text_lacks"
+          },
+          "excerpt": "not bundled (platform policy: paraphrase only)",
+          "id": "r1",
+          "text": "Anthropic's policy says a product may say in plain text that it runs Claude Code, but may not use the Claude Code or Anthropic names or logos in its own product, feature or company name or logo, or suggest that Anthropic built, endorses or partners with it, without written permission. Your pages seem to suggest a link with Anthropic; a person should check whether you have that permission. Product and company names are not checked here.",
+          "tier_if_unmet": "lawyer"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only (platform policy)",
+        "title": "Legal and compliance (Claude Code Docs)",
+        "url": "https://code.claude.com/docs/en/legal-and-compliance"
+      },
+      "status": "checked",
+      "title": "Do not suggest Anthropic built or backs your product"
+    }
+  ],
+  "version": "2026-11-29"
+}
