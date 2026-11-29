@@ -1,0 +1,458 @@
+[
+  {
+    "check": "cmp-leftovers",
+    "citations": [],
+    "evidence": {
+      "pages": [
+        {
+          "file": "terms.md",
+          "line": 5,
+          "sentence": "These terms are an agreement between you and [Company Name]."
+        }
+      ],
+      "project": []
+    },
+    "fix": {
+      "app_instruction": "",
+      "lawyer_check": false,
+      "lawyer_check_reason": "",
+      "line": "Draft text to review. Not legal advice.",
+      "page_draft": "Fix A (change the page): replace the unfinished text at terms.md:5 with the real wording, or remove it.",
+      "placeholders": []
+    },
+    "id": "M-79f698f6",
+    "rule": {
+      "id": "cmp-leftovers",
+      "last_checked": "",
+      "source_url": "",
+      "stale": false,
+      "status": "none"
+    },
+    "tier": "mismatch",
+    "title": "Unfinished page text: placeholder",
+    "why": "The page contains a template placeholder, so it reads as unfinished to anyone who opens it."
+  },
+  {
+    "check": "cmp-no-collect-vs-forms",
+    "citations": [],
+    "evidence": {
+      "pages": [
+        {
+          "file": "privacy.md",
+          "line": 9,
+          "sentence": "We do not collect personal information."
+        }
+      ],
+      "project": [
+        {
+          "file": "public/index.html",
+          "line": 14,
+          "snippet": "<label>Email <input type=\"email\" name=\"email\"></label>"
+        },
+        {
+          "file": "public/index.html",
+          "line": 15,
+          "snippet": "<label>Date of birth <input type=\"date\" name=\"date_of_birth\"></label>"
+        }
+      ]
+    },
+    "fix": {
+      "app_instruction": "Fix B (change the app): stop collecting the personal fields at public/index.html:14, public/index.html:15, or keep them only if needed. Or use Fix A to change the page sentence at privacy.md:9. Choose one; a person decides.",
+      "lawyer_check": true,
+      "lawyer_check_reason": "A lawyer should check this draft because the draft changes a promise the page makes to users.",
+      "line": "Draft text to review. Not legal advice.",
+      "page_draft": "[COMPANY NAME] collects the information you give us when you use the app, such as [LIST THE FIELDS, FOR EXAMPLE EMAIL ADDRESS AND DATE OF BIRTH]. We collect it when you [SAY WHEN, FOR EXAMPLE WHEN YOU SIGN UP].",
+      "placeholders": [
+        "[COMPANY NAME]"
+      ]
+    },
+    "id": "M-8f07a49e",
+    "rule": {
+      "id": "cmp-no-collect-vs-forms",
+      "last_checked": "",
+      "source_url": "",
+      "stale": false,
+      "status": "none"
+    },
+    "tier": "mismatch",
+    "title": "Page says no personal data is collected; forms collect it",
+    "why": "The page says no personal information is collected, but the project has form fields that collect it: date of birth field, email field."
+  },
+  {
+    "check": "cmp-no-cookies-vs-analytics",
+    "citations": [],
+    "evidence": {
+      "pages": [
+        {
+          "file": "privacy.md",
+          "line": 7,
+          "sentence": "We do not use cookies."
+        }
+      ],
+      "project": [
+        {
+          "file": "public/index.html",
+          "line": 7,
+          "snippet": "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-DEMO000000\"></script>"
+        }
+      ]
+    },
+    "fix": {
+      "app_instruction": "Fix B (change the app): remove or turn off the tracking code at public/index.html:7. Or use Fix A to change the page sentence at privacy.md:7. Choose one; a person decides.",
+      "lawyer_check": true,
+      "lawyer_check_reason": "A lawyer should check this draft because the draft changes a promise the page makes to users.",
+      "line": "Draft text to review. Not legal advice.",
+      "page_draft": "We use Google Analytics to understand how people use the app, for example which pages are visited. This service may set cookies or similar technologies on your device. [SAY HOW A PERSON CAN TURN THIS OFF, IF THEY CAN.]",
+      "placeholders": []
+    },
+    "id": "M-cdbce878",
+    "rule": {
+      "id": "cmp-no-cookies-vs-analytics",
+      "last_checked": "",
+      "source_url": "",
+      "stale": false,
+      "status": "none"
+    },
+    "tier": "mismatch",
+    "title": "Page says no cookies; the project uses cookies",
+    "why": "The page says no cookies, but the project has analytics or advertising code, or code that sets cookies: Google Analytics. A person should decide which one is right and change the page or the app."
+  },
+  {
+    "check": "cmp-retention",
+    "citations": [],
+    "evidence": {
+      "pages": [
+        {
+          "file": "privacy.md",
+          "line": 11,
+          "sentence": "We keep your notes for 30 days."
+        }
+      ],
+      "project": [
+        {
+          "file": "src/config.js",
+          "line": 2,
+          "snippet": "export const NOTE_RETENTION_DAYS = 365;"
+        }
+      ]
+    },
+    "fix": {
+      "app_instruction": "Fix B (change the app): change the retention setting at src/config.js:2 to match the page. Or use Fix A to change the page sentence at privacy.md:11. Choose one; a person decides.",
+      "lawyer_check": true,
+      "lawyer_check_reason": "A lawyer should check this draft because the draft changes a promise the page makes to users.",
+      "line": "Draft text to review. Not legal advice.",
+      "page_draft": "We keep [TYPE OF INFORMATION] for [RETENTION PERIOD], then delete it. [SAY ANY EXCEPTION, FOR EXAMPLE RECORDS YOU MUST KEEP LONGER, AND WHY.]",
+      "placeholders": [
+        "[RETENTION PERIOD]"
+      ]
+    },
+    "id": "M-8908ee71",
+    "rule": {
+      "id": "cmp-retention",
+      "last_checked": "",
+      "source_url": "",
+      "stale": false,
+      "status": "none"
+    },
+    "tier": "mismatch",
+    "title": "Retention period on the page differs from a setting in the project",
+    "why": "The page says data is kept for 30 days; the project has a retention setting of 365 days. Both are literal numbers."
+  },
+  {
+    "check": "cmp-no-contact",
+    "citations": [],
+    "evidence": {
+      "pages": [],
+      "project": []
+    },
+    "fix": {
+      "app_instruction": "",
+      "lawyer_check": true,
+      "lawyer_check_reason": "A lawyer should check this draft because the draft has 4 placeholders to fill.",
+      "line": "Draft text to review. Not legal advice.",
+      "page_draft": "If you have questions about this page or your information, contact [COMPANY NAME] at [CONTACT EMAIL]. Our postal address is [COMPANY ADDRESS], [COUNTRY].",
+      "placeholders": [
+        "[COMPANY ADDRESS]",
+        "[COMPANY NAME]",
+        "[CONTACT EMAIL]",
+        "[COUNTRY]"
+      ]
+    },
+    "id": "X-8ba11cb9",
+    "rule": {
+      "id": "cmp-no-contact",
+      "last_checked": "",
+      "source_url": "",
+      "stale": false,
+      "status": "none"
+    },
+    "tier": "missing",
+    "title": "No contact method on the legal pages",
+    "why": "No email address, phone number or contact form was found on the legal pages. This is a consistency check: no law is claimed here, though people reading the pages need a way to reach you."
+  },
+  {
+    "check": "cmp-deletion-promise",
+    "citations": [],
+    "evidence": {
+      "pages": [
+        {
+          "file": "privacy.md",
+          "line": 13,
+          "sentence": "You can delete your account at any time."
+        }
+      ],
+      "project": []
+    },
+    "fix": {
+      "app_instruction": "",
+      "lawyer_check": true,
+      "lawyer_check_reason": "A lawyer should check this draft because the finding needs a person's judgment.",
+      "line": "Draft text to review. Not legal advice.",
+      "page_draft": "You can delete your account [SAY WHERE, FOR EXAMPLE IN SETTINGS, ACCOUNT, DELETE ACCOUNT] or by asking us at [CONTACT EMAIL]. When you delete your account we delete [SAY WHAT IS DELETED] within [TIME]. We keep [SAY WHAT IS KEPT, IF ANYTHING] because [REASON].",
+      "placeholders": [
+        "[CONTACT EMAIL]"
+      ]
+    },
+    "id": "L-e18183f2",
+    "rule": {
+      "id": "cmp-deletion-promise",
+      "last_checked": "",
+      "source_url": "",
+      "stale": false,
+      "status": "none"
+    },
+    "tier": "lawyer",
+    "title": "Deletion promise with no delete route found",
+    "why": "The page says people can delete their account or data, but the scripts found no delete route, button text or API in the project. It may exist in a form the scripts do not recognize."
+  },
+  {
+    "check": "cmp-min-age-vs-form",
+    "citations": [],
+    "evidence": {
+      "pages": [],
+      "project": [
+        {
+          "file": "public/index.html",
+          "line": 15,
+          "snippet": "<label>Date of birth <input type=\"date\" name=\"date_of_birth\"></label>"
+        }
+      ]
+    },
+    "fix": {
+      "app_instruction": "",
+      "lawyer_check": true,
+      "lawyer_check_reason": "A lawyer should check this draft because the finding needs a person's judgment; children may be involved.",
+      "line": "Draft text to review. Not legal advice.",
+      "page_draft": "The app is not meant for children under [MINIMUM AGE]. [SAY WHAT HAPPENS IF YOU LEARN A CHILD UNDER THAT AGE HAS GIVEN YOU INFORMATION, FOR EXAMPLE THAT YOU DELETE IT.] If you believe a child has given us information, contact us at [CONTACT EMAIL].",
+      "placeholders": [
+        "[CONTACT EMAIL]",
+        "[MINIMUM AGE]"
+      ]
+    },
+    "id": "L-48e33a06",
+    "rule": {
+      "id": "cmp-min-age-vs-form",
+      "last_checked": "",
+      "source_url": "",
+      "stale": false,
+      "status": "none"
+    },
+    "tier": "lawyer",
+    "title": "Age or children signals, and the pages are silent on age",
+    "why": "The project asks for a date of birth or age, or uses words about children, but the pages say nothing about children or a minimum age. A person must decide what the pages should say."
+  },
+  {
+    "check": "cmp-named-third-party-unused",
+    "citations": [],
+    "evidence": {
+      "pages": [
+        {
+          "file": "privacy.md",
+          "line": 15,
+          "sentence": "We use Mixpanel to understand how the app is used."
+        }
+      ],
+      "project": []
+    },
+    "fix": {
+      "app_instruction": "",
+      "lawyer_check": false,
+      "lawyer_check_reason": "",
+      "line": "Draft text to review. Not legal advice.",
+      "page_draft": "",
+      "placeholders": []
+    },
+    "id": "C-ebac5983",
+    "rule": {
+      "id": "cmp-named-third-party-unused",
+      "last_checked": "",
+      "source_url": "",
+      "stale": false,
+      "status": "none"
+    },
+    "tier": "consider",
+    "title": "Page names Mixpanel; no sign of it in use",
+    "why": "The page names Mixpanel, but the scripts found no sign of it in the project. The mention may be out of date, or the service may be used outside this code."
+  },
+  {
+    "check": "cmp-no-date",
+    "citations": [],
+    "evidence": {
+      "pages": [],
+      "project": []
+    },
+    "fix": {
+      "app_instruction": "",
+      "lawyer_check": false,
+      "lawyer_check_reason": "",
+      "line": "Draft text to review. Not legal advice.",
+      "page_draft": "We may update this page. When we do, we change the date at the top. [SAY HOW YOU TELL PEOPLE ABOUT BIG CHANGES, FOR EXAMPLE BY EMAIL OR A NOTICE IN THE APP.] This page took effect on [EFFECTIVE DATE].",
+      "placeholders": [
+        "[EFFECTIVE DATE]"
+      ]
+    },
+    "id": "C-50989093",
+    "rule": {
+      "id": "cmp-no-date",
+      "last_checked": "",
+      "source_url": "",
+      "stale": false,
+      "status": "none"
+    },
+    "tier": "consider",
+    "title": "No effective date on the legal pages",
+    "why": "No effective or last updated date was found. Readers cannot tell which version applies."
+  },
+  {
+    "check": "consistency.analytics-not-mentioned.r1",
+    "citations": [],
+    "evidence": {
+      "pages": [],
+      "project": [
+        {
+          "file": "public/index.html",
+          "line": 7,
+          "snippet": "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-DEMO000000\"></script>"
+        }
+      ]
+    },
+    "fix": {
+      "app_instruction": "",
+      "lawyer_check": true,
+      "lawyer_check_reason": "A lawyer should check this draft because the rule is unchecked.",
+      "line": "Draft text to review. Not legal advice.",
+      "page_draft": "We use Google Analytics to understand how people use the app, for example which pages are visited. This service may set cookies or similar technologies on your device. [SAY HOW A PERSON CAN TURN THIS OFF, IF THEY CAN.]",
+      "placeholders": []
+    },
+    "id": "C-21780ff3",
+    "rule": {
+      "id": "consistency.analytics-not-mentioned",
+      "last_checked": "",
+      "source_url": "",
+      "stale": false,
+      "status": "unchecked"
+    },
+    "tier": "consider",
+    "title": "Analytics in use, not mentioned on the pages",
+    "why": "Rule says: The project has analytics code, but the legal pages never mention it. Pages that describe what the app does help readers trust them. This is a consistency check, not a rule from any law. This rule is unchecked (not read from its primary source in a session), so it is only a suggestion."
+  },
+  {
+    "check": "consistency.birth-date-not-mentioned.r1",
+    "citations": [],
+    "evidence": {
+      "pages": [],
+      "project": [
+        {
+          "file": "public/index.html",
+          "line": 15,
+          "snippet": "<label>Date of birth <input type=\"date\" name=\"date_of_birth\"></label>"
+        }
+      ]
+    },
+    "fix": {
+      "app_instruction": "",
+      "lawyer_check": true,
+      "lawyer_check_reason": "A lawyer should check this draft because the rule is unchecked.",
+      "line": "Draft text to review. Not legal advice.",
+      "page_draft": "[COMPANY NAME] collects the information you give us when you use the app, such as [LIST THE FIELDS, FOR EXAMPLE EMAIL ADDRESS AND DATE OF BIRTH]. We collect it when you [SAY WHEN, FOR EXAMPLE WHEN YOU SIGN UP].",
+      "placeholders": [
+        "[COMPANY NAME]"
+      ]
+    },
+    "id": "C-bb459ca0",
+    "rule": {
+      "id": "consistency.birth-date-not-mentioned",
+      "last_checked": "",
+      "source_url": "",
+      "stale": false,
+      "status": "unchecked"
+    },
+    "tier": "consider",
+    "title": "Dates of birth or ages collected, not mentioned on the pages",
+    "why": "Rule says: The project has a form field for a date of birth, but the legal pages never mention it. Pages that describe what the app does help readers trust them. This is a consistency check, not a rule from any law. This rule is unchecked (not read from its primary source in a session), so it is only a suggestion."
+  },
+  {
+    "check": "consistency.email-field-not-mentioned.r1",
+    "citations": [],
+    "evidence": {
+      "pages": [],
+      "project": [
+        {
+          "file": "public/index.html",
+          "line": 14,
+          "snippet": "<label>Email <input type=\"email\" name=\"email\"></label>"
+        }
+      ]
+    },
+    "fix": {
+      "app_instruction": "",
+      "lawyer_check": true,
+      "lawyer_check_reason": "A lawyer should check this draft because the rule is unchecked.",
+      "line": "Draft text to review. Not legal advice.",
+      "page_draft": "[COMPANY NAME] collects the information you give us when you use the app, such as [LIST THE FIELDS, FOR EXAMPLE EMAIL ADDRESS AND DATE OF BIRTH]. We collect it when you [SAY WHEN, FOR EXAMPLE WHEN YOU SIGN UP].",
+      "placeholders": [
+        "[COMPANY NAME]"
+      ]
+    },
+    "id": "C-949a8d15",
+    "rule": {
+      "id": "consistency.email-field-not-mentioned",
+      "last_checked": "",
+      "source_url": "",
+      "stale": false,
+      "status": "unchecked"
+    },
+    "tier": "consider",
+    "title": "Email addresses collected, not mentioned on the pages",
+    "why": "Rule says: The project has a form field for email addresses, but the legal pages never mention it. Pages that describe what the app does help readers trust them. This is a consistency check, not a rule from any law. This rule is unchecked (not read from its primary source in a session), so it is only a suggestion."
+  },
+  {
+    "check": "us-ftc.retroactive_change.r1",
+    "citations": [],
+    "evidence": {
+      "pages": [],
+      "project": []
+    },
+    "fix": {
+      "app_instruction": "",
+      "lawyer_check": true,
+      "lawyer_check_reason": "A lawyer should check this draft because the rule is unchecked.",
+      "line": "Draft text to review. Not legal advice.",
+      "page_draft": "We may update this page. When we do, we change the date at the top. [SAY HOW YOU TELL PEOPLE ABOUT BIG CHANGES, FOR EXAMPLE BY EMAIL OR A NOTICE IN THE APP.] This page took effect on [EFFECTIVE DATE].",
+      "placeholders": [
+        "[EFFECTIVE DATE]"
+      ]
+    },
+    "id": "C-2bc58c19",
+    "rule": {
+      "id": "us-ftc.retroactive_change",
+      "last_checked": "",
+      "source_url": "https://www.ftc.gov/policy/advocacy-research/tech-at-ftc/2024/02/ai-other-companies-quietly-changing-your-terms-service-could-be-unfair-or-deceptive",
+      "stale": false,
+      "status": "unchecked"
+    },
+    "tier": "consider",
+    "title": "Policy says how users are told about changes to data practices",
+    "why": "Rule says: FTC staff wrote in a 2024 blog post (staff guidance, not a rule) that starting more permissive data practices, such as sharing data with third parties or using it for AI training, and telling users only through a quiet, retroactive change to the terms or privacy policy may be unfair or deceptive. Consider saying in the policy how users will be told about material changes. This rule is unchecked (not read from its primary source in a session), so it is only a suggestion."
+  }
+]
