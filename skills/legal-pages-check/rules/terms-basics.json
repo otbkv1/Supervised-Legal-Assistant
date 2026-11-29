@@ -1,0 +1,336 @@
+{
+  "kind": "law",
+  "pack": "terms-basics",
+  "rules": [
+    {
+      "applies_when": {
+        "all": [
+          {
+            "equals": true,
+            "fact": "auto_renewal"
+          },
+          {
+            "contains": "US-CA",
+            "fact": "user_regions"
+          }
+        ],
+        "any": [
+          {
+            "equals": "subscriptions",
+            "fact": "sells"
+          },
+          {
+            "equals": "both",
+            "fact": "sells"
+          }
+        ]
+      },
+      "checked_by": "RP-OS-7 note, session 2, second look",
+      "id": "us-ca.arl.renewal-terms",
+      "jurisdiction": "US-CA",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "claim": "auto_renewal",
+            "polarity": "statement",
+            "type": "claim_present"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r1",
+          "text": "California's Automatic Renewal Law says an automatic renewal offer to consumers in California must clearly and conspicuously state that the agreement continues until the consumer cancels, the cancellation policy, the recurring charge (and that it may change, and to what, if known), the length of the renewal term, and any minimum purchase. The pages should say that the plan renews automatically. The law puts these disclosures at checkout and in a confirmation the consumer can keep, so if the pages do not say this, check your checkout and confirmation too. These duties apply to offers made to consumers in California, and the law lists exemptions this check cannot judge. Its 2024 amendments apply to contracts entered into, amended or extended on or after July 1, 2025.",
+          "tier_if_unmet": "missing"
+        },
+        {
+          "check": {
+            "any": [
+              "until you cancel",
+              "until cancelled",
+              "until canceled",
+              "until you turn off",
+              "renews automatically",
+              "automatically renews",
+              "automatically renew",
+              "renew automatically",
+              "per month",
+              "per year",
+              "monthly",
+              "annually",
+              "each month",
+              "each year",
+              "every month",
+              "every year",
+              "billing period",
+              "billing cycle",
+              "renewal term"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r2",
+          "text": "California's Automatic Renewal Law also says the offer must state the length of the renewal term (or that the service continues until the consumer cancels) and the recurring charge. The pages should say how often the plan renews and that it continues until the user cancels. If they do not, check your checkout and confirmation too. These duties apply to offers made to consumers in California, and the law lists exemptions this check cannot judge.",
+          "tier_if_unmet": "missing"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "California statute; not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+        "title": "Codes Display Text: BPC Division 7, Part 3, Chapter 1, Article 9 \"Automatic Purchase Renewals\" [17600 to 17606]",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=BPC&division=7.&title=&part=3.&chapter=1.&article=9."
+      },
+      "status": "checked",
+      "title": "Auto-renewal terms stated"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "equals": true,
+            "fact": "auto_renewal"
+          },
+          {
+            "contains": "US-CA",
+            "fact": "user_regions"
+          }
+        ],
+        "any": [
+          {
+            "equals": "subscriptions",
+            "fact": "sells"
+          },
+          {
+            "equals": "both",
+            "fact": "sells"
+          }
+        ]
+      },
+      "checked_by": "RP-OS-7 note, session 2, second look",
+      "id": "us-ca.arl.how-to-cancel",
+      "jurisdiction": "US-CA",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "cancel online",
+              "cancel anytime",
+              "cancel at any time",
+              "click to cancel",
+              "account settings",
+              "manage subscription",
+              "manage your subscription",
+              "cancel your subscription",
+              "cancel your plan"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r1",
+          "text": "California's Automatic Renewal Law says the business must tell consumers how to cancel and give them an easy way to do it. If users can sign up online, they must be able to cancel online, at will and right away, with no steps that obstruct or delay it, through a prominently located link or button in their account, profile or settings, or through a ready-made termination email. The pages should say how to cancel and that it can be done online. These duties apply to offers made to consumers in California, and the law lists exemptions this check cannot judge.",
+          "tier_if_unmet": "missing"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "California statute; not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+        "title": "California Code, BPC 17602.",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=17602."
+      },
+      "status": "checked",
+      "title": "How to cancel, including online"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "equals": true,
+            "fact": "auto_renewal"
+          },
+          {
+            "contains": "US-CA",
+            "fact": "user_regions"
+          }
+        ],
+        "any": [
+          {
+            "equals": "subscriptions",
+            "fact": "sells"
+          },
+          {
+            "equals": "both",
+            "fact": "sells"
+          }
+        ]
+      },
+      "checked_by": "RP-OS-7 note, session 2, second look",
+      "id": "us-ca.arl.change-notice",
+      "jurisdiction": "US-CA",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "without notice",
+              "without prior notice",
+              "at any time without notice",
+              "with or without notice"
+            ],
+            "type": "text_lacks"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r1",
+          "text": "California's Automatic Renewal Law says a material change in the terms of an automatic renewal plan needs a clear and conspicuous notice and information on how to cancel, and a fee change needs that notice no less than 7 and no more than 30 days before it takes effect. The pages say prices or terms can change without notice, which a lawyer should look at. These duties apply to offers made to consumers in California, and the law lists exemptions this check cannot judge.",
+          "tier_if_unmet": "lawyer"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "California statute; not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+        "title": "California Code, BPC 17602.",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=17602."
+      },
+      "status": "checked",
+      "title": "Price and term changes need notice"
+    },
+    {
+      "applies_when": {
+        "all": [],
+        "any": [
+          {
+            "equals": true,
+            "fact": "auto_renewal"
+          },
+          {
+            "equals": "subscriptions",
+            "fact": "sells"
+          },
+          {
+            "equals": "both",
+            "fact": "sells"
+          }
+        ]
+      },
+      "checked_by": "RP-OS-7 note, session 2, second look",
+      "id": "us.rosca.negative-option",
+      "jurisdiction": "US",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "claim": "auto_renewal",
+            "polarity": "statement",
+            "type": "claim_present"
+          },
+          "excerpt": "sources/terms-basics-rosca.txt",
+          "id": "r1",
+          "text": "The federal law known as ROSCA (15 U.S.C. 8403) says that for goods or services sold online with recurring charges the user must cancel to stop, the seller must clearly and conspicuously disclose all material terms before taking billing details, get the user's express informed consent before charging, and provide simple ways to stop the recurring charges. The pages should say that the plan renews or recurs. The disclosure and consent happen at checkout, so check that screen too.",
+          "tier_if_unmet": "missing"
+        },
+        {
+          "check": {
+            "any": [
+              "cancel",
+              "cancellation",
+              "stop recurring",
+              "turn off auto-renew",
+              "turn off automatic renewal",
+              "end your subscription"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "sources/terms-basics-rosca.txt",
+          "id": "r2",
+          "text": "ROSCA (15 U.S.C. 8403) says the seller must provide simple mechanisms for a consumer to stop recurring charges. The pages should say how to stop them. The FTC's 2024 negative option rule (often called click to cancel) was vacated by a federal appeals court on July 8, 2025 and is not relied on here.",
+          "tier_if_unmet": "missing"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "US federal government work",
+        "title": "15 U.S.C. 8403, Negative option marketing on the Internet (United States Code, 2024 Edition)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap110-sec8403.htm"
+      },
+      "status": "checked",
+      "title": "Online recurring charges: terms, consent, simple stop"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "claim": "arbitration",
+            "polarity": "statement"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": "RP-OS-7 note, session 2, second look",
+      "id": "us.arbitration.clause-review",
+      "jurisdiction": "US, US-CA",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "claim": "arbitration",
+            "polarity": "statement",
+            "type": "claim_absent"
+          },
+          "excerpt": "not bundled (the research note has no verbatim excerpt of this section)",
+          "id": "r1",
+          "text": "The pages contain an arbitration clause, class waiver or mass arbitration terms. Federal law makes written arbitration clauses enforceable except on grounds that exist for revoking any contract (and a few other exceptions), but whether this one holds depends on how users accepted the terms and on state law. California's highest court has refused clauses that waive a consumer's right to seek public injunctive relief in every forum, a federal appeals court refused one mass arbitration setup under California law, and California says a business that must pay consumer arbitration fees and does not pay them within 30 days after the due date loses its right to compel arbitration. A lawyer should review this clause.",
+          "tier_if_unmet": "lawyer"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "US federal government work",
+        "title": "9 U.S.C. 2, Validity, irrevocability, and enforcement of agreements to arbitrate (2025 Edition)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2025-title9/html/USCODE-2025-title9-chap1-sec2.htm"
+      },
+      "status": "checked",
+      "title": "Arbitration or class waiver clause present"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "contains": "US-CA",
+            "fact": "user_regions"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": "RP-OS-7 note, session 2, second look",
+      "id": "us-ca.liability.limits",
+      "jurisdiction": "US-CA",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "limitation of liability",
+              "in no event shall",
+              "in no event will",
+              "shall not be liable",
+              "will not be liable",
+              "waive any claim"
+            ],
+            "type": "text_lacks"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r1",
+          "text": "California's Civil Code says a contract cannot exempt anyone from responsibility for their own fraud, willful injury or violation of law; that a consumer's waiver of the Consumers Legal Remedies Act is void; and that putting an unconscionable provision in a consumer contract is an unlawful practice. The pages contain a limitation of liability or similar clause; what it can lawfully exclude is a question for a lawyer.",
+          "tier_if_unmet": "lawyer"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "California statute; not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+        "title": "California Code, CIV 1668.",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1668."
+      },
+      "status": "checked",
+      "title": "Liability limits and waivers toward California consumers"
+    }
+  ],
+  "version": "2026-11-29"
+}

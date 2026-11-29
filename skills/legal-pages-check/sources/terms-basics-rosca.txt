@@ -1,0 +1,7 @@
+Source: https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap110-sec8403.htm
+Title: 15 U.S.C. 8403, Negative option marketing on the Internet (United States Code, 2024 Edition)
+Read: 2026-11-29
+Reuse: US federal government work
+Cites: 15 U.S.C. 8403
+---
+(1) provides text that clearly and conspicuously discloses all material terms of the transaction before obtaining the consumer's billing information; (2) obtains a consumer's express informed consent before charging the consumer's credit card, debit card, bank account, or other financial account for products or services through such transaction; and (3) provides simple mechanisms for a consumer to stop recurring charges from being placed on the consumer's credit card, debit card, bank account, or other financial account.
