@@ -1,0 +1,12 @@
+{
+  "name": "supervised-legal-assistant",
+  "owner": { "name": "Kamron Otabekov and Lawki (Under Development)" },
+  "description": "One plugin: Supervised Legal Assistant, with the Legal Pages Check skill.",
+  "plugins": [
+    {
+      "name": "supervised-legal-assistant",
+      "source": "./",
+      "description": "Skills that work under your supervision: check an app's legal pages against what the app does, draft fixes for you to review, and record who approved what. Not legal advice."
+    }
+  ]
+}
