@@ -67,6 +67,11 @@ STORAGE_PATTERNS = (
 PERMISSION_RES = (re.compile(r"\b(NS\w+UsageDescription)\b"), re.compile(r"\b(android\.permission\.[A-Z_]+)\b"))
 AGE_WORDS_RE = re.compile(r"\b(kids|children|child|students|student|schools|school|teens|teenagers|minors|under 13)\b", re.I)
 LINK_RE = re.compile(r"\b(?:href|to)\s*=\s*\{?\s*[\"'`]([^\"'`]+)[\"'`]")
+RETENTION_RE = re.compile(r"\b([A-Za-z_]*(?:retention|retain)[A-Za-z_]*)\s*[:=]\s*(\d+)\b", re.I)
+RETENTION_UNITS = {"day": "days", "days": "days", "week": "weeks", "weeks": "weeks", "month": "months",
+                   "months": "months", "year": "years", "years": "years", "hour": "hours", "hours": "hours"}
+DELETION_RE = re.compile(r"(?i)/(?:api/)?(?:account|user|users|me|profile)/(?:delete|destroy|close)\b"
+                         r"|/(?:delete|close)[-_](?:account|user|profile)\b|\bdelete (?:my |your )?account\b")
 LEGAL_LINK_TOKENS = {"privacy", "terms", "cookie", "cookies", "legal", "tos", "eula", "imprint", "impressum",
                      "policy", "policies", "dpa"}
 
@@ -317,11 +322,30 @@ def _legal_links(rel: str, n: int, text: str, col: Collector) -> None:
             col.add("legal_link", f"link to {url[:120]}", rel, n, text)
 
 
+def _retention_unit(name: str) -> str | None:
+    tokens = re.split(r"_+", re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name).lower())
+    for token in tokens:
+        if token in RETENTION_UNITS:
+            return RETENTION_UNITS[token]
+    return None
+
+
+def _retention_and_deletion(rel: str, n: int, text: str, col: Collector) -> None:
+    """Retention constants (cmp-retention) and account deletion routes or controls."""
+    for m in RETENTION_RE.finditer(text):
+        unit = _retention_unit(m.group(1))
+        amount = f"{int(m.group(2))} {unit}" if unit else f"{int(m.group(2))} (unit not stated)"
+        col.add("retention", f"retention setting: {amount}", rel, n, text)
+    if DELETION_RE.search(text):
+        col.add("account_deletion", "account deletion route or control", rel, n, text)
+
+
 def _prose_signals(rel: str, n: int, text: str, suffix: str, col: Collector) -> None:
-    """Storage and cookie use, and age words in templates (skipped for legal pages)."""
+    """Storage and cookie use, retention, deletion, and age words in templates (skipped for legal pages)."""
     for pattern, category, name in STORAGE_PATTERNS:
         if pattern.search(text):
             col.add(category, name, rel, n, text)
+    _retention_and_deletion(rel, n, text, col)
     if suffix in TEMPLATE_EXT:
         visible = re.sub(r"<[^>]*>", " ", text)
         for m in AGE_WORDS_RE.finditer(visible):

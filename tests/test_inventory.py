@@ -252,6 +252,26 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
 
 
+class RetentionAndDeletionTests(unittest.TestCase):
+    def test_retention_settings_and_delete_routes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "config.py").write_text("NOTE_RETENTION_DAYS = 365\nLOG_RETENTION = 90\n"
+                                            "SESSION_TTL_SECONDS = 86400\n", encoding="utf-8")
+            (root / "settings.ts").write_text("export const retentionMonths = 6;\n", encoding="utf-8")
+            (root / "routes.js").write_text("app.post('/api/account/delete', handler);\n"
+                                            "<button>Delete account</button>\n", encoding="utf-8")
+            (root / "other.js").write_text("const keep = 3;\nremove(item);\n", encoding="utf-8")
+            inv = inventory.build_inventory(root)
+            got = {(i["category"], i["name"], i["evidence"]["file"], i["evidence"]["line"]) for i in inv["items"]}
+            self.assertIn(("retention", "retention setting: 365 days", "config.py", 1), got)
+            self.assertIn(("retention", "retention setting: 90 (unit not stated)", "config.py", 2), got)
+            self.assertIn(("retention", "retention setting: 6 months", "settings.ts", 1), got)
+            self.assertIn(("account_deletion", "account deletion route or control", "routes.js", 1), got)
+            self.assertFalse(any(f == "other.js" for _, _, f, _ in got))
+            self.assertFalse(any("86400" in n for _, n, _, _ in got))
+
+
 class TableTests(unittest.TestCase):
     def test_table_is_well_formed(self):
         table = c.read_json(inventory.TABLE_PATH)

@@ -51,6 +51,7 @@ SKIP_DIRS = {
 INVENTORY_CATEGORIES = {
     "analytics", "advertising", "payments", "auth", "email", "errors", "ai", "maps", "social_login",
     "support_widget", "cookies", "storage", "form_field", "permission", "age_signal", "legal_link", "manifest",
+    "retention", "account_deletion",
 }
 CLAIM_TYPES = {
     "no_sale", "no_cookies", "no_tracking", "no_sharing", "no_collection", "min_age", "retention_days", "deletion_right",
