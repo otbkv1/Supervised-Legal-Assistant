@@ -77,6 +77,8 @@ builders on Claude, terms basics, and consistency checks. 87 rules: 57 `checked`
 3. Claude walks you through the findings. For each one you choose Fix A (change the page) or Fix B
    (change the app).
 4. You approve or reject drafts by name; the ledger (`legal-review/approvals.json`) records it.
+   The ledger's hash chain shows later edits to its entries, but not who wrote the file; a ledger
+   that came with a project is pointed out in the report.
    Items that need a lawyer go into `legal-review/LAWYER-PACKET.md`, a file you hand over yourself.
 5. Run it again after your changes to see what was resolved.
 

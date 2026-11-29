@@ -108,6 +108,10 @@ def not_checked_section(data: dict) -> list[str]:
     out += _list("Symbolic links (not followed)", [f"`{code(x)}`" for x in cov.get("symlinks", [])])
     if cov.get("capped"):
         out.append("- The file limit was reached; some files were not scanned.")
+    if data.get("ledger_present"):
+        out.append("- An approvals ledger (`approvals.json`) was already in the output folder. This report does not "
+                   "check its entries. If it came with the project, someone else wrote it. A ledger records what "
+                   "someone told an assistant; it does not prove who approved anything.")
     out += _list("Pages not analyzed", [f"`{code(n['file'])}` ({plain(n['reason'], 60)})"
                                         for n in claims.get("coverage", {}).get("not_analyzed", [])])
     out += _list("Rules not evaluated (facts not given)", [f"{plain(n['rule'])} ({plain(n['reason'], 120)})"
@@ -248,6 +252,7 @@ def load_inputs(out: Path, facts_path: str | None) -> dict:
         findings = _optional(out / "compare.json", {}).get("findings", []) + rules.get("findings", [])
     facts = c.load_facts(out, facts_path)
     return {"claims": c.read_json(out / "claims.json"), "facts": facts, "findings": findings,
+            "ledger_present": (out / "approvals.json").exists() or (out / "approvals.json").is_symlink(),
             "inventory": c.read_json(out / "inventory.json"), "rules": rules}
 
 

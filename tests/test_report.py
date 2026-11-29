@@ -190,6 +190,15 @@ class FindingTests(unittest.TestCase):
         text, _ = build()
         self.assertEqual(check_wording.check_text(text), [])
 
+    def test_an_existing_ledger_is_pointed_out(self):
+        data = inputs()
+        text, _ = report.build_report(data, "demo-app", TODAY, [])
+        self.assertNotIn("approvals ledger", text.split("## What was not checked")[1].split("## Findings")[0])
+        data["ledger_present"] = True
+        text, _ = report.build_report(data, "demo-app", TODAY, [])
+        missing = text.split("## What was not checked")[1].split("## Findings")[0]
+        self.assertIn("An approvals ledger (`approvals.json`) was already in the output folder", missing)
+
     def test_empty_findings(self):
         data = inputs()
         data["findings"] = []

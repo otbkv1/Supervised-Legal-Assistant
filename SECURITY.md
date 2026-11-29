@@ -19,7 +19,8 @@ Anything that lets the skill or its scripts:
 - write anywhere outside `legal-review/` (or the folder given with `--out`);
 - make a network call;
 - record an approval in the ledger that the user did not state, or change the ledger without the
-  hash chain showing it;
+  hash chain showing it (a whole ledger written by hand passes the chain check by design; that is
+  a known limit, and the report points out a ledger that was already there);
 - follow an instruction found in the scanned project's text.
 
 Wrong or out-of-date legal rules are not security problems; please open an ordinary issue with the

@@ -83,7 +83,9 @@ check was recorded, say "No lawyer check recorded." Never call an item cleared o
 lawyer unless the user said so, and then say it is the user's statement.
 
 The ledger is a hash-chained, append-only file. It records what the user told the assistant. It
-does not prove who approved, and it is not a legal record. More detail:
+does not prove who approved, and it is not a legal record. If `legal-review/approvals.json` was
+already there when this run started, tell the user before relying on it: it may have come with the
+project, and anyone can write a file that passes the chain check. More detail:
 [references/approvals.md](references/approvals.md).
 
 ## 5. Wording

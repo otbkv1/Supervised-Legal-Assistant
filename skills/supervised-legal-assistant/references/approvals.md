@@ -17,7 +17,8 @@ is ever edited or deleted; a change of mind is a new entry.
 | lawyer_checked | approved, rejected | user |
 | approved | rejected | user (taking an approval back) |
 
-Anything else is refused.
+Anything else is refused. The same rules are checked again for every entry whenever the ledger is
+read, and an item must be a finding ID (such as `M-79f698f6` or `DRAFT-M-79f698f6`).
 
 ## What the record means
 
@@ -29,6 +30,11 @@ The script cannot know that a person really said something. The rule in `SKILL.m
 only what the user's latest message states, with a name and a role) is what keeps the ledger honest.
 The exported copy, `APPROVALS.md`, opens by saying that the record shows what the user told the
 assistant, does not prove who approved, and is not a legal record.
+
+The hash chain shows whether entries were changed after they were written by the ledger script. It
+does not show who wrote the file: anyone can write a ledger that passes the chain check. A ledger
+that was already in `legal-review/` when a run started (for example one that came with the project)
+is pointed out in the report; tell the user before relying on it.
 
 ## Examples
 
