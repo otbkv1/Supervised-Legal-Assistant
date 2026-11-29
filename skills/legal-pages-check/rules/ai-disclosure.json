@@ -1,0 +1,726 @@
+{
+  "kind": "law",
+  "pack": "ai-disclosure",
+  "rules": [
+    {
+      "applies_when": {
+        "all": [
+          {
+            "contains": "US-CA",
+            "fact": "user_regions"
+          },
+          {
+            "equals": true,
+            "fact": "chat_with_end_users"
+          }
+        ],
+        "any": [
+          {
+            "equals": true,
+            "fact": "uses_ai_features"
+          },
+          {
+            "inventory": "ai"
+          }
+        ]
+      },
+      "checked_by": "RP-OS-5 note, session 2, second look",
+      "id": "us-ca.bot-disclosure",
+      "jurisdiction": "US-CA",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "artificial intelligence",
+              "AI assistant",
+              "AI generated",
+              "you are interacting with",
+              "chatbot",
+              "not a human",
+              "automated"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r1",
+          "text": "California's bot disclosure law (Cal. Bus. & Prof. Code 17941) says a person who uses a bot to talk with people in California online, with the intent to mislead them about its artificial identity in order to push a sale or influence a vote, is not liable if it discloses that it is a bot, and that the disclosure must be clear, conspicuous and reasonably designed to inform the people the bot talks with. The disclosure belongs in the conversation; a sentence on a legal page alone may not be enough. Check that the chat says it is an AI, and consider saying so in the terms or help pages too.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "California statute; not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+        "title": "Codes Display Text: BPC Division 7, Part 3, Chapter 6, Bots (17940 to 17943)",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=BPC&division=7.&title=&part=3.&chapter=6.&article="
+      },
+      "status": "checked",
+      "title": "California bot disclosure (a duty in the chat itself)"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "equals": true,
+            "fact": "companion_chatbot"
+          },
+          {
+            "contains": "US-CA",
+            "fact": "user_regions"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": "RP-OS-5 note, session 2, second look",
+      "id": "us-ca.companion-ai-notice",
+      "jurisdiction": "US-CA",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "artificially generated",
+              "not human",
+              "not a human",
+              "take a break"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r1",
+          "text": "California's companion chatbot law (Cal. Bus. & Prof. Code 22602) says that if a reasonable person could be misled into thinking they are talking with a human, the operator must give a clear and conspicuous notification that the companion chatbot is artificially generated and not human. For a user the operator knows is a minor, the operator must disclose that the user is interacting with AI, by default remind the user at least every three hours to take a break and that the chatbot is not human, and take reasonable measures against sexually explicit content. These notices live in the app; a person should check the app's own messages.",
+          "tier_if_unmet": "lawyer"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "California statute; not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+        "title": "Codes Display Text: BPC Division 8, Chapter 22.6, Companion Chatbots (22601 to 22606)",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=BPC&division=8.&title=&part=&chapter=22.6.&article="
+      },
+      "status": "checked",
+      "title": "California companion chatbot: not-human notice and notices for minors (in the app)"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "equals": true,
+            "fact": "companion_chatbot"
+          },
+          {
+            "contains": "US-CA",
+            "fact": "user_regions"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": "RP-OS-5 note, session 2, second look",
+      "id": "us-ca.companion-protocol-published",
+      "jurisdiction": "US-CA",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "suicide",
+              "suicidal",
+              "self harm"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r1",
+          "text": "California's companion chatbot law (Cal. Bus. & Prof. Code 22602) says the operator must keep a protocol for preventing the production of suicidal ideation, suicide or self-harm content, including a notification that refers the user to crisis service providers, and must publish details on that protocol on its website. The pages should describe how the chatbot handles suicide and self-harm.",
+          "tier_if_unmet": "missing"
+        },
+        {
+          "check": {
+            "any": [
+              "crisis",
+              "hotline",
+              "crisis text line",
+              "crisis service",
+              "crisis line"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r2",
+          "text": "The published protocol details under Cal. Bus. & Prof. Code 22602 should say how users are referred to crisis service providers, such as a crisis line or hotline.",
+          "tier_if_unmet": "missing"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "California statute; not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+        "title": "Codes Display Text: BPC Division 8, Chapter 22.6, Companion Chatbots (22601 to 22606)",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=BPC&division=8.&title=&part=&chapter=22.6.&article="
+      },
+      "status": "checked",
+      "title": "California companion chatbot: crisis protocol details published on the website"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "equals": true,
+            "fact": "companion_chatbot"
+          },
+          {
+            "contains": "US-CA",
+            "fact": "user_regions"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": "RP-OS-5 note, session 2, second look",
+      "id": "us-ca.companion-minors-suitability",
+      "jurisdiction": "US-CA",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "may not be suitable for some minors",
+              "not suitable for some minors",
+              "not suitable for minors"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r1",
+          "text": "California's companion chatbot law (Cal. Bus. & Prof. Code 22604) says the operator must disclose, on the application, the browser, or any other format a user uses to reach the platform, that companion chatbots may not be suitable for some minors.",
+          "tier_if_unmet": "missing"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "California statute; not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+        "title": "Codes Display Text: BPC Division 8, Chapter 22.6, Companion Chatbots (22601 to 22606)",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=BPC&division=8.&title=&part=&chapter=22.6.&article="
+      },
+      "status": "checked",
+      "title": "California companion chatbot: statement that companion chatbots may not be suitable for some minors"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "contains": "US-UT",
+            "fact": "user_regions"
+          },
+          {
+            "equals": true,
+            "fact": "chat_with_end_users"
+          }
+        ],
+        "any": [
+          {
+            "equals": true,
+            "fact": "uses_ai_features"
+          },
+          {
+            "inventory": "ai"
+          }
+        ]
+      },
+      "checked_by": "RP-OS-5 note, session 2, second look",
+      "id": "us-ut.genai-disclose-when-asked",
+      "jurisdiction": "US-UT",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "generative AI",
+              "artificial intelligence",
+              "AI assistant",
+              "not a human",
+              "you are interacting with"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (reuse terms of le.utah.gov not read)",
+          "id": "r1",
+          "text": "Utah's law (Utah Code 13-77-103) says a supplier that uses generative AI to interact with a person in connection with a consumer transaction must disclose that the person is interacting with generative AI and not a human, if the person clearly asks or prompts about whether AI is being used. This is a duty in the chat; check that the assistant answers truthfully when asked, and consider saying in the pages that users talk with an AI.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "Utah statute; not bundled (reuse terms of le.utah.gov not read)",
+        "title": "Utah Code Chapter 13-77, Generative Artificial Intelligence, Consumer Disclosures and Enforcement",
+        "url": "https://le.utah.gov/xcode/Title13/Chapter77/13-77.html"
+      },
+      "status": "checked",
+      "title": "Utah: say it is generative AI when a consumer asks (in the chat)"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "contains": "US-UT",
+            "fact": "user_regions"
+          },
+          {
+            "equals": true,
+            "fact": "regulated_occupation"
+          }
+        ],
+        "any": [
+          {
+            "fact": "high_risk_area",
+            "in": [
+              "legal",
+              "medical",
+              "financial"
+            ]
+          },
+          {
+            "contains": "health",
+            "fact": "sensitive_data"
+          },
+          {
+            "contains": "financial",
+            "fact": "sensitive_data"
+          },
+          {
+            "contains": "biometric",
+            "fact": "sensitive_data"
+          }
+        ]
+      },
+      "checked_by": "RP-OS-5 note, session 2, second look",
+      "id": "us-ut.regulated-highrisk-disclosure",
+      "jurisdiction": "US-UT",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "equals": false,
+            "fact": "regulated_occupation",
+            "type": "fact_is"
+          },
+          "excerpt": "not bundled (reuse terms of le.utah.gov not read)",
+          "id": "r1",
+          "text": "Utah's law (Utah Code 13-77-103) says a person providing services in a regulated occupation (one that needs a Utah license or state certification) must prominently disclose when a person receiving those services is interacting with generative AI in a high-risk interaction (for example collecting health, financial or biometric data, or giving personalized legal, medical, financial or mental health advice that could be relied on for significant decisions). The disclosure must be given in writing before a written interaction starts, or verbally at the start of a verbal one, and the occupation's own rules still apply. Whether your service is covered is for a person to decide.",
+          "tier_if_unmet": "lawyer"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "Utah statute; not bundled (reuse terms of le.utah.gov not read)",
+        "title": "Utah Code Section 13-77-103, Required disclosures",
+        "url": "https://le.utah.gov/xcode/Title13/Chapter77/13-77-S103.html"
+      },
+      "status": "checked",
+      "title": "Utah: licensed-occupation services that use generative AI in high-risk interactions"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "equals": true,
+            "fact": "mental_health_chatbot"
+          },
+          {
+            "contains": "US-UT",
+            "fact": "user_regions"
+          }
+        ],
+        "any": []
+      },
+      "checked_by": null,
+      "id": "us-ut.mental-health-chatbot",
+      "jurisdiction": "US-UT",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "artificial intelligence",
+              "AI assistant",
+              "AI chatbot",
+              "not a human",
+              "not human"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (reuse terms of le.utah.gov not read)",
+          "id": "r1",
+          "text": "Utah's mental health chatbot law (Utah Code Chapter 13-72a) appears to require the chatbot to disclose clearly that it is AI and not a human: before the user can use its features, at the start of an interaction after seven days away, and whenever the user asks. Consider saying this in the pages too.",
+          "tier_if_unmet": "consider"
+        },
+        {
+          "check": {
+            "category": "ai",
+            "type": "inventory_lacks"
+          },
+          "excerpt": "not bundled (reuse terms of le.utah.gov not read)",
+          "id": "r2",
+          "text": "The same Utah law appears to bar selling or sharing a Utah user's individually identifiable health information or user input with third parties, except listed cases such as a contracted party needed for the app to work, under HIPAA-like terms. Sending user messages to an AI model provider may be sharing; a person should check how the pages describe it.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "Utah statute; not bundled (reuse terms of le.utah.gov not read)",
+        "title": "Utah Code Chapter 13-72a, Artificial Intelligence Applications Relating to Mental Health",
+        "url": "https://le.utah.gov/xcode/Title13/Chapter72A/13-72a.html"
+      },
+      "status": "unchecked",
+      "title": "Utah: mental health chatbot disclosure and limits on sharing user input"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "contains": "US-ME",
+            "fact": "user_regions"
+          },
+          {
+            "equals": true,
+            "fact": "chat_with_end_users"
+          }
+        ],
+        "any": [
+          {
+            "equals": true,
+            "fact": "uses_ai_features"
+          },
+          {
+            "inventory": "ai"
+          }
+        ]
+      },
+      "checked_by": null,
+      "id": "us-me.chatbot-disclosure",
+      "jurisdiction": "US-ME",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "artificial intelligence",
+              "AI assistant",
+              "chatbot",
+              "not a human",
+              "you are interacting with"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (reuse terms of legislature.maine.gov not read)",
+          "id": "r1",
+          "text": "Maine's law (Title 10, section 1500-DD) appears to say that a business may not use an AI chatbot with consumers in a way that may lead a reasonable consumer to believe they are dealing with a human, unless the consumer is told clearly and conspicuously that they are not. This is a duty in the chat; consider saying in the pages that users talk with an AI.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "Maine statute; not bundled (reuse terms of legislature.maine.gov not read)",
+        "title": "Maine Revised Statutes Title 10, 1500-DD, Required disclosure of use of artificial intelligence chatbot to engage in trade and commerce",
+        "url": "https://legislature.maine.gov/statutes/10/title10sec1500-DD-1.html"
+      },
+      "status": "unchecked",
+      "title": "Maine: an AI chatbot used in trade must not pass as a human (in the chat)"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "contains": "EU",
+            "fact": "user_regions"
+          },
+          {
+            "equals": true,
+            "fact": "chat_with_end_users"
+          }
+        ],
+        "any": [
+          {
+            "equals": true,
+            "fact": "uses_ai_features"
+          },
+          {
+            "inventory": "ai"
+          }
+        ]
+      },
+      "checked_by": "RP-OS-5 note, session 2, second look",
+      "id": "eu.ai-act.art50-interaction-notice",
+      "jurisdiction": "EU",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "artificial intelligence",
+              "AI system",
+              "AI assistant",
+              "AI generated",
+              "you are interacting with"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "sources/ai-disclosure-eu-ai-act-art50.txt",
+          "id": "r1",
+          "text": "Article 50 of the AI Act says providers must make sure AI systems meant to interact directly with people are designed so that people are informed they are interacting with an AI system, unless that is obvious from the context, and that this information is given clearly and at the latest at the first interaction. The Act applies from 2 August 2026, with listed exceptions (Article 113 of the AI Act). If you offer the app under your own name you may be the provider; a person should confirm that. This is a duty in the app itself; consider also saying in the pages that users interact with an AI.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "EUR-Lex, reuse allowed under Commission Decision 2011/833/EU; source: EUR-Lex",
+        "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), OJ L 2024/1689, 12.7.2024",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689"
+      },
+      "status": "checked",
+      "title": "EU AI Act: tell people they are interacting with an AI system (in the app)"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "contains": "EU",
+            "fact": "user_regions"
+          },
+          {
+            "equals": true,
+            "fact": "generates_synthetic_media"
+          }
+        ],
+        "any": [
+          {
+            "equals": true,
+            "fact": "uses_ai_features"
+          },
+          {
+            "inventory": "ai"
+          }
+        ]
+      },
+      "checked_by": "RP-OS-5 note, session 2, second look",
+      "id": "eu.ai-act.art50-output-marking",
+      "jurisdiction": "EU",
+      "last_checked": "2026-11-29",
+      "requirements": [
+        {
+          "check": {
+            "equals": false,
+            "fact": "generates_synthetic_media",
+            "type": "fact_is"
+          },
+          "excerpt": "sources/ai-disclosure-eu-ai-act-art111.txt",
+          "id": "r1",
+          "text": "Article 50 of the AI Act says providers of AI systems that generate synthetic audio, image, video or text content must make sure the outputs are marked in a machine-readable format and detectable as artificially generated or manipulated, as far as technically feasible. Under Article 111 of the AI Act (added in 2026), systems placed on the market before 2 August 2026 must take the steps to do this by 2 December 2026. This concerns the output, not a page; whether you are the provider and how to mark output is for a person to decide.",
+          "tier_if_unmet": "lawyer"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "EUR-Lex, reuse allowed under Commission Decision 2011/833/EU; source: EUR-Lex",
+        "title": "Regulation (EU) 2026/1744 of 8 July 2026 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230 (Digital Omnibus on AI), OJ L 2026/1744, 24.7.2026",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1744"
+      },
+      "status": "checked",
+      "title": "EU AI Act: machine-readable marking of AI-generated output"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "contains": "US-CO",
+            "fact": "user_regions"
+          },
+          {
+            "equals": true,
+            "fact": "consequential_decisions"
+          }
+        ],
+        "any": [
+          {
+            "equals": true,
+            "fact": "uses_ai_features"
+          },
+          {
+            "inventory": "ai"
+          }
+        ]
+      },
+      "checked_by": null,
+      "id": "us-co.admt-notice",
+      "jurisdiction": "US-CO",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "automated decision",
+              "automated decisions",
+              "automated decision making"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (unchecked rule: paraphrase only)",
+          "id": "r1",
+          "text": "Colorado's 2026 law on automated decision-making technology (SB 26-189, from 1 January 2027) appears to require a deployer, before such technology materially influences a consequential decision (such as education, employment, housing, lending, insurance or health care), to give clear and conspicuous notice that it is used and how to get more information; a prominent public notice near the point of interaction can do this. It also appears to require explanations after an adverse outcome and rights to correction and human review. A person should check this.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "paraphrase only (legislature bill page; signed act not read)",
+        "title": "SB26-189 Automated Decision-Making Technology, Colorado General Assembly",
+        "url": "https://leg.colorado.gov/bills/sb26-189"
+      },
+      "status": "unchecked",
+      "title": "Colorado: notice before automated decision-making technology shapes a consequential decision"
+    },
+    {
+      "applies_when": {
+        "all": [],
+        "any": [
+          {
+            "equals": true,
+            "fact": "uses_ai_features"
+          },
+          {
+            "inventory": "ai"
+          }
+        ]
+      },
+      "checked_by": null,
+      "id": "us.ftc-ai-claims-substantiation",
+      "jurisdiction": "US",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "100% accurate",
+              "never makes mistakes",
+              "robot lawyer",
+              "as good as a doctor",
+              "substitute for a lawyer",
+              "always accurate",
+              "error free"
+            ],
+            "type": "text_lacks"
+          },
+          "excerpt": "not bundled (unchecked rule: paraphrase only)",
+          "id": "r1",
+          "text": "The FTC's recent orders on AI products appear to say that claims about an AI product's accuracy or abilities must not be misleading and must be supported by competent and reliable evidence when made. The pages use words that claim more than evidence may support; a person should check them.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "US federal government work",
+        "title": "FTC Approves Final Order against Workado, LLC, Which Misrepresented the Accuracy of its Artificial Intelligence Content Detection Product (Aug 28, 2025)",
+        "url": "https://www.ftc.gov/news-events/news/press-releases/2025/08/ftc-approves-final-order-against-workado-llc-which-misrepresented-accuracy-its-artificial"
+      },
+      "status": "unchecked",
+      "title": "FTC: claims about what the AI does must be true and supported"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "inventory": "ai"
+          }
+        ],
+        "any": [
+          {
+            "contains": "EU",
+            "fact": "user_regions"
+          },
+          {
+            "contains": "US-CA",
+            "fact": "user_regions"
+          }
+        ]
+      },
+      "checked_by": null,
+      "id": "gen.ai-provider-recipient-category",
+      "jurisdiction": "EU; US-CA",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "any": [
+              "artificial intelligence",
+              "AI provider",
+              "AI model",
+              "AI service",
+              "large language model",
+              "model provider"
+            ],
+            "type": "text_mentions"
+          },
+          "excerpt": "not bundled (unchecked rule: paraphrase only)",
+          "id": "r1",
+          "text": "The GDPR asks a controller to tell people the recipients or categories of recipients of their personal data, and California's CalOPPA asks a posted privacy policy to list the categories of third parties personal information may be shared with. An AI model provider that receives user messages is likely such a recipient. No source read requires naming the provider; naming it is a drafting choice.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "EUR-Lex, reuse allowed under Commission Decision 2011/833/EU; source: EUR-Lex",
+        "title": "Regulation (EU) 2016/679 (GDPR), OJ L 119/1, 4.5.2016",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "status": "unchecked",
+      "title": "Privacy policy lists AI model providers as a recipient category when the app sends them user data"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "contains": "US-CA",
+            "fact": "user_regions"
+          },
+          {
+            "equals": true,
+            "fact": "generates_synthetic_media"
+          }
+        ],
+        "any": [
+          {
+            "equals": true,
+            "fact": "uses_ai_features"
+          },
+          {
+            "inventory": "ai"
+          }
+        ]
+      },
+      "checked_by": null,
+      "id": "us-ca.ai-transparency-act",
+      "jurisdiction": "US-CA",
+      "last_checked": null,
+      "requirements": [
+        {
+          "check": {
+            "equals": false,
+            "fact": "generates_synthetic_media",
+            "type": "fact_is"
+          },
+          "excerpt": "not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+          "id": "r1",
+          "text": "California's AI Transparency Act (operative 2 August 2026, amended in 2025 and 2026) appears to put duties on a covered provider, a person that produces a generative AI system publicly accessible in California: offer a free AI detection tool, and embed latent disclosures in image, video or audio content its system creates or alters, as far as technically feasible. Licensees of such a system also have duties. Whether you are a covered provider or a licensee needs a lawyer's reading.",
+          "tier_if_unmet": "consider"
+        }
+      ],
+      "source": {
+        "retrieved": "2026-11-29",
+        "reuse_basis": "California statute; not bundled (reuse terms of leginfo.legislature.ca.gov not read)",
+        "title": "Codes Display Text: BPC Division 8, Chapter 25, AI Transparency Act (22757 to 22757.6)",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=BPC&division=8.&title=&part=&chapter=25.&article="
+      },
+      "status": "unchecked",
+      "title": "California AI Transparency Act: duties of covered generative AI providers (image, video, audio)"
+    }
+  ],
+  "version": "2026-11-29"
+}
