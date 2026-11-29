@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 Kamron Otabekov and Lawki (Under Development)
+# Copyright 2026 Kamron Otabekov
 """Tests for skills/legal-pages-check/scripts/inventory.py.
 
 The project built here is made up for the test ("Acme Notes" style, no real app).

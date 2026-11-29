@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 Kamron Otabekov and Lawki (Under Development)
+# Copyright 2026 Kamron Otabekov
 """Wording check: find words this project never uses about itself or its results.
 
 Usage:

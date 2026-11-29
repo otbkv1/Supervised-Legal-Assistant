@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 Kamron Otabekov and Lawki (Under Development)
+# Copyright 2026 Kamron Otabekov
 """Tests for tools/check_wording.py.
 
 The banned words are built from pieces in this file so that the file itself

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 Kamron Otabekov and Lawki (Under Development)
+# Copyright 2026 Kamron Otabekov
 """Tests for tools/check_hygiene.py. All sample files are made up."""
 
 import io

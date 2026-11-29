@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 Kamron Otabekov and Lawki (Under Development)
+# Copyright 2026 Kamron Otabekov
 """Shared pieces for the Legal Pages Check scripts.
 
 The safe file walker, the line-numbered reader, JSON helpers, stable IDs and the

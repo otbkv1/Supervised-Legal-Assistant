@@ -1,6 +1,6 @@
 {
   "about": "Detection table for inventory.py and policy_claims.py: services an app may use, by category. Matching is exact (package name, import name, host or literal text), never a guess. mentions lists the names a policy may use for a service (default: its name; an empty list means never matched by name). Package names were looked up in their public registries on the date in checked; hosts and literals were not checked against vendor pages.",
-  "copyright": "Copyright 2026 Kamron Otabekov and Lawki (Under Development)",
+  "copyright": "Copyright 2026 Kamron Otabekov",
   "license": "SPDX-License-Identifier: Apache-2.0",
   "checked": {"date": "2026-11-28", "method": "registry lookup (see the project log); hosts and literals unchecked"},
   "schema": 1,

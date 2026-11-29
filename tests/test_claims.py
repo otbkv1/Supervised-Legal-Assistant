@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 Kamron Otabekov and Lawki (Under Development)
+# Copyright 2026 Kamron Otabekov
 """Tests for skills/legal-pages-check/scripts/policy_claims.py.
 
 Every page here is made up for the test. Email addresses are built at run time.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 Kamron Otabekov and Lawki (Under Development)
+# Copyright 2026 Kamron Otabekov
 #
 # Run every local check and print one PASS, FAIL or NOT RUN line per step.
 # Usage: bash tools/run_checks.sh
