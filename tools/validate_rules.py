@@ -54,7 +54,12 @@ def pack_problems(path: Path, skill: Path, today: datetime.date) -> list[str]:
         return [f"not valid JSON: {err}"]
     out = rules_check.validate_pack(pack, today)
     for rule in pack.get("rules", []) if isinstance(pack, dict) and isinstance(pack.get("rules"), list) else []:
-        if not isinstance(rule, dict) or rule.get("status") != "checked":
+        if not isinstance(rule, dict):
+            continue
+        if rule.get("status") != "checked":
+            out += [f"rule {rule.get('id')}: requirement {req.get('id')}: an unchecked rule may only give consider"
+                    for req in rule.get("requirements") or []
+                    if isinstance(req, dict) and req.get("tier_if_unmet") != "consider"]
             continue
         for req in rule.get("requirements") or []:
             problem = excerpt_problem(req.get("excerpt") if isinstance(req, dict) else None, skill)

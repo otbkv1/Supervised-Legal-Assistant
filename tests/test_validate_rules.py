@@ -77,6 +77,18 @@ class ValidateRulesTests(unittest.TestCase):
             path.write_text(json.dumps(data), encoding="utf-8")
             self.assertEqual(run(folder)[0], 1)
 
+    def test_unchecked_rule_may_only_declare_consider(self):
+        for tier, want in (("consider", 0), ("lawyer", 1), ("missing", 1)):
+            with tempfile.TemporaryDirectory() as tmp:
+                folder = skill(tmp, "sources/x.txt")
+                path = folder / "rules" / "t.json"
+                data = json.loads(path.read_text(encoding="utf-8"))
+                data["rules"][0].update(status="unchecked", last_checked=None, checked_by=None)
+                data["rules"][0]["requirements"][0]["tier_if_unmet"] = tier
+                path.write_text(json.dumps(data), encoding="utf-8")
+                code, out = run(folder)
+                self.assertEqual(code, want, (tier, out))
+
     def test_bundled_skill_passes(self):
         result = subprocess.run([sys.executable, str(ROOT / "tools" / "validate_rules.py")],
                                 capture_output=True, text=True, check=False)

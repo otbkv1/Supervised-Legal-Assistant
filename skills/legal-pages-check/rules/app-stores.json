@@ -841,7 +841,7 @@
             "type": "claim_present",
             "claim": "ai_disclosure"
           },
-          "tier_if_unmet": "lawyer"
+          "tier_if_unmet": "consider"
         }
       ],
       "source": {
@@ -921,7 +921,7 @@
       "requirements": [
         {
           "id": "r1",
-          "text": "Apple's App Review Guidelines (unchecked lead) say an app that uses a third-party or social login for the main account should also offer an equivalent login option with stated privacy features, unless an exception applies. The skill looks only for Sign in with Apple in the project; whether that or another option meets the rule, or an exception applies, a person must decide.",
+          "text": "Apple's App Review Guidelines appear to say (unchecked lead) that an app using a third-party or social login for the main account should also offer an equivalent login option with stated privacy features, unless an exception applies. The skill looks only for Sign in with Apple in the project; whether that or another option meets the rule, or an exception applies, a person must decide.",
           "check": {
             "type": "inventory_has",
             "category": "social_login",
@@ -977,7 +977,7 @@
             "type": "inventory_lacks",
             "category": "advertising"
           },
-          "tier_if_unmet": "lawyer"
+          "tier_if_unmet": "consider"
         },
         {
           "id": "r3",
@@ -986,7 +986,7 @@
             "type": "inventory_lacks",
             "category": "analytics"
           },
-          "tier_if_unmet": "lawyer"
+          "tier_if_unmet": "consider"
         }
       ],
       "source": {

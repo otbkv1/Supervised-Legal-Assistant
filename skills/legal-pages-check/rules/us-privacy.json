@@ -723,8 +723,8 @@
           },
           "excerpt": "not bundled (reuse terms of law.lis.virginia.gov: site claims copyright; paraphrase only)",
           "id": "r1",
-          "text": "Virginia's Consumer Data Protection Act says a covered controller's privacy notice must explain how users exercise their rights, including how to appeal a decision on a request. Whether the app's owner is covered depends on data-volume thresholds the tool cannot see, so a person must decide.",
-          "tier_if_unmet": "lawyer"
+          "text": "Virginia's Consumer Data Protection Act appears to require (unchecked lead) that a covered controller's privacy notice explain how users exercise their rights, including how to appeal a decision on a request. Whether the app's owner is covered depends on data-volume thresholds the tool cannot see, so a person must decide.",
+          "tier_if_unmet": "consider"
         }
       ],
       "source": {
@@ -759,7 +759,7 @@
           "excerpt": "not bundled (unchecked rule, inference only)",
           "id": "r1",
           "text": "You said the app is directed to children, and the pages state a minimum age. The FTC's COPPA Rule judges whether a service is directed to children from factors such as its subject matter, visual content, animated characters, child-oriented activities and evidence of its intended audience. A minimum age on a page may not match the real audience (this is an inference from the Rule's definition). A person should check that the pages and the audience match.",
-          "tier_if_unmet": "lawyer"
+          "tier_if_unmet": "consider"
         }
       ],
       "source": {
