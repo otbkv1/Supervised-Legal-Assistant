@@ -1,8 +1,25 @@
+# Python
 __pycache__/
 *.py[cod]
 .pytest_cache/
-.DS_Store
-legal-review/
 .venv/
 venv/
 env/
+
+# Secrets and local settings (never commit)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+.claude/settings.local.json
+*.local.*
+
+# Editors and systems
+.DS_Store
+.idea/
+.vscode/
+
+# Output of a run. The sample report under examples/ is tracked on purpose.
+legal-review/
+!examples/sample-report/
