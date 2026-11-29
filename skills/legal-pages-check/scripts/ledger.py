@@ -138,7 +138,7 @@ def append(out: Path, item: str, state: str, actor: str, who, role, note: str, o
     return entry
 
 
-def _findings(out: Path) -> dict:
+def findings_by_id(out: Path) -> dict:
     path = Path(out) / "findings.json"
     if not path.is_file():
         raise c.UsageError(f"{path} not found; run the report step first")
@@ -146,14 +146,14 @@ def _findings(out: Path) -> dict:
     return {f["id"]: f for f in rows} if isinstance(rows, list) else {}
 
 
-def _finding_for(item: str, findings: dict) -> dict | None:
+def finding_for(item: str, findings: dict) -> dict | None:
     return findings.get(item[len("DRAFT-"):] if item.startswith("DRAFT-") else item)
 
 
 def propose(out: Path, items: list[str], today: datetime.date) -> list[dict]:
-    findings, written = _findings(out), []
+    findings, written = findings_by_id(out), []
     for item in items:
-        f = _finding_for(item, findings)
+        f = finding_for(item, findings)
         if f is None:
             raise c.InvalidData(f"{item} is not in findings.json")
         written.append(append(out, item, "proposed", "assistant", None, None, "", False, today))
@@ -200,12 +200,12 @@ def sync_approved(out: Path) -> None:
     if folder.is_symlink():
         raise c.Refused(f"{folder} is a symbolic link; not writing there")
     folder.mkdir(exist_ok=True)
-    findings = _findings(out) if (Path(out) / "findings.json").is_file() else {}
+    findings = findings_by_id(out) if (Path(out) / "findings.json").is_file() else {}
     for item, state in states.items():
         target = folder / f"{item}.md"
         if state == "approved":
             history = [e for e in entries if e["item"] == item]
-            target.write_text(_approved_text(item, history, _finding_for(item, findings)), encoding="utf-8")
+            target.write_text(_approved_text(item, history, finding_for(item, findings)), encoding="utf-8")
         elif target.is_file() and not target.is_symlink():
             target.unlink()
 
@@ -265,7 +265,7 @@ def run(args, out: Path, today: datetime.date) -> str:
         items = args.items
         if args.all:
             known = current_states(load(out))
-            items = [i for i in _findings(out) if i not in known]
+            items = [i for i in findings_by_id(out) if i not in known]
         return f"Proposed: {len(propose(out, items, today))} entries written."
     if args.command == "record":
         if len(args.items) != 1:
