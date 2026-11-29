@@ -1,0 +1,9 @@
+{
+  "name": "acme-notes-demo",
+  "private": true,
+  "description": "Made-up demo app for testing Legal Pages Check. Not a real product.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0",
+    "express": "^4.19.0"
+  }
+}
