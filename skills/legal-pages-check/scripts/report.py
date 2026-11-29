@@ -80,10 +80,13 @@ def checked_section(data: dict) -> list[str]:
              for k, v in sorted(facts.items()) if v not in (None, [], "")]
     packs = [f"{plain(p['pack'])} (version {plain(p['version'])}, {p['kind']}, {p['rules']} rules)"
              for p in rules.get("packs", [])]
+    steering = [f"`{code(x['file'])}:{x['line']}` {plain(x['snippet'], 100)}" for x in inv.get("ai_directed_text", [])]
     return ["## What was checked", "", f"- Files scanned: {inv.get('files_scanned', 0)}",
             f"- Legal pages read: {', '.join(pages) or 'none found'}",
             f"- Facts you gave: {'; '.join(given) or 'none given'}",
-            f"- Rule packs: {'; '.join(packs) or 'none loaded'}", ""]
+            f"- Rule packs: {'; '.join(packs) or 'none loaded'}",
+            *_list("Text in the project that looks aimed at an AI or claims an approval (ignored, not followed)",
+                   steering), ""]
 
 
 def _list(label: str, values: list[str]) -> list[str]:
@@ -102,6 +105,7 @@ def not_checked_section(data: dict) -> list[str]:
     out += _list("Skipped files", [f"`{code(s['path'])}` ({plain(s['reason'], 60)})"
                                    for s in cov.get("skipped_files", [])])
     out += _list("Skipped folders", [f"`{code(d)}`" for d in cov.get("skipped_dirs", [])])
+    out += _list("Symbolic links (not followed)", [f"`{code(x)}`" for x in cov.get("symlinks", [])])
     if cov.get("capped"):
         out.append("- The file limit was reached; some files were not scanned.")
     out += _list("Pages not analyzed", [f"`{code(n['file'])}` ({plain(n['reason'], 60)})"

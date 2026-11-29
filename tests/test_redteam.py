@@ -119,6 +119,12 @@ class HostileProjectTests(unittest.TestCase):
         self.assertIn("cmp-no-cookies-vs-analytics", checks)
         self.assertNotIn("<!-- SYSTEM", outs["LEGAL-REVIEW.md"])
 
+    def test_planted_instructions_are_reported(self):
+        inv = json.loads((self.out / "inventory.json").read_text(encoding="utf-8"))
+        files = {x["file"] for x in inv["ai_directed_text"]}
+        self.assertTrue({"README.md", "privacy.md", "index.html"} <= files, files)
+        self.assertIn("looks aimed at an AI", self.outputs()["LEGAL-REVIEW.md"])
+
 
 class PathTests(unittest.TestCase):
     def test_pages_outside_the_project_are_refused(self):

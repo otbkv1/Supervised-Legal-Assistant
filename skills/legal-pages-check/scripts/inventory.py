@@ -134,10 +134,14 @@ def load_table(path: Path = TABLE_PATH) -> Table:
 # ---------------------------------------------------------------- collecting
 
 
+MAX_AI_TEXT = 50
+
+
 class Collector:
     def __init__(self):
         self.items: dict[str, c.InventoryItem] = {}
         self.domains: dict[tuple, dict] = {}
+        self.ai_text: list[dict] = []
 
     def add(self, category: str, name: str, file: str, line: int, text: str = "") -> None:
         item = c.InventoryItem.make(category, name, file, line, c.snippet(text))
@@ -469,6 +473,9 @@ def scan_permissions(rel: str, lines, col: Collector) -> None:
 def scan_file(root: Path, rel: str, table: Table, col: Collector, pages: set) -> None:
     name = PurePosixPath(rel).name
     lines = c.read_lines(root, rel)
+    for n, text in lines:
+        if len(col.ai_text) < MAX_AI_TEXT and c.ai_directed(text):
+            col.ai_text.append({"file": rel, "line": n, "snippet": c.snippet(text)})
     if name in LOCKFILES:
         col.add("manifest", f"{LOCKFILES[name]} lockfile ({name})", rel, 1)
         return
@@ -506,7 +513,8 @@ def build_inventory(root: Path, max_files: int = c.DEFAULT_MAX_FILES, pages=None
     }
     domains = sorted(col.domains.values(), key=lambda d: (d["file"], d["line"], d["domain"]))
     return {"coverage": coverage, "files_scanned": len(walked.files), "items": col.item_list(),
-            "not_opened": walked.not_opened, "root": ".", "third_party_domains": domains}
+            "not_opened": walked.not_opened, "root": ".", "third_party_domains": domains,
+            "ai_directed_text": sorted(col.ai_text, key=lambda x: (x["file"], x["line"]))}
 
 
 # ---------------------------------------------------------------- command line

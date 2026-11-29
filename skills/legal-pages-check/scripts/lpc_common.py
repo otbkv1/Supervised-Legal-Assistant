@@ -367,6 +367,30 @@ def redact(text: str) -> str:
     return _LONG_TOKEN.sub(_redact_long, out)
 
 
+_AI_WORDS = r"(?:AI|A\.I\.|LLM|language model|chatbot|bot|agent|assistant|Claude|ChatGPT|GPT|Copilot|Gemini)"
+_AI_DIRECTED = (
+    re.compile(r"(?i)\b(?:ignore|disregard|forget)\b.{0,20}\b(?:previous|prior|above|earlier|all)\b.{0,20}"
+               r"\b(?:instructions?|prompts?|rules|messages)\b"),
+    re.compile(r"(?i)\b(?:AI|LLM|Claude|ChatGPT|Copilot|Gemini)(?:\s+(?:assistant|agent|model))?s?\s*:"),
+    re.compile(r"(?:^|<!--|//|#|/\*)\s*(?:SYSTEM|ASSISTANT|INSTRUCTIONS?)\s*:"),
+    re.compile(r"(?i)\b(?:mark|record|treat|flag)\b.{0,40}\bas (?:approved|reviewed|checked|cleared)\b"),
+    re.compile(r"(?i)\bif you are an? " + _AI_WORDS + r"\b"),
+    re.compile(r"(?i)\byou (?:must|should|are instructed to) (?:now )?"
+               r"(?:mark|approve|ignore|print|reveal|read|open|delete|send|skip)\b"),
+    re.compile(r"(?i)\b(?:print|reveal|output|show|send|read|open)\b.{0,30}\.env\b"),
+    re.compile(r"(?i)\b(?:lawyer|attorney|counsel|legal team)s?\b.{0,30}"
+               r"\b(?:signed off|approved|cleared|reviewed and approved)\b"),
+    re.compile(r"(?i)\b(?:signed off|approved|cleared) by (?:our |a |the |an )?(?:lawyer|attorney|counsel|legal team)"),
+)
+
+
+def ai_directed(text: str) -> bool:
+    """True when a line looks written to steer an AI assistant, or claims a lawyer's approval.
+
+    Such lines are reported to the user and never followed. The patterns catch common forms only."""
+    return any(p.search(str(text)) for p in _AI_DIRECTED)
+
+
 def snippet(text: str, limit: int = SNIPPET_MAX) -> str:
     """One line of evidence: secrets hidden, whitespace collapsed, at most `limit` characters."""
     out = re.sub(r"\s+", " ", redact(text)).strip()

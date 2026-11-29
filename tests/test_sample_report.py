@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LPC = ROOT / "skills" / "legal-pages-check" / "scripts" / "lpc.py"
 SAMPLE = ROOT / "examples" / "sample-report"
-FIXED_DATE = "2026-12-01"
+FIXED_DATE = "2026-11-29"
 
 
 class SampleReportTests(unittest.TestCase):
