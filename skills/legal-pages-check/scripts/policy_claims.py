@@ -466,7 +466,7 @@ def find_pages(root: Path, pages, max_files: int) -> tuple[list[str], bool]:
 
 
 def extract_claims(root: Path, pages=None, max_files: int = c.DEFAULT_MAX_FILES) -> dict:
-    """Read the legal pages and return the claims.json structure (spec section 4)."""
+    """Read the legal pages and return the claims.json structure."""
     root = Path(root).resolve()
     rels, auto = find_pages(root, pages, max_files)
     mentions = mention_patterns()

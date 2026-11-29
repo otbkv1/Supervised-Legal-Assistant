@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Kamron Otabekov
-"""Tests for skills/legal-pages-check/scripts/ledger.py (spec section 13).
+"""Tests for skills/legal-pages-check/scripts/ledger.py.
 
 Every finding, name and role here is made up for the test.
 """

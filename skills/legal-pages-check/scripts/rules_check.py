@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Kamron Otabekov
-"""Check the project against the bundled rule packs (spec section 4, rule pack file).
+"""Check the project against the bundled rule packs.
 
 Usage:
     python3 rules_check.py PROJECT_DIR [--out DIR] [--rules DIR] [--facts FILE] [--force] [--json]

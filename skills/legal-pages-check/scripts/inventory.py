@@ -489,7 +489,7 @@ def scan_file(root: Path, rel: str, table: Table, col: Collector, pages: set) ->
 
 
 def build_inventory(root: Path, max_files: int = c.DEFAULT_MAX_FILES, pages=None, table: Table | None = None) -> dict:
-    """Scan the project and return the inventory.json structure (spec section 4)."""
+    """Scan the project and return the inventory.json structure."""
     root = Path(root).resolve()
     table = table or load_table()
     pages = {c.normalize_rel(p) for p in (pages or [])}

@@ -50,10 +50,10 @@ LEDGER_NOTICE = (
     "lawyer, a qualified lawyer should check it before it is relied on."
 )
 
-# Exit codes (spec section 11).
+# Exit codes.
 EXIT_OK, EXIT_USAGE, EXIT_INVALID, EXIT_REFUSED, EXIT_INTERNAL = 0, 1, 2, 3, 4
 
-# Walker limits (spec section 3).
+# Walker limits.
 MAX_FILE_BYTES = 1024 * 1024
 DEFAULT_MAX_FILES = 5000
 BINARY_SNIFF_BYTES = 8192
@@ -170,7 +170,7 @@ LEGAL_PAGE_SUFFIXES = {".md", ".mdx", ".html", ".htm", ".txt"}
 
 
 def is_legal_page_name(rel: str) -> bool:
-    """True when a file name looks like a legal page (spec section 2, --pages default)."""
+    """True when a file name looks like a legal page."""
     path = PurePosixPath(str(rel).replace("\\", "/"))
     if path.suffix.lower() not in LEGAL_PAGE_SUFFIXES:
         return False
@@ -416,7 +416,7 @@ def finding_id(tier: str, check: str, page_file: str, key: str) -> str:
     return stable_id(TIER_LETTERS[tier], check, page_file, key)
 
 
-# ---------------------------------------------------------------- structures (spec section 4)
+# ---------------------------------------------------------------- structures
 
 
 def _check_choice(value: str, allowed: set, what: str) -> None:
@@ -501,7 +501,7 @@ class Finding:
                 "title": self.title, "why": self.why}
 
 
-# ---------------------------------------------------------------- facts (facts.json, spec section 4)
+# ---------------------------------------------------------------- facts (facts.json)
 
 _STR = "string"
 _BOOL = "boolean"
@@ -522,7 +522,7 @@ FACT_SCHEMA = {
     "marketing_messages": [{"email", "sms"}],
     "user_content": _BOOL,
     "languages": [_STR],
-    # Added for the v0.1 rule packs (research notes RP-OS-2 to RP-OS-7, session 2).
+    # Added for the v0.1 rule packs.
     "accounts": _BOOL,
     "chat_with_end_users": _BOOL,
     "companion_chatbot": _BOOL,

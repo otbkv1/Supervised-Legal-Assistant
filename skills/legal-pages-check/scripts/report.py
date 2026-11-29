@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Kamron Otabekov
-"""Write LEGAL-REVIEW.md and findings.json (spec section 8).
+"""Write LEGAL-REVIEW.md and findings.json.
 
 Usage:
     python3 report.py PROJECT_DIR [--out DIR] [--sources DIR] [--facts FILE] [--force]

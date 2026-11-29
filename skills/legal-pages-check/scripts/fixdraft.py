@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Kamron Otabekov
-"""Draft fixes for findings (spec section 7): Fix A (page text) and Fix B (app change).
+"""Draft fixes for findings: Fix A (page text) and Fix B (app change).
 
 Usage:
     python3 fixdraft.py PROJECT_DIR [--out DIR] [--clauses DIR] [--facts FILE] [--force] [--json]

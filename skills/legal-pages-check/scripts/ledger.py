@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Kamron Otabekov
-"""The approvals ledger (spec section 13): an append-only, hash-chained record of decisions.
+"""The approvals ledger: an append-only, hash-chained record of decisions.
 
 Usage:
     python3 ledger.py init    PROJECT_DIR [--out DIR]

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Kamron Otabekov
-"""Build LAWYER-PACKET.md from the approvals ledger and findings.json (spec section 13.5).
+"""Build LAWYER-PACKET.md from the approvals ledger and findings.json.
 
 Usage:
     python3 lawyerpacket.py PROJECT_DIR [--out DIR] [--facts FILE] [--force]

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Kamron Otabekov
-"""Tests for skills/legal-pages-check/scripts/lawyerpacket.py (spec section 13.5).
+"""Tests for skills/legal-pages-check/scripts/lawyerpacket.py.
 
 Every finding, fact and name here is made up for the test.
 """

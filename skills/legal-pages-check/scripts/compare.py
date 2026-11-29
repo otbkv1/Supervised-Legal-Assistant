@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Kamron Otabekov
-"""Compare what the legal pages say with what the project does (spec section 6).
+"""Compare what the legal pages say with what the project does.
 
 Usage:
     python3 compare.py PROJECT_DIR [--out DIR] [--facts FILE] [--force] [--json]

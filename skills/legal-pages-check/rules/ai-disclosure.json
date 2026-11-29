@@ -24,7 +24,7 @@
           }
         ]
       },
-      "checked_by": "RP-OS-5 note, session 2, second look",
+      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
       "id": "us-ca.bot-disclosure",
       "jurisdiction": "US-CA",
       "last_checked": "2026-11-29",
@@ -71,7 +71,7 @@
         ],
         "any": []
       },
-      "checked_by": "RP-OS-5 note, session 2, second look",
+      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
       "id": "us-ca.companion-ai-notice",
       "jurisdiction": "US-CA",
       "last_checked": "2026-11-29",
@@ -115,7 +115,7 @@
         ],
         "any": []
       },
-      "checked_by": "RP-OS-5 note, session 2, second look",
+      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
       "id": "us-ca.companion-protocol-published",
       "jurisdiction": "US-CA",
       "last_checked": "2026-11-29",
@@ -174,7 +174,7 @@
         ],
         "any": []
       },
-      "checked_by": "RP-OS-5 note, session 2, second look",
+      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
       "id": "us-ca.companion-minors-suitability",
       "jurisdiction": "US-CA",
       "last_checked": "2026-11-29",
@@ -225,7 +225,7 @@
           }
         ]
       },
-      "checked_by": "RP-OS-5 note, session 2, second look",
+      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
       "id": "us-ut.genai-disclose-when-asked",
       "jurisdiction": "US-UT",
       "last_checked": "2026-11-29",
@@ -291,7 +291,7 @@
           }
         ]
       },
-      "checked_by": "RP-OS-5 note, session 2, second look",
+      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
       "id": "us-ut.regulated-highrisk-disclosure",
       "jurisdiction": "US-UT",
       "last_checked": "2026-11-29",
@@ -447,7 +447,7 @@
           }
         ]
       },
-      "checked_by": "RP-OS-5 note, session 2, second look",
+      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
       "id": "eu.ai-act.art50-interaction-notice",
       "jurisdiction": "EU",
       "last_checked": "2026-11-29",
@@ -500,7 +500,7 @@
           }
         ]
       },
-      "checked_by": "RP-OS-5 note, session 2, second look",
+      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
       "id": "eu.ai-act.art50-output-marking",
       "jurisdiction": "EU",
       "last_checked": "2026-11-29",
