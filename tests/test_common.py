@@ -253,5 +253,58 @@ class ConstantTests(unittest.TestCase):
             self.assertNotIn("import " + name, source)
 
 
+class HelperTests(unittest.TestCase):
+    """Shared helpers for later scripts. Secret-looking values are built at run time."""
+
+    def test_legal_page_names(self):
+        for rel in ["privacy.md", "docs/Privacy-Policy.html", "legal/terms-of-service.mdx", "cookies.txt",
+                    "TOS.md", "eula.htm", "dpa.md", "ai-disclosure.md", "policies.html"]:
+            self.assertTrue(c.is_legal_page_name(rel), rel)
+        for rel in ["privacy.tsx", "README.md", "src/terms.js", "aim.md", "maintenance.md", "termsheet.txt"]:
+            self.assertFalse(c.is_legal_page_name(rel), rel)
+
+    def test_redact_known_secret_shapes(self):
+        secrets = ["sk" + "_live_" + "a1B2" * 6, "sk-" + "ant-" + "x9" * 12, "AKIA" + "ABCDEFGHIJKLMNOP",
+                   "ghp_" + "Z" * 36, "eyJ" + "a" * 10 + "." + "b" * 10 + "." + "c" * 10,
+                   "AIza" + "Q" * 35, "q1" * 20]
+        for value in secrets:
+            out = c.redact(f"const key = {value};")
+            self.assertNotIn(value, out)
+            self.assertIn("[REDACTED]", out)
+
+    def test_redact_url_userinfo_and_assignments(self):
+        dsn = "https://" + "abc123def" + "@o1.ingest.sentry.io/42"
+        out = c.redact(f'dsn: "{dsn}"')
+        self.assertNotIn("abc123def", out)
+        self.assertIn("ingest.sentry.io", out)
+        out = c.redact('password = "made-up-pass"')
+        self.assertNotIn("made-up-pass", out)
+        self.assertIn("password", out)
+        self.assertEqual(c.redact("import Stripe from 'stripe'"), "import Stripe from 'stripe'")
+        long_name = "render_the_notification_settings_panel_now"
+        self.assertEqual(c.redact(long_name), long_name)
+
+    def test_snippet_is_trimmed_redacted_and_capped(self):
+        self.assertEqual(c.snippet("   localStorage.setItem('a', 1)   "), "localStorage.setItem('a', 1)")
+        self.assertLessEqual(len(c.snippet("x " * 500)), c.SNIPPET_MAX)
+        self.assertNotIn("abc123def", c.snippet("https://" + "abc123def" + "@host.test/1"))
+
+    def test_prepare_out_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "legal-review"
+            target = c.prepare_out_file(out, "inventory.json")
+            self.assertEqual(target, out / "inventory.json")
+            target.write_text("{}", encoding="utf-8")
+            (out / "claims.json").write_text("{}", encoding="utf-8")
+            self.assertEqual(c.prepare_out_file(out, "other.json"), out / "other.json")
+            with self.assertRaises(c.Refused):
+                c.prepare_out_file(out, "inventory.json")
+            self.assertEqual(c.prepare_out_file(out, "inventory.json", force=True), target)
+            link = Path(tmp) / "link"
+            link.symlink_to(out)
+            with self.assertRaises(c.Refused):
+                c.prepare_out_file(link, "x.json")
+
+
 if __name__ == "__main__":
     unittest.main()

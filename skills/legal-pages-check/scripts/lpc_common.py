@@ -127,6 +127,21 @@ def safe_join(root: Path, rel: str) -> Path:
     return path
 
 
+LEGAL_NAME_TOKENS = {
+    "privacy", "terms", "cookie", "cookies", "legal", "policy", "policies", "tos", "eula", "dpa", "ai",
+}
+LEGAL_PAGE_SUFFIXES = {".md", ".mdx", ".html", ".htm", ".txt"}
+
+
+def is_legal_page_name(rel: str) -> bool:
+    """True when a file name looks like a legal page (spec section 2, --pages default)."""
+    path = PurePosixPath(str(rel).replace("\\", "/"))
+    if path.suffix.lower() not in LEGAL_PAGE_SUFFIXES:
+        return False
+    tokens = re.split(r"[-_. ]+", path.stem.lower())
+    return any(token in LEGAL_NAME_TOKENS for token in tokens)
+
+
 # ---------------------------------------------------------------- reading
 
 
@@ -263,6 +278,61 @@ def prepare_out_dir(out: Path, force: bool = False) -> Path:
         raise Refused(f"output folder is not empty (use --force to overwrite): {out}")
     out.mkdir(parents=True, exist_ok=True)
     return out
+
+
+def prepare_out_file(out: Path, name: str, force: bool = False) -> Path:
+    """Create the output folder if needed; refuse to replace an existing output file unless force is set."""
+    out = Path(out)
+    if out.is_symlink():
+        raise Refused(f"output folder is a symlink: {out}")
+    out.mkdir(parents=True, exist_ok=True)
+    target = out / name
+    if target.is_symlink():
+        raise Refused(f"output file is a symlink: {target}")
+    if target.exists() and not force:
+        raise Refused(f"output file exists (use --force to overwrite): {target}")
+    return target
+
+
+# ---------------------------------------------------------------- evidence text
+
+SNIPPET_MAX = 200
+REDACTED = "[REDACTED]"
+_SECRET_PATTERNS = (
+    re.compile(r"\b(?:sk|pk|rk)_(?:live|test)_[A-Za-z0-9]+"),
+    re.compile(r"\bsk-[A-Za-z0-9_\-]{16,}"),
+    re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
+    re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}"),
+    re.compile(r"\bxox[abpr]-[A-Za-z0-9\-]+"),
+    re.compile(r"\beyJ[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+"),
+    re.compile(r"\bAIza[0-9A-Za-z_\-]{35}"),
+)
+_USERINFO = re.compile(r"(://)[^/@\s\"'<>]+@")
+_ASSIGNED = re.compile(
+    r"(?i)([A-Za-z0-9_]*(?:key|secret|token|password|passwd|pwd)[A-Za-z0-9_]*[\"']?\s*[:=]\s*)([\"'])[^\"']*\2")
+_LONG_TOKEN = re.compile(r"[A-Za-z0-9_\-+=]{32,}")
+
+
+def _redact_long(match: re.Match) -> str:
+    token = match.group(0)
+    has_digit = any(ch.isdigit() for ch in token)
+    has_letter = any(ch.isalpha() for ch in token)
+    return REDACTED if has_digit and has_letter else token
+
+
+def redact(text: str) -> str:
+    """Hide values that look like secrets before any text is copied into a report."""
+    out = _USERINFO.sub(r"\1" + REDACTED + "@", str(text))
+    out = _ASSIGNED.sub(lambda m: m.group(1) + m.group(2) + REDACTED + m.group(2), out)
+    for pattern in _SECRET_PATTERNS:
+        out = pattern.sub(REDACTED, out)
+    return _LONG_TOKEN.sub(_redact_long, out)
+
+
+def snippet(text: str, limit: int = SNIPPET_MAX) -> str:
+    """One line of evidence: secrets hidden, whitespace collapsed, at most `limit` characters."""
+    out = re.sub(r"\s+", " ", redact(text)).strip()
+    return out if len(out) <= limit else out[: limit - 3].rstrip() + "..."
 
 
 # ---------------------------------------------------------------- IDs
