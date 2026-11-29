@@ -98,6 +98,25 @@ def _source_problems(rule: dict, kind: str, today: datetime.date) -> list[str]:
     return out
 
 
+def _condition_problems(when) -> list[str]:
+    out = []
+    for cond in list(when.get("all", [])) + list(when.get("any", [])):
+        if not isinstance(cond, dict):
+            out.append(f"condition is not an object: {cond!r}")
+        elif "fact" in cond:
+            if cond["fact"] not in c.FACT_SCHEMA:
+                out.append(f"condition names an unknown fact: {cond['fact']!r}")
+        elif "inventory" in cond:
+            if cond["inventory"] not in c.INVENTORY_CATEGORIES:
+                out.append(f"condition names an unknown inventory category: {cond['inventory']!r}")
+        elif "claim" in cond:
+            if cond["claim"] not in c.CLAIM_TYPES:
+                out.append(f"condition names an unknown claim type: {cond['claim']!r}")
+        else:
+            out.append(f"condition needs fact, inventory or claim: {cond!r}")
+    return out
+
+
 def rule_problems(rule, kind: str, today: datetime.date) -> list[str]:
     if not isinstance(rule, dict):
         return ["each rule must be a JSON object"]
@@ -109,6 +128,8 @@ def rule_problems(rule, kind: str, today: datetime.date) -> list[str]:
         out.append("status must be checked or unchecked")
     if not isinstance(rule["applies_when"], dict):
         out.append("applies_when must be an object with 'all' and 'any' lists")
+    else:
+        out += _condition_problems(rule["applies_when"])
     if not isinstance(rule["requirements"], list) or not rule["requirements"]:
         return out + ["needs at least one requirement"]
     for req in rule["requirements"]:

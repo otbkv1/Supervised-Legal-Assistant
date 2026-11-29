@@ -248,6 +248,17 @@ class StructureTests(unittest.TestCase):
         self.assertIn("minimum_age", joined)
 
 
+class NewFactTests(unittest.TestCase):
+    def test_v01_rule_pack_facts_are_known(self):
+        good = {"accounts": True, "chat_with_end_users": True, "companion_chatbot": False,
+                "generates_synthetic_media": False, "high_risk_area": "legal", "human_review_step": False,
+                "anthropic_access": "api", "ccpa_covered": "unsure", "regulated_occupation": False,
+                "mental_health_chatbot": False, "consequential_decisions": False}
+        self.assertEqual(c.validate_facts(good), [])
+        self.assertTrue(c.validate_facts({"high_risk_area": "astrology"}))
+        self.assertTrue(c.validate_facts({"anthropic_access": "telepathy"}))
+
+
 class ConstantTests(unittest.TestCase):
     def test_credit_text_is_exact(self):
         self.assertEqual(c.CREDIT, "Kamron Otabekov and Lawki (Under Development)")

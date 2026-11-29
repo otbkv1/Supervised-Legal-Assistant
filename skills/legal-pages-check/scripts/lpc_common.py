@@ -483,6 +483,19 @@ FACT_SCHEMA = {
     "marketing_messages": [{"email", "sms"}],
     "user_content": _BOOL,
     "languages": [_STR],
+    # Added for the v0.1 rule packs (research notes RP-OS-2 to RP-OS-7, session 2).
+    "accounts": _BOOL,
+    "chat_with_end_users": _BOOL,
+    "companion_chatbot": _BOOL,
+    "mental_health_chatbot": _BOOL,
+    "generates_synthetic_media": _BOOL,
+    "high_risk_area": {"none", "legal", "medical", "financial", "insurance", "housing", "employment", "education",
+                       "other"},
+    "human_review_step": _BOOL,
+    "regulated_occupation": _BOOL,
+    "consequential_decisions": _BOOL,
+    "anthropic_access": {"none", "api", "agent_sdk", "bedrock", "vertex", "consumer"},
+    "ccpa_covered": {"yes", "no", "unsure"},
 }
 
 

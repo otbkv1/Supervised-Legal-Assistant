@@ -99,6 +99,14 @@ class ValidationTests(unittest.TestCase):
         self.assertTrue(r.validate_pack({"pack": "x"}, TODAY))
         self.assertTrue(any("duplicate" in p for p in r.validate_pack(pack(rule(), rule()), TODAY)))
 
+    def test_conditions_must_name_known_facts_categories_and_claims(self):
+        for cond in ({"fact": "favourite_colour", "equals": "red"}, {"inventory": "weather"}, {"claim": "nope"},
+                     {"what": "x"}):
+            bad = rule(applies={"all": [cond], "any": []})
+            self.assertTrue(r.validate_pack(pack(bad), TODAY), cond)
+        ok = rule(applies={"all": [{"fact": "accounts", "equals": True}], "any": [{"inventory": "ai"}]})
+        self.assertEqual(r.validate_pack(pack(ok), TODAY), [])
+
     def test_consistency_pack_needs_no_source_but_may_not_claim_a_law(self):
         ok = rule(status="unchecked", source=None)
         self.assertEqual(r.validate_pack(pack(ok, kind="consistency"), TODAY), [])

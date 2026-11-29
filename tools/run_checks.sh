@@ -44,6 +44,7 @@ else
   done
 fi
 
+step "rule packs and excerpts" "$PY" tools/validate_rules.py
 step "wording check" "$PY" tools/check_wording.py
 
 if [ "${RELEASE:-0}" = "1" ]; then
