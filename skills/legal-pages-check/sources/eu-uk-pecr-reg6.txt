@@ -1,0 +1,7 @@
+Source: https://www.legislation.gov.uk/uksi/2003/2426/regulation/6
+Title: The Privacy and Electronic Communications (EC Directive) Regulations 2003, regulation 6(1) (revised text)
+Read: 2026-11-29
+Reuse: Contains public sector information licensed under the Open Government Licence v3.0.
+Cites: PECR regulation 6
+---
+Subject to Schedule A1, a person must not store information, or gain access to information stored, in the terminal equipment of a subscriber or user.

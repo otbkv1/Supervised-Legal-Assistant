@@ -1,0 +1,9 @@
+Source: https://www.legislation.gov.uk/uksi/2003/2426/schedule/A1
+Title: The Privacy and Electronic Communications (EC Directive) Regulations 2003, Schedule A1, paragraph 2(1)(a) and (b) and paragraph 5(1)(b), (d) and (e)
+Read: 2026-11-29
+Reuse: Contains public sector information licensed under the Open Government Licence v3.0.
+Cites: PECR Schedule A1 paragraph 2; PECR Schedule A1 paragraph 5
+---
+(a) is provided with clear and comprehensive information about the purpose of the storage or access, and (b) gives consent to the storage or access.
+
+(b) the sole purpose of the storage or access is to enable the person ... (i) to collect information for statistical purposes about how the service is used with a view to making improvements to the service, or ... (d) the subscriber or user is provided with clear and comprehensive information about the purpose of the storage or access, and (e) the subscriber or user is given a simple means of objecting, free of charge, to the storage or access and does not object.

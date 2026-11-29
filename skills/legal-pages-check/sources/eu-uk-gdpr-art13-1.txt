@@ -1,0 +1,9 @@
+Source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+Title: Regulation (EU) 2016/679 (General Data Protection Regulation), Article 13(1), points (a) and (c)
+Read: 2026-11-29
+Reuse: EUR-Lex, reuse allowed under Commission Decision 2011/833/EU; source: EUR-Lex
+Cites: Article 13(1) GDPR
+---
+(a) the identity and the contact details of the controller and, where applicable, of the controller's representative;
+
+(c) the purposes of the processing for which the personal data are intended as well as the legal basis for the processing;

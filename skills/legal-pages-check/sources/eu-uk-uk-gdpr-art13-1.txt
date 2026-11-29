@@ -1,0 +1,9 @@
+Source: https://www.legislation.gov.uk/eur/2016/679/article/13
+Title: UK GDPR, Article 13(1), points (a) and (c) (legislation.gov.uk, revised text)
+Read: 2026-11-29
+Reuse: Contains public sector information licensed under the Open Government Licence v3.0. Contains content derived from EUR-Lex, reused under Commission Decision 2011/833/EU.
+Cites: Article 13(1) UK GDPR
+---
+(a) the identity and the contact details of the controller and, where applicable, of the controller's representative;
+
+(c) the purposes of the processing for which the personal data are intended as well as the legal basis for the processing;

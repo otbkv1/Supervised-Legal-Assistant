@@ -1,0 +1,13 @@
+Source: https://www.legislation.gov.uk/eur/2016/679/article/13
+Title: UK GDPR, Article 13(2), points (a), (b), (ca) and (d) (legislation.gov.uk, revised text)
+Read: 2026-11-29
+Reuse: Contains public sector information licensed under the Open Government Licence v3.0. Contains content derived from EUR-Lex, reused under Commission Decision 2011/833/EU.
+Cites: Article 13(2) UK GDPR
+---
+(a) the period for which the personal data will be stored, or if that is not possible, the criteria used to determine that period;
+
+(b) the existence of the right to request from the controller access to and rectification or erasure of personal data or restriction of processing concerning the data subject or to object to processing as well as the right to data portability;
+
+(ca) the right to make a complaint to the controller under section 164A of the 2018 Act;
+
+(d) the right to make a complaint to the Commission under section 165 of the 2018 Act;

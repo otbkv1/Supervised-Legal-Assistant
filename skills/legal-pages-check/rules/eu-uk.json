@@ -1,0 +1,638 @@
+{
+  "pack": "eu-uk",
+  "version": "2026-11-29",
+  "kind": "law",
+  "rules": [
+    {
+      "id": "eu-gdpr.art13.1a.controller-identity",
+      "title": "Who runs the app and how to reach them (EU)",
+      "jurisdiction": "EU",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "user_regions",
+            "contains": "EU"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "The EU's GDPR (Article 13 GDPR) says a privacy notice must give the identity and the contact details of the controller, meaning the business or person who runs the app. The pages should name who runs the app and give a way to reach them, such as an email address or a contact form.",
+          "check": {
+            "type": "claim_present",
+            "claim": "contact"
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-gdpr-art13-1.txt"
+        }
+      ],
+      "source": {
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+        "title": "Regulation (EU) 2016/679 (General Data Protection Regulation), text on EUR-Lex",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "EUR-Lex, reuse allowed under Commission Decision 2011/833/EU; source: EUR-Lex"
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-3 note, session 2, second look"
+    },
+    {
+      "id": "eu-gdpr.art13.1c.purposes-legal-basis",
+      "title": "Purposes and legal basis (EU)",
+      "jurisdiction": "EU",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "user_regions",
+            "contains": "EU"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "The EU's GDPR (Article 13 GDPR) says a privacy notice must state the purposes the personal data are used for and the legal basis for using them. The pages should say why each kind of data is used and which legal basis is relied on.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "legal basis",
+              "lawful basis",
+              "legal ground",
+              "legal grounds",
+              "Article 6",
+              "legitimate interest",
+              "legitimate interests",
+              "performance of a contract",
+              "your consent"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-gdpr-art13-1.txt"
+        }
+      ],
+      "source": {
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+        "title": "Regulation (EU) 2016/679 (General Data Protection Regulation), text on EUR-Lex",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "EUR-Lex, reuse allowed under Commission Decision 2011/833/EU; source: EUR-Lex"
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-3 note, session 2, second look"
+    },
+    {
+      "id": "eu-gdpr.art13.2a.retention",
+      "title": "How long data are kept (EU)",
+      "jurisdiction": "EU",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "user_regions",
+            "contains": "EU"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "The EU's GDPR (Article 13 GDPR) says a privacy notice must give the period for which personal data will be stored or, if that is not possible, the criteria used to set that period.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "retain",
+              "retained",
+              "retention",
+              "we keep",
+              "stored for",
+              "delete after",
+              "criteria"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-gdpr-art13-2.txt"
+        }
+      ],
+      "source": {
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+        "title": "Regulation (EU) 2016/679 (General Data Protection Regulation), text on EUR-Lex",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "EUR-Lex, reuse allowed under Commission Decision 2011/833/EU; source: EUR-Lex"
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-3 note, session 2, second look"
+    },
+    {
+      "id": "eu-gdpr.art13.2b.rights",
+      "title": "The person's rights (EU)",
+      "jurisdiction": "EU",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "user_regions",
+            "contains": "EU"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "The EU's GDPR (Article 13 GDPR) says the notice must tell people about their right to request access to their personal data.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "access"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-gdpr-art13-2.txt"
+        },
+        {
+          "id": "r2",
+          "text": "The EU's GDPR (Article 13 GDPR) says the notice must tell people about their right to request rectification (correcting) of their personal data.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "rectification",
+              "rectify",
+              "correct",
+              "correction"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-gdpr-art13-2.txt"
+        },
+        {
+          "id": "r3",
+          "text": "The EU's GDPR (Article 13 GDPR) says the notice must tell people about their right to request erasure (deletion) of their personal data.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "erasure",
+              "erase",
+              "delete",
+              "deletion"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-gdpr-art13-2.txt"
+        },
+        {
+          "id": "r4",
+          "text": "The EU's GDPR (Article 13 GDPR) says the notice must tell people about their right to request restriction of processing.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "restrict",
+              "restriction",
+              "restricted"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-gdpr-art13-2.txt"
+        },
+        {
+          "id": "r5",
+          "text": "The EU's GDPR (Article 13 GDPR) says the notice must tell people about their right to request objection to processing.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "object",
+              "objection"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-gdpr-art13-2.txt"
+        },
+        {
+          "id": "r6",
+          "text": "The EU's GDPR (Article 13 GDPR) says the notice must tell people about their right to request data portability.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "portability",
+              "portable"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-gdpr-art13-2.txt"
+        }
+      ],
+      "source": {
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+        "title": "Regulation (EU) 2016/679 (General Data Protection Regulation), text on EUR-Lex",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "EUR-Lex, reuse allowed under Commission Decision 2011/833/EU; source: EUR-Lex"
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-3 note, session 2, second look"
+    },
+    {
+      "id": "eu-gdpr.art13.2d.complaint-authority",
+      "title": "Complaint to a supervisory authority (EU)",
+      "jurisdiction": "EU",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "user_regions",
+            "contains": "EU"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "The EU's GDPR (Article 13 GDPR) says a privacy notice must tell people about their right to lodge a complaint with a supervisory authority (a data protection authority).",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "supervisory authority",
+              "data protection authority",
+              "lodge a complaint",
+              "right to complain"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-gdpr-art13-2.txt"
+        }
+      ],
+      "source": {
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+        "title": "Regulation (EU) 2016/679 (General Data Protection Regulation), text on EUR-Lex",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "EUR-Lex, reuse allowed under Commission Decision 2011/833/EU; source: EUR-Lex"
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-3 note, session 2, second look"
+    },
+    {
+      "id": "uk-gdpr.art13.1a.controller-identity",
+      "title": "Who runs the app and how to reach them (UK)",
+      "jurisdiction": "UK",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "user_regions",
+            "contains": "UK"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "The UK's data protection law (Article 13 UK GDPR) says a privacy notice must give the identity and the contact details of the controller, meaning the business or person who runs the app. The pages should name who runs the app and give a way to reach them, such as an email address or a contact form.",
+          "check": {
+            "type": "claim_present",
+            "claim": "contact"
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-uk-gdpr-art13-1.txt"
+        }
+      ],
+      "source": {
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/13",
+        "title": "UK GDPR, Article 13 (legislation.gov.uk, revised text)",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "Contains public sector information licensed under the Open Government Licence v3.0. Contains content derived from EUR-Lex, reused under Commission Decision 2011/833/EU."
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-3 note, session 2, second look"
+    },
+    {
+      "id": "uk-gdpr.art13.1c.purposes-lawful-basis",
+      "title": "Purposes and lawful basis (UK)",
+      "jurisdiction": "UK",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "user_regions",
+            "contains": "UK"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "The UK's data protection law (Article 13 UK GDPR) says a privacy notice must state the purposes the personal data are used for and the legal basis for using them. The pages should say why each kind of data is used and which lawful basis is relied on.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "lawful basis",
+              "legal basis",
+              "legitimate interest",
+              "legitimate interests",
+              "performance of a contract",
+              "your consent"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-uk-gdpr-art13-1.txt"
+        }
+      ],
+      "source": {
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/13",
+        "title": "UK GDPR, Article 13 (legislation.gov.uk, revised text)",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "Contains public sector information licensed under the Open Government Licence v3.0. Contains content derived from EUR-Lex, reused under Commission Decision 2011/833/EU."
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-3 note, session 2, second look"
+    },
+    {
+      "id": "uk-gdpr.art13.2a.retention",
+      "title": "How long data are kept (UK)",
+      "jurisdiction": "UK",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "user_regions",
+            "contains": "UK"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "The UK's data protection law (Article 13 UK GDPR) says a privacy notice must give the period for which personal data will be stored or, if that is not possible, the criteria used to set that period.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "retain",
+              "retained",
+              "retention",
+              "we keep",
+              "stored for",
+              "criteria"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-uk-gdpr-art13-2.txt"
+        }
+      ],
+      "source": {
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/13",
+        "title": "UK GDPR, Article 13 (legislation.gov.uk, revised text)",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "Contains public sector information licensed under the Open Government Licence v3.0. Contains content derived from EUR-Lex, reused under Commission Decision 2011/833/EU."
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-3 note, session 2, second look"
+    },
+    {
+      "id": "uk-gdpr.art13.2b.rights",
+      "title": "The person's rights (UK)",
+      "jurisdiction": "UK",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "user_regions",
+            "contains": "UK"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "The UK's data protection law (Article 13 UK GDPR) says the notice must tell people about their right to request access to their personal data.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "access"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-uk-gdpr-art13-2.txt"
+        },
+        {
+          "id": "r2",
+          "text": "The UK's data protection law (Article 13 UK GDPR) says the notice must tell people about their right to request rectification (correcting) of their personal data.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "rectification",
+              "rectify",
+              "correct",
+              "correction"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-uk-gdpr-art13-2.txt"
+        },
+        {
+          "id": "r3",
+          "text": "The UK's data protection law (Article 13 UK GDPR) says the notice must tell people about their right to request erasure (deletion) of their personal data.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "erasure",
+              "erase",
+              "delete",
+              "deletion"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-uk-gdpr-art13-2.txt"
+        },
+        {
+          "id": "r4",
+          "text": "The UK's data protection law (Article 13 UK GDPR) says the notice must tell people about their right to request restriction of processing.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "restrict",
+              "restriction",
+              "restricted"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-uk-gdpr-art13-2.txt"
+        },
+        {
+          "id": "r5",
+          "text": "The UK's data protection law (Article 13 UK GDPR) says the notice must tell people about their right to request objection to processing.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "object",
+              "objection"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-uk-gdpr-art13-2.txt"
+        },
+        {
+          "id": "r6",
+          "text": "The UK's data protection law (Article 13 UK GDPR) says the notice must tell people about their right to request data portability.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "portability",
+              "portable"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-uk-gdpr-art13-2.txt"
+        }
+      ],
+      "source": {
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/13",
+        "title": "UK GDPR, Article 13 (legislation.gov.uk, revised text)",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "Contains public sector information licensed under the Open Government Licence v3.0. Contains content derived from EUR-Lex, reused under Commission Decision 2011/833/EU."
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-3 note, session 2, second look"
+    },
+    {
+      "id": "uk-gdpr.art13.2ca.complaint-to-controller",
+      "title": "Complaint to the app itself (UK, from 19 June 2026)",
+      "jurisdiction": "UK",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "user_regions",
+            "contains": "UK"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "The UK's data protection law (Article 13 UK GDPR), as changed on 19 June 2026, says a privacy notice must tell people about their right to make a complaint to the controller (the business or person running the app) under the Data Protection Act 2018. The pages should say how to complain to the app itself, for example by a complaint form.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "complain to us",
+              "complaint to us",
+              "make a complaint",
+              "complaints form",
+              "complaint form"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-uk-gdpr-art13-2.txt"
+        }
+      ],
+      "source": {
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/13",
+        "title": "UK GDPR, Article 13 (legislation.gov.uk, revised text)",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "Contains public sector information licensed under the Open Government Licence v3.0. Contains content derived from EUR-Lex, reused under Commission Decision 2011/833/EU."
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-3 note, session 2, second look"
+    },
+    {
+      "id": "uk-gdpr.art13.2d.complaint-commission",
+      "title": "Complaint to the regulator (UK)",
+      "jurisdiction": "UK",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "user_regions",
+            "contains": "UK"
+          }
+        ],
+        "any": []
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "The UK's data protection law (Article 13 UK GDPR) says a privacy notice must tell people about their right to make a complaint to the Commission (the Information Commission, which took over the Information Commissioner's functions on 30 September 2026) under the Data Protection Act 2018.",
+          "check": {
+            "type": "text_mentions",
+            "any": [
+              "Information Commission",
+              "ICO",
+              "Information Commissioner",
+              "ico.org.uk",
+              "supervisory authority"
+            ]
+          },
+          "tier_if_unmet": "missing",
+          "excerpt": "sources/eu-uk-uk-gdpr-art13-2.txt"
+        }
+      ],
+      "source": {
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/13",
+        "title": "UK GDPR, Article 13 (legislation.gov.uk, revised text)",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "Contains public sector information licensed under the Open Government Licence v3.0. Contains content derived from EUR-Lex, reused under Commission Decision 2011/833/EU."
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-3 note, session 2, second look"
+    },
+    {
+      "id": "uk-pecr.reg6.no-cookies-claim",
+      "title": "A \"no cookies\" statement the code contradicts (UK)",
+      "jurisdiction": "UK",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "user_regions",
+            "contains": "UK"
+          },
+          {
+            "claim": "no_cookies",
+            "polarity": "denial"
+          }
+        ],
+        "any": [
+          {
+            "inventory": "cookies"
+          },
+          {
+            "inventory": "storage"
+          },
+          {
+            "inventory": "analytics"
+          },
+          {
+            "inventory": "advertising"
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "text": "The UK's PECR regulation 6 says a person must not store information, or gain access to information stored, on a user's device, except as Schedule A1 allows. The consent, analytics and preference exceptions in Schedule A1 each need clear and comprehensive information about the purpose. The pages say the app does not use cookies, but the project sets cookies, device storage or trackers, so the pages do not give that information. Storage that is strictly necessary for the service the user asked for, or used only to send a communication, does not need this information; a statement that names an exception may be fine, so a lawyer or the user should confirm which of the app's items those are.",
+          "check": {
+            "type": "claim_absent",
+            "claim": "no_cookies",
+            "polarity": "denial"
+          },
+          "tier_if_unmet": "lawyer",
+          "excerpt": "sources/eu-uk-pecr-sch-a1.txt"
+        }
+      ],
+      "source": {
+        "url": "https://www.legislation.gov.uk/uksi/2003/2426/schedule/A1",
+        "title": "The Privacy and Electronic Communications (EC Directive) Regulations 2003, Schedule A1 (revised text)",
+        "retrieved": "2026-11-29",
+        "reuse_basis": "Contains public sector information licensed under the Open Government Licence v3.0."
+      },
+      "status": "checked",
+      "last_checked": "2026-11-29",
+      "checked_by": "RP-OS-3 note, session 2, second look"
+    }
+  ]
+}
