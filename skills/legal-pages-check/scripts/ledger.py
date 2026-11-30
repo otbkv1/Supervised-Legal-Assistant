@@ -30,6 +30,7 @@ import html
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 import lpc_common as c
@@ -49,6 +50,9 @@ ALLOWED = {
 }
 MIN_OVERRIDE_NOTE = 10
 ITEM_RE = re.compile(r"^(DRAFT-)?[MXLC]-[0-9a-f]{8}$")
+DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+KEYS = {"actor", "date", "hash", "item", "note", "override", "prev", "role", "seq", "state", "who"}
+NOT_EXPORT_NAMES = {"legal-review.md", "lawyer-packet.md"}
 EXPORT_FIRST = ("This record shows what the user told the assistant. It does not prove who approved, "
                 "and it is not a legal record.")
 AI_DRAFT_LINE = "This text is a draft prepared by an AI tool. It is not legal advice."
@@ -87,21 +91,32 @@ def check_item(item) -> str:
     return item
 
 
+def _check_text(key: str, value) -> None:
+    if value is None:
+        return
+    if not isinstance(value, str):
+        raise c.Refused(f"{key} must be text")
+    if any(unicodedata.category(ch) in ("Cc", "Cf") for ch in value):
+        raise c.Refused(f"{key} must be one line of visible text")
+
+
 def _check_fields(e: dict) -> None:
     for key in ("who", "role", "note"):
-        if e.get(key) is not None and not isinstance(e.get(key), str):
-            raise c.Refused(f"{key} must be text")
+        _check_text(key, e.get(key))
     if not isinstance(e.get("override"), bool):
         raise c.Refused("override must be true or false")
+    date = e.get("date") if isinstance(e.get("date"), str) else ""
     try:
-        datetime.date.fromisoformat(e.get("date") if isinstance(e.get("date"), str) else "")
+        if not DATE_RE.fullmatch(date):
+            raise ValueError(date)
+        datetime.date.fromisoformat(date)
     except ValueError as err:
         raise c.Refused("date must be a date like 2026-12-01") from err
 
 
 def _md(value) -> str:
     """Ledger text as inert Markdown: one line, HTML escaped, no table or link marks."""
-    text = html.escape(" ".join(str(value or "").split()), quote=False)
+    text = html.escape(" ".join(c.visible(value or "").split()), quote=False)
     return text.replace("|", "/").replace("](", "]\\(").replace("]:", "]\\:")
 
 
@@ -114,6 +129,10 @@ def _replay(e: dict, states: dict, n: int) -> None:
         _refuse_transition(states.get(e["item"]), e["state"], e["actor"], bool(e.get("override")),
                            str(e.get("note") or ""))
         _check_fields(e)
+        if set(e) != KEYS:
+            raise c.Refused("unexpected or missing fields")
+        if e["actor"] == "assistant" and (e.get("who") or e.get("role")):
+            raise c.Refused("an assistant entry has no name or role")
         if e["actor"] == "user" and not all((e.get(k) or "").strip() for k in ("who", "role", "note")):
             raise c.Refused("a decision needs a name, a role and a note")
     except (c.Refused, c.InvalidData) as err:
@@ -127,7 +146,7 @@ def check_chain(entries: list[dict]) -> None:
         if not isinstance(e, dict):
             raise c.InvalidData(f"approvals ledger is broken at entry {n}: not an entry")
         body = {k: v for k, v in e.items() if k != "hash"}
-        if e.get("seq") != n or e.get("prev") != prev or entry_hash(body) != e.get("hash"):
+        if type(e.get("seq")) is not int or e.get("seq") != n or e.get("prev") != prev or entry_hash(body) != e.get("hash"):
             raise c.InvalidData(f"approvals ledger is broken at entry {n}: its contents or links do not match")
         _replay(e, states, n)
         prev = e["hash"]
@@ -218,10 +237,14 @@ def record(out: Path, item: str, state: str, who, role, note, override: bool, to
     for label, value in (("--who", who), ("--role", role), ("--note", note)):
         if not isinstance(value, str) or not value.strip():
             raise c.Refused(f"record needs a non-empty {label}")
+        _check_text(label, value.strip())
     if state == "proposed":
         raise c.Refused("only the assistant proposes; record a decision instead")
     check_item(item)
     _approved_targets(out, [item])
+    findings = Path(out) / "findings.json"
+    if findings.is_file() or findings.is_symlink():
+        findings_by_id(out)  # refuses a linked or broken findings file before anything is written
     entry = append(out, item, state, "user", who.strip(), role.strip(), note.strip(), override, today)
     sync_approved(out)
     return entry
@@ -263,13 +286,16 @@ def sync_approved(out: Path) -> None:
     targets = _approved_targets(out, states)
     (Path(out) / "approved").mkdir(exist_ok=True)
     findings = findings_by_id(out) if (Path(out) / "findings.json").is_file() else {}
+    keep = set()
     for item, state in states.items():
         target = targets[item]
         if state == "approved":
             history = [e for e in entries if e["item"] == item]
             c.write_text(target, _approved_text(item, history, finding_for(item, findings)))
-        elif target.is_file():
-            target.unlink()
+            keep.add(target.name)
+    for path in (Path(out) / "approved").iterdir():
+        if path.name not in keep and (path.is_symlink() or path.is_file()):
+            path.unlink()  # removes a link itself, never what it points to
 
 
 def status(out: Path) -> list[dict]:
@@ -277,10 +303,20 @@ def status(out: Path) -> list[dict]:
     last = {}
     for e in entries:
         last[e["item"]] = e
-    return [{"date": e["date"], "item": i, "state": e["state"], "who": e["who"] or ""} for i, e in sorted(last.items())]
+    return [{"date": e["date"], "item": i, "state": e["state"], "who": " ".join(c.visible(e["who"] or "").split())}
+            for i, e in sorted(last.items())]
 
 
 def export(out: Path, target: Path) -> Path:
+    _path(out)  # refuses a linked output folder before anything is resolved
+    if Path(target).is_symlink():
+        raise c.Refused(f"{target} is a symbolic link; not writing there")
+    name = Path(target).name
+    if not name.lower().endswith(".md") or name.lower() in NOT_EXPORT_NAMES:
+        raise c.Refused(f"export writes a Markdown file of its own, not {name}")
+    if Path(target).is_file() and not Path(target).read_text(encoding="utf-8", errors="replace").startswith(
+            "# Approvals record"):
+        raise c.Refused(f"{name} exists and is not an approvals export; not replacing it")
     out, target = Path(out).resolve(), Path(target).resolve()
     if out not in target.parents:
         raise c.Refused(f"export writes only inside {out}")

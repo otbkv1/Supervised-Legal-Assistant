@@ -40,9 +40,13 @@ NOT_SEEN = ("The live site, app store listings and anything not in this folder."
 
 
 def plain(text, limit: int = c.SNIPPET_MAX) -> str:
-    """Project or page text as inert Markdown: one line, HTML escaped, no code or table marks."""
-    text = re.sub(r"\s+", " ", str(text)).strip()[:limit]
+    """Project or page text as inert Markdown: one line, HTML escaped, no hidden characters, no code,
+    table or emphasis marks. Bare web addresses may still show as links in some viewers."""
+    text = re.sub(r"\s+", " ", c.visible(text)).strip()[:limit]
     text = html.escape(text, quote=False).replace("`", "'").replace("|", "\\|")
+    for mark in "*~":
+        text = text.replace(mark, "\\" + mark)
+    text = re.sub(r"(?<!\w)_|_(?!\w)", r"\\_", text)  # an underscore inside a word is never emphasis
     return text.replace("](", "]\\(").replace("]:", "]\\:")
 
 

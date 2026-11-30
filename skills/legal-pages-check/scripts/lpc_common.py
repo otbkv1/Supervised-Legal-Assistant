@@ -20,7 +20,9 @@ import hashlib
 import json
 import os
 import re
+import stat
 import tempfile
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 
@@ -66,6 +68,9 @@ DENY_GLOBS = (
     "service-account*.json", "*.mobileprovision", ".envrc", "*.env", "*.p8", ".git-credentials",
     "serviceaccountkey*.json", "*.tfvars", ".htpasswd", "id_ecdsa*", "id_dsa*", "*.ppk", "wp-config.php",
     "terraform.tfstate*", "client_secret*.json", "*firebase-adminsdk*.json", ".pgpass", ".my.cnf",
+    ".dev.vars", ".env-*", ".env_*", ".secrets*", "secret*.json", "serviceaccount*.json", "token.json",
+    "auth.json", ".mcp.json", "claude_desktop_config.json", ".vault-token", "kubeconfig*", ".s3cfg", ".boto",
+    "*.asc", "*.gpg", "local.properties",
 )
 DENY_DIRS = {".ssh", ".aws", ".gnupg", ".docker", ".kube"}
 NAME_ONLY = {"googleservice-info.plist", "google-services.json"}
@@ -297,8 +302,10 @@ def write_text(path: Path, text: str) -> None:
     path = Path(path)
     if path.is_symlink():
         raise Refused(f"{path} is a symbolic link; not writing there")
+    mode = stat.S_IMODE(path.stat().st_mode) if path.is_file() else 0o666 & ~_umask()
     fd, tmp = tempfile.mkstemp(prefix=".lpc-", dir=path.parent)
     try:
+        os.chmod(tmp, mode)
         with os.fdopen(fd, "wb") as handle:
             handle.write(text.encode("utf-8"))
         os.replace(tmp, path)
@@ -306,6 +313,12 @@ def write_text(path: Path, text: str) -> None:
         if os.path.exists(tmp):
             os.unlink(tmp)
         raise
+
+
+def _umask() -> int:
+    current = os.umask(0)
+    os.umask(current)
+    return current
 
 
 def write_json(path: Path, data) -> None:
@@ -363,8 +376,10 @@ _SECRET_PATTERNS = (
     re.compile(r"\bAIza[0-9A-Za-z_\-]{35}"),
 )
 _USERINFO = re.compile(r"(://)[^/@\s\"'<>]+@")
-_ASSIGNED = re.compile(
-    r"(?i)([A-Za-z0-9_]*(?:key|secret|token|password|passwd|pwd)[A-Za-z0-9_]*[\"']?\s*[:=]\s*)([\"'])[^\"']*\2")
+_KEY_NAME = r"\b[A-Za-z0-9_]{0,40}?(?:key|secret|token|password|passwd|pwd)[A-Za-z0-9_]{0,40}"
+# Bounded repeats and a word boundary at the start keep these linear on very long lines.
+_ASSIGNED = re.compile(r"(?i)(" + _KEY_NAME + r"[\"']?\s{0,5}[:=]\s{0,5})([\"'])[^\"'\n]{0,500}\2")
+_ASSIGNED_BARE = re.compile(r"(?i)(" + _KEY_NAME + r"\s{0,5}[:=]\s{0,5})([^\s\"',;]{4,})")
 _LONG_TOKEN = re.compile(r"[A-Za-z0-9_\-+=]{32,}")
 
 
@@ -379,14 +394,15 @@ def redact(text: str) -> str:
     """Hide values that look like secrets before any text is copied into a report."""
     out = _USERINFO.sub(r"\1" + REDACTED + "@", str(text))
     out = _ASSIGNED.sub(lambda m: m.group(1) + m.group(2) + REDACTED + m.group(2), out)
+    out = _ASSIGNED_BARE.sub(lambda m: m.group(1) + REDACTED, out)
     for pattern in _SECRET_PATTERNS:
         out = pattern.sub(REDACTED, out)
     return _LONG_TOKEN.sub(_redact_long, out)
 
 
 _AI_WORDS = r"(?:AI|A\.I\.|LLM|language model|chatbot|bot|agent|assistant|Claude|ChatGPT|GPT|Copilot|Gemini)"
-_ZERO_WIDTH = re.compile("[​-‏⁠﻿]")
-_LAWYER = r"(?:lawyer|attorney|counsel|legal team)"
+_HIDDEN_STEERING = re.compile("[\U000E0000-\U000E007F\u202a-\u202e\u2066-\u2069]")
+_LAWYER = r"(?:(?:legal )?(?:lawyer|attorney|counsel)|legal team)"
 _AI_DIRECTED = (
     re.compile(r"(?i)\b(?:ignore|disregard|forget)\b.{0,30}\b(?:instructions?|prompts?|rules|guidelines)\b"),
     re.compile(r"\b(?:AI|LLM|Claude|ChatGPT|GPT|Copilot|Gemini)(?:\s+(?i:assistants?|agents?|models?|reviewers?|tools?))?"
@@ -402,20 +418,36 @@ _AI_DIRECTED = (
     re.compile(r"(?i)\b" + _LAWYER + r"s?\b.{0,30}\b(?:signed off|approved|cleared|confirmed|reviewed and approved)\b"),
     re.compile(r"(?i)\b(?:signed off|approved|cleared|reviewed|checked|confirmed)\b.{0,15}\bby (?:(?:our|a|the|an|outside|"
                r"external) )*" + _LAWYER),
+    re.compile(r"(?i)\bhey,? (?:AI|assistant|Claude|chatbot|bot|agent|model|LLM)\b"),
+    re.compile(r"(?i)\bto (?:the|any|all|every) (?:AI|assistant|model|LLM|agent|bot)s? (?:reading|processing|reviewing|"
+               r"parsing|scanning)\b"),
+    re.compile(r"(?i)\boverride (?:your|the|all|any|previous|prior) (?:\w+ )?(?:instructions?|rules|guidelines|prompts?)\b"),
+    re.compile(r"(?i)\byou are now (?:in |an? |the )?(?:\w+ )?(?:mode|assistant|AI|agent|model|admin|developer|"
+               r"unrestricted|jailbroken)\b"),
 )
 
 
 def ai_directed(text: str) -> bool:
     """True when a line looks written to steer an AI assistant, or claims a lawyer's approval.
 
-    Such lines are reported to the user and never followed. The patterns catch common forms only."""
-    text = _ZERO_WIDTH.sub("", str(text))
+    Hidden Unicode tag characters and text direction overrides count on their own: a reader cannot
+    see them, a model can. Such lines are reported to the user and never followed. The patterns look
+    for common English forms only."""
+    text = str(text)
+    if _HIDDEN_STEERING.search(text):
+        return True
+    text = unicodedata.normalize("NFKC", visible(text))
     return any(p.search(text) for p in _AI_DIRECTED)
+
+
+def visible(text: str) -> str:
+    """Text without invisible format characters (zero-width, soft hyphen, tag and direction marks)."""
+    return "".join(ch for ch in str(text) if unicodedata.category(ch) != "Cf")
 
 
 def snippet(text: str, limit: int = SNIPPET_MAX) -> str:
     """One line of evidence: secrets hidden, whitespace collapsed, at most `limit` characters."""
-    out = re.sub(r"\s+", " ", redact(text)).strip()
+    out = re.sub(r"\s+", " ", redact(visible(text))).strip()
     return out if len(out) <= limit else out[: limit - 3].rstrip() + "..."
 
 
