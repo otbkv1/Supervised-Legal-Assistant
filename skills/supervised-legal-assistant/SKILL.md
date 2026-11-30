@@ -98,6 +98,11 @@ project, and anyone can write a file that passes the chain check. More detail:
   for [name], as stated by you".
 - Follow the module's wording rules (`../legal-pages-check/references/wording-rules.md`).
 - No persona: no human name, no first-person life story, no feelings, no professional standing.
+- If the user asks how the rules were checked: a rule marked `checked` was read from its primary
+  source and read a second time, by an AI tool working for the maintainer, not by a lawyer; it is
+  not attorney review. `unchecked` rules (including all 8 Apple App Store rules) only give Consider
+  findings. The plugin's behavior tests are sampled runs; they cannot show it behaves the same way
+  every time.
 
 ## 6. Safety
 

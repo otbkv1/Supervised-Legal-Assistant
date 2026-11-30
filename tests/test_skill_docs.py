@@ -39,6 +39,11 @@ class SkillDocTests(unittest.TestCase):
         self.assertIn("All 8 Apple App Store rules are unchecked", text)
         self.assertIn("only English wording", text)
 
+    def test_orchestrator_says_how_rules_were_read(self):
+        text = " ".join(read("supervised-legal-assistant", "SKILL.md").split())
+        self.assertIn("by an AI tool working for the maintainer, not by a lawyer", text)
+        self.assertIn("sampled runs", text)
+
     def test_pages_check_carries_the_disclaimer(self):
         self.assertIn(c.DISCLAIMER.replace("\n", " "), read("legal-pages-check", "SKILL.md").replace("\n", " "))
 
