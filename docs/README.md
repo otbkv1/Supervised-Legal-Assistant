@@ -6,4 +6,5 @@
 - [Report format](../skills/legal-pages-check/references/report-format.md): what each part of `LEGAL-REVIEW.md` means.
 - [Intake questions](../skills/legal-pages-check/references/intake.md): the facts the tool asks for.
 - [Approvals ledger](../skills/supervised-legal-assistant/references/approvals.md): what an approval record means.
+- [Maintenance](maintenance.md): the monthly routine for stale rules, and how issues are handled.
 - The FAQ and the roadmap are in the [README](../README.md).

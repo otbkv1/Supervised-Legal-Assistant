@@ -2,7 +2,7 @@
 
 All notable changes to this project are written here. Versions follow semantic versioning.
 
-## 0.1.0 (not released yet)
+## 0.1.0
 
 First version.
 
@@ -16,3 +16,5 @@ First version.
   consistency. 87 rules: 57 checked, 30 unchecked.
 - 19 draft clauses with visible placeholders; liability and arbitration are never drafted.
 - Two made-up demo apps, a seeded evaluation and a sample report.
+- `tools/rule_age.py` lists rules by days since their source was read; `docs/maintenance.md`
+  gives the monthly routine and how issues are handled.
