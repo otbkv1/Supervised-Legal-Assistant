@@ -175,11 +175,17 @@ def findings_section(rows: list[dict]) -> list[str]:
     return out
 
 
+RULES_NOTE = ("A rule marked checked was read from its primary source on the date shown and read a second time, "
+              "by an AI tool working for the skill's maintainer, not by a lawyer; that is not attorney review. "
+              "An unchecked rule can only give a Consider finding.")
+
+
 def rules_section(rules: dict) -> list[str]:
     used = rules.get("rules_used", [])
     if not used:
         return ["## Rules used", "", "No rule packs were used.", ""]
-    out = ["## Rules used", "", "| Rule | Status | Source | Last checked | Stale |", "|---|---|---|---|---|"]
+    out = ["## Rules used", "", RULES_NOTE, "", "| Rule | Status | Source | Last checked | Stale |",
+           "|---|---|---|---|---|"]
     out += [f"| {plain(u['id'])} | {u['status']} | {_source(u)} | "
             f"{u.get('last_checked') or 'n/a'} | {'yes' if u.get('stale') else 'no'} |" for u in used]
     return out + [""]

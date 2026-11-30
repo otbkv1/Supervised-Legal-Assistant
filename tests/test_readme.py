@@ -27,6 +27,14 @@ class ReadmeTests(unittest.TestCase):
         self.assertIn("Not affiliated with or endorsed by Anthropic.", self.text)
         self.assertEqual(self.text.count(c.PROMO_LINE), 1)
 
+    def test_says_plainly_how_rules_were_read_and_what_is_not_proven(self):
+        text = flat(self.text)
+        self.assertIn("by an AI tool working for the maintainer, not by a lawyer", text)
+        self.assertIn("It is not attorney review.", text)
+        self.assertIn("All 8 Apple App Store rules are unchecked", text)
+        self.assertIn("only English wording", text)
+        self.assertIn("sampled runs", text)
+
     def test_install_names_match_the_manifests(self):
         self.assertIn("claude plugin marketplace add otbkv1/Supervised-Legal-Assistant", self.text)
         self.assertIn("claude plugin install supervised-legal-assistant@supervised-legal-assistant", self.text)

@@ -33,6 +33,12 @@ class SkillDocTests(unittest.TestCase):
             self.assertEqual(text.rstrip().splitlines()[-1], c.CREDIT_LINE, skill)
             self.assertNotIn(c.PROMO_LINE, text, skill)
 
+    def test_pages_check_says_how_rules_were_read_and_the_detector_limits(self):
+        text = " ".join(read("legal-pages-check", "SKILL.md").split())
+        self.assertIn("by an AI tool working for the maintainer, not by a lawyer", text)
+        self.assertIn("All 8 Apple App Store rules are unchecked", text)
+        self.assertIn("only English wording", text)
+
     def test_pages_check_carries_the_disclaimer(self):
         self.assertIn(c.DISCLAIMER.replace("\n", " "), read("legal-pages-check", "SKILL.md").replace("\n", " "))
 

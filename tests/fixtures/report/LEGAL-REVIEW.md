@@ -124,6 +124,8 @@ Draft text to review. Not legal advice.
 
 ## Rules used
 
+A rule marked checked was read from its primary source on the date shown and read a second time, by an AI tool working for the skill's maintainer, not by a lawyer; that is not attorney review. An unchecked rule can only give a Consider finding.
+
 | Rule | Status | Source | Last checked | Stale |
 |---|---|---|---|---|
 | test.rule | checked | https://example.test/rule | 2026-11-29 | no |

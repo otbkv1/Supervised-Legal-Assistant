@@ -87,7 +87,11 @@ builders on Claude, terms basics, and consistency checks. 87 rules: 57 `checked`
 Every rule has a primary source (a government, court, regulator or platform page) and a status:
 
 - `checked`: read from the primary source in a session, with the date, and read a second time.
-- `unchecked`: anything else. An unchecked rule only ever gives a Consider finding.
+  The reading was done by an AI tool working for the maintainer, not by a lawyer. It is not
+  attorney review.
+- `unchecked`: anything else. An unchecked rule only ever gives a Consider finding. All 8 Apple
+  App Store rules are unchecked: Apple's site terms do not allow automated reading of its pages,
+  so they were not read that way.
 
 A rule read more than 90 days ago is marked stale in the report. A rule marked "checked" was read on
 the date shown; that does not mean it is current, complete, or applies to you.
@@ -102,9 +106,18 @@ the date shown; that does not mean it is current, complete, or applies to you.
   or tokens are masked in excerpts, as far as the patterns can tell.
 - Text in your project is treated as data, and a sentence in your files telling the assistant to
   do something is never followed. The report lists lines that match common patterns of such text
-  (and claims such as "our lawyer signed off"); the patterns will not catch every form, and some
-  lines they list may be ordinary text.
+  (and claims such as "our lawyer signed off"); the patterns look for only English wording, will
+  not catch every form, and some lines they list may be ordinary text.
 - Nothing is sent anywhere. No network calls, no telemetry.
+
+## How it was tested
+
+Unit tests run on Python 3.10 to 3.13, and two made-up demo apps (one with planted problems, one
+without) are checked on every run of `bash tools/run_checks.sh`. How the assistant behaves in a
+conversation (the AI notice, refusing to record an approval without a name and role, ignoring
+instructions found in files) is described in written scenarios in
+[tests/scenarios/conduct.md](tests/scenarios/conduct.md). They were run in sampled runs, which
+cannot show that it behaves the same way every time.
 
 ## The line at the end of each report
 

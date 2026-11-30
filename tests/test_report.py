@@ -176,6 +176,12 @@ class FindingTests(unittest.TestCase):
         self.assertIn("| test.rule | checked | https://example.test/rule | 2026-11-29 | no |", table)
         self.assertIn("| test.old | unchecked |", table)
 
+    def test_rules_section_says_who_read_the_rules(self):
+        text, _ = build()
+        table = " ".join(text.split("## Rules used")[1].split("## Citation self-check")[0].split())
+        self.assertIn("by an AI tool working for the skill's maintainer, not by a lawyer", table)
+        self.assertIn("An unchecked rule can only give a Consider finding.", table)
+
     def test_a_rule_with_no_source_says_so(self):
         f = finding("consider", "consistency.x.r1", "X", "kx",
                     rule={"id": "consistency.x", "status": "unchecked", "source_url": "", "last_checked": "",

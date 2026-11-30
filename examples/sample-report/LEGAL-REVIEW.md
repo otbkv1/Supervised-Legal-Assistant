@@ -327,6 +327,8 @@ Draft text to review. Not legal advice.
 
 ## Rules used
 
+A rule marked checked was read from its primary source on the date shown and read a second time, by an AI tool working for the skill's maintainer, not by a lawyer; that is not attorney review. An unchecked rule can only give a Consider finding.
+
 | Rule | Status | Source | Last checked | Stale |
 |---|---|---|---|---|
 | us-ca.bot-disclosure | checked | https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=BPC&amp;division=7.&amp;title=&amp;part=3.&amp;chapter=6.&amp;article= | 2026-11-29 | no |
