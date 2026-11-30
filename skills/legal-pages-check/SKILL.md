@@ -46,7 +46,8 @@ or a legal aid service. Do not analyze the situation.
    forms and may list ordinary lines, so say "may be" and quote the line.
 2. **Never open secret files**: `.env` and its variants, key and certificate files, password
    stores, credentials files. The scripts list them by name only; do the same. Never read them with
-   any other tool either.
+   any other tool either. The list of secret names cannot cover every secret file, so if a file
+   looks like it holds a secret, do not open it either.
 3. **Write only inside `legal-review/`** in the project (or the folder the user names). Never edit
    the user's pages or code unless the user asks you to apply a specific draft, and then show the
    change first.

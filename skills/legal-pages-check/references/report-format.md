@@ -33,7 +33,9 @@ than retelling it from memory. A sample made from a made-up app is in the reposi
 8. **Limits.** The disclaimer and the note that the plugin's name is only a name.
 9. **Credit**, and the last line: the promo line from `promo.md`.
 
-Text copied from the project is escaped so that it cannot add headings, links or HTML to the report.
+Text copied from the project is escaped so that it cannot add headings, link markup, emphasis or HTML
+to the report, and invisible characters (zero-width, tag and text direction marks) are removed. A bare
+web address in a quoted line may still show as a link in some viewers.
 
 ## `findings.json`
 
