@@ -36,7 +36,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "google.user-data.policy-contact",
@@ -71,7 +71,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "google.user-data.policy-data-and-parties",
@@ -159,7 +159,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "google.user-data.policy-retention-deletion",
@@ -202,7 +202,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "google.user-data.policy-secure-handling",
@@ -245,7 +245,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "google.user-data.policy-labeled-public-url",
@@ -283,7 +283,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "google.account-deletion.in-app-and-web",
@@ -340,7 +340,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "google.account-deletion.retention-disclosed",
@@ -387,7 +387,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "google.user-data.third-party-ai",
@@ -429,7 +429,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "google.families.children-data-and-ads",
@@ -498,7 +498,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "google.ugc.terms-prohibit-objectionable",
@@ -544,7 +544,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "google.subscriptions.renewal-cancel-disclosure",
@@ -605,7 +605,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "google.ai-content.in-app-reporting",
@@ -653,7 +653,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "apple.5-1-1-i.privacy-policy-link",

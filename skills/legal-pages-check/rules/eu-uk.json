@@ -36,7 +36,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "eu-gdpr.art13.1c.purposes-legal-basis",
@@ -81,7 +81,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "eu-gdpr.art13.2a.retention",
@@ -124,7 +124,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "eu-gdpr.art13.2b.rights",
@@ -231,7 +231,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "eu-gdpr.art13.2d.complaint-authority",
@@ -271,7 +271,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "uk-gdpr.art13.1a.controller-identity",
@@ -306,7 +306,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "uk-gdpr.art13.1c.purposes-lawful-basis",
@@ -348,7 +348,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "uk-gdpr.art13.2a.retention",
@@ -390,7 +390,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "uk-gdpr.art13.2b.rights",
@@ -497,7 +497,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "uk-gdpr.art13.2ca.complaint-to-controller",
@@ -538,7 +538,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "uk-gdpr.art13.2d.complaint-commission",
@@ -579,7 +579,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     },
     {
       "id": "uk-pecr.reg6.no-cookies-claim",
@@ -632,7 +632,7 @@
       },
       "status": "checked",
       "last_checked": "2026-11-29",
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass"
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review"
     }
   ]
 }

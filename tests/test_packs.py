@@ -71,6 +71,22 @@ class AllPacksTests(unittest.TestCase):
                                         {}, TODAY)
                     self.assertNotIn("missing", {f["tier"] for f in out["findings"]}, rule["id"])
 
+    def test_checked_rules_say_an_ai_read_them_and_no_lawyer_did(self):
+        for path in sorted((SKILL / "rules").glob("*.json")):
+            for rule in json.loads(path.read_text(encoding="utf-8"))["rules"]:
+                if rule["status"] == "checked":
+                    self.assertIn("an AI tool working for the project maintainer", rule["checked_by"], rule["id"])
+                    self.assertIn("not attorney review", rule["checked_by"], rule["id"])
+
+    def test_output_marking_rule_gives_both_dates_with_their_scope(self):
+        pack = json.loads((SKILL / "rules" / "ai-disclosure.json").read_text(encoding="utf-8"))
+        rule = next(x for x in pack["rules"] if x["id"] == "eu.ai-act.art50-output-marking")
+        text = rule["requirements"][0]["text"]
+        self.assertIn("on or after 2 August 2026 has had to do this from 2 August 2026", text)
+        self.assertIn("Only generative systems placed on the market before 2 August 2026 have until 2 December 2026", text)
+        self.assertIn("Article 113 of the AI Act", text)
+        self.assertIn("Article 111(4) of the AI Act", text)
+
 
 if __name__ == "__main__":
     unittest.main()

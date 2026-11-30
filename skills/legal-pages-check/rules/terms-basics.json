@@ -25,7 +25,7 @@
           }
         ]
       },
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review",
       "id": "us-ca.arl.renewal-terms",
       "jurisdiction": "US-CA",
       "last_checked": "2026-11-29",
@@ -104,7 +104,7 @@
           }
         ]
       },
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review",
       "id": "us-ca.arl.how-to-cancel",
       "jurisdiction": "US-CA",
       "last_checked": "2026-11-29",
@@ -162,7 +162,7 @@
           }
         ]
       },
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review",
       "id": "us-ca.arl.change-notice",
       "jurisdiction": "US-CA",
       "last_checked": "2026-11-29",
@@ -210,7 +210,7 @@
           }
         ]
       },
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review",
       "id": "us.rosca.negative-option",
       "jurisdiction": "US",
       "last_checked": "2026-11-29",
@@ -263,7 +263,7 @@
         ],
         "any": []
       },
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review",
       "id": "us.arbitration.clause-review",
       "jurisdiction": "US, US-CA",
       "last_checked": "2026-11-29",
@@ -299,7 +299,7 @@
         ],
         "any": []
       },
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review",
       "id": "us-ca.liability.limits",
       "jurisdiction": "US-CA",
       "last_checked": "2026-11-29",

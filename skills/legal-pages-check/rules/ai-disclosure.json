@@ -24,7 +24,7 @@
           }
         ]
       },
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review",
       "id": "us-ca.bot-disclosure",
       "jurisdiction": "US-CA",
       "last_checked": "2026-11-29",
@@ -71,7 +71,7 @@
         ],
         "any": []
       },
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review",
       "id": "us-ca.companion-ai-notice",
       "jurisdiction": "US-CA",
       "last_checked": "2026-11-29",
@@ -115,7 +115,7 @@
         ],
         "any": []
       },
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review",
       "id": "us-ca.companion-protocol-published",
       "jurisdiction": "US-CA",
       "last_checked": "2026-11-29",
@@ -174,7 +174,7 @@
         ],
         "any": []
       },
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review",
       "id": "us-ca.companion-minors-suitability",
       "jurisdiction": "US-CA",
       "last_checked": "2026-11-29",
@@ -225,7 +225,7 @@
           }
         ]
       },
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review",
       "id": "us-ut.genai-disclose-when-asked",
       "jurisdiction": "US-UT",
       "last_checked": "2026-11-29",
@@ -291,7 +291,7 @@
           }
         ]
       },
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review",
       "id": "us-ut.regulated-highrisk-disclosure",
       "jurisdiction": "US-UT",
       "last_checked": "2026-11-29",
@@ -447,7 +447,7 @@
           }
         ]
       },
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review",
       "id": "eu.ai-act.art50-interaction-notice",
       "jurisdiction": "EU",
       "last_checked": "2026-11-29",
@@ -500,7 +500,7 @@
           }
         ]
       },
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review",
       "id": "eu.ai-act.art50-output-marking",
       "jurisdiction": "EU",
       "last_checked": "2026-11-29",
@@ -513,7 +513,7 @@
           },
           "excerpt": "sources/ai-disclosure-eu-ai-act-art111.txt",
           "id": "r1",
-          "text": "Article 50 of the AI Act says providers of AI systems that generate synthetic audio, image, video or text content must make sure the outputs are marked in a machine-readable format and detectable as artificially generated or manipulated, as far as technically feasible. Under Article 111 of the AI Act (added in 2026), systems placed on the market before 2 August 2026 must take the steps to do this by 2 December 2026. This concerns the output, not a page; whether you are the provider and how to mark output is for a person to decide.",
+          "text": "Article 50(2) of the AI Act says providers of AI systems, including general-purpose AI systems, that generate synthetic audio, image, video or text content must make sure the outputs are marked in a machine-readable format and detectable as artificially generated or manipulated, as far as technically feasible. The AI Act applies from 2 August 2026 (Article 113 of the AI Act), so a system placed on the market on or after 2 August 2026 has had to do this from 2 August 2026. Only generative systems placed on the market before 2 August 2026 have until 2 December 2026 (Article 111(4) of the AI Act, added by Regulation (EU) 2026/1744). This concerns the output, not a page; whether you are the provider and how to mark output is for a person to decide.",
           "tier_if_unmet": "lawyer"
         }
       ],

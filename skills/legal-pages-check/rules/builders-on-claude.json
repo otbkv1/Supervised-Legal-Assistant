@@ -29,7 +29,7 @@
           }
         ]
       },
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review",
       "id": "anthropic.aup.ai-disclosure",
       "jurisdiction": "platform-anthropic",
       "last_checked": "2026-11-29",
@@ -90,7 +90,7 @@
           }
         ]
       },
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review",
       "id": "anthropic.aup.highrisk-human-review",
       "jurisdiction": "platform-anthropic",
       "last_checked": "2026-11-29",
@@ -168,7 +168,7 @@
           }
         ]
       },
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review",
       "id": "anthropic.aup.highrisk-ai-used-notice",
       "jurisdiction": "platform-anthropic",
       "last_checked": "2026-11-29",
@@ -211,7 +211,7 @@
         ],
         "any": []
       },
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review",
       "id": "anthropic.commercial.verify-outputs-notice",
       "jurisdiction": "platform-anthropic",
       "last_checked": "2026-11-29",
@@ -283,7 +283,7 @@
           }
         ]
       },
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review",
       "id": "anthropic.minors.public-compliance-statement",
       "jurisdiction": "platform-anthropic",
       "last_checked": "2026-11-29",
@@ -394,7 +394,7 @@
           }
         ]
       },
-      "checked_by": "project maintainers: read from the primary source, then read again on a second pass",
+      "checked_by": "an AI tool working for the project maintainer: read from the primary source, then read again on a second pass; not attorney review",
       "id": "anthropic.brand.no-anthropic-name",
       "jurisdiction": "platform-anthropic",
       "last_checked": "2026-11-29",

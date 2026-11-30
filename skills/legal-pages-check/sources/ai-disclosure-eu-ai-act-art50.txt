@@ -2,10 +2,13 @@ Source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R168
 Title: Regulation (EU) 2024/1689 (Artificial Intelligence Act), OJ L 2024/1689, 12.7.2024
 Read: 2026-11-29
 Reuse: EUR-Lex, reuse allowed under Commission Decision 2011/833/EU; source: EUR-Lex
-Cites: Article 50 AI Act; Article 113 AI Act
+Cites: Article 50 AI Act; Article 50(1) AI Act; Article 50(2) AI Act; Article 50(5) AI Act; Article 113 AI Act
 ---
 [Article 50, paragraph 1, first sentence]
 1. Providers shall ensure that AI systems intended to interact directly with natural persons are designed and developed in such a way that the natural persons concerned are informed that they are interacting with an AI system, unless this is obvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking into account the circumstances and the context of use.
+
+[Article 50, paragraph 2, first sentence]
+2. Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, shall ensure that the outputs of the AI system are marked in a machine-readable format and detectable as artificially generated or manipulated.
 
 [Article 50, paragraph 5, first sentence]
 5. The information referred to in paragraphs 1 to 4 shall be provided to the natural persons concerned in a clear and distinguishable manner at the latest at the time of the first interaction or exposure.
