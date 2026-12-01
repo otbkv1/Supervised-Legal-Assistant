@@ -108,7 +108,9 @@ the date shown; that does not mean it is current, complete, or applies to you.
   do something is never followed. The report lists lines that match common patterns of such text
   (and claims such as "our lawyer signed off"); the patterns look for only English wording, will
   not catch every form, and some lines they list may be ordinary text.
-- Nothing is sent anywhere. No network calls, no telemetry.
+- The scripts make no network calls and have no telemetry, and they do not send your files anywhere.
+  Claude, the assistant that runs them and reads their report, handles what it reads under your own
+  Claude and Anthropic settings; this project does not control that.
 
 ## How it was tested
 
@@ -158,7 +160,8 @@ from their primary source. Ideas are welcome as GitHub issues.
 Created by Kamron Otabekov and Lawki (Under Development). See [NOTICE](NOTICE) and
 [CITATION.cff](CITATION.cff).
 
-Not affiliated with or endorsed by Anthropic. "Claude" is a trademark of Anthropic.
+Not affiliated with or endorsed by Anthropic. "Claude" is a trademark of Anthropic. Google, Google Play,
+Apple and App Store are trademarks of their owners; this project has no connection to Google or Apple.
 
 ## Disclaimer
 

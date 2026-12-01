@@ -127,7 +127,8 @@ If the user builds with Claude, the builders-on-Claude pack applies; see
 
 ## 7. Privacy
 
-The scripts read the project and write only to `legal-review/`. Nothing leaves the machine. The
+The scripts read the project and write only to `legal-review/`. The scripts make no network
+calls. Claude reads the report as part of the conversation, under the user's own settings. The
 report shows short excerpts of the user's files as evidence; secret files are never opened, and
 values that look like keys or tokens are masked. Suggest adding `legal-review/` to `.gitignore` if
 the user does not want the report in their repository.
